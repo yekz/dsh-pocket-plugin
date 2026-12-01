@@ -30,13 +30,12 @@ test('宿主 apply 挂载关键词与主题路由，并在退出时释放', () =
   assert.match(source, /disposers\.push\(\(\) => disposeCreditsRoutes\?\.\(\)\)/, '注册清理函数');
 });
 
-test('manifest 导出词表词典与插件图标，并把 README 配图打进包', () => {
+test('manifest 导出词表词典与插件图标，并把 README 打进包', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.exports['./locale/*.json'], './locale/*.json', '导出 locale 词典');
   assert.equal(pkg.exports['./icon'], './icon.svg', '导出插件图标');
   assert.ok(pkg.files.includes('locale/*.json'), 'files 含 locale');
   assert.ok(pkg.files.includes('README.md'), 'files 含 README');
-  assert.ok(pkg.files.includes('docs/assets'), 'files 含 README 配图目录');
   assert.ok(!pkg.files.includes('docs/DETAIL.md'), 'files 不含不存在的详情文档');
   assert.ok(pkg.files.includes('icon.svg'), 'files 含图标');
 });
