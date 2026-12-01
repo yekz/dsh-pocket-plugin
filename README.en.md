@@ -129,7 +129,7 @@ Please include reproduction steps, your OS and Node version, and the full error 
 
 ## 🤝 Credits and provenance
 
-> **About this package**: `dsh-pocket-plugin` is a fork of [shaobeichen/dsh-pocket](https://github.com/shaobeichen/dsh-pocket), modified here and maintained independently in this repository. It is not an official release of the upstream project. Upstream badges and release assets do not apply to this package.
+
 
 - The mobile layout is ported from `dsh-web-mobile` (MIT, GPL-compatible). Its notice is kept in `client/mobile/LICENSE.dsh-web-mobile`.
 - Public access uses a self-hosted relay or Tailcat hole punching, with no third-party tunnel binary.

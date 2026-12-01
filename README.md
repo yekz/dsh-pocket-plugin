@@ -19,6 +19,8 @@
 - [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) — 自建中转服务端
 - [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) — 积分与界面样式插件
 
+**本仓 fork 自 [shaobeichen/dsh-pocket](https://github.com/shaobeichen/dsh-pocket)**，在其基础上改造，由本仓库独立维护。不是上游官方版本，上游的徽章与发布资产不适用于本包。其余三个仓是本项目自己写的。
+
 ## 这是什么
 
 **你不在电脑前，也想用电脑上的 DeepSeek Harness。**
@@ -171,8 +173,6 @@ npm run check           # 提交前总检
 提之前请带上：复现步骤、系统与 Node 版本、完整的报错原文。只写「用不了」的话，再聪明的 AI 也只能猜。
 
 ## 🤝 来源与致谢
-
-> **关于这个包**：`dsh-pocket-plugin` fork 自 [shaobeichen/dsh-pocket](https://github.com/shaobeichen/dsh-pocket)，在其基础上改造，由本仓库独立维护，不是上游的官方版本。上游的徽章与发布资产不适用于本包。仓库地址：<git@github.com:yekz/dsh-pocket-plugin.git>。
 
 - 移动端适配移植自 `dsh-web-mobile`（MIT 许可，与 GPL 兼容），版权声明保留在 `client/mobile/LICENSE.dsh-web-mobile`。
 - 公网访问支持自建中转与 Tailcat 直连，不依赖第三方隧道二进制。
