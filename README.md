@@ -35,6 +35,39 @@ DSH Pocket 只做一件事：把本机的 `dsh web` 安全地代理出去。手�
   <img src="docs/assets/interface.jpg" alt="手机上的 DSH 界面" width="100%">
 </p>
 
+## 截图一览
+
+下面 11 张是同一套源码截图，四个仓的 README 共用。手机 8 张，桌面 3 张。图片已压成 WebP，长边不超过 1600 px。
+
+### 手机端
+
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="手机端任务树" width="240">
+  <img src="docs/assets/screenshots/mobile-diff.webp" alt="手机端差异统计" width="240">
+  <img src="docs/assets/screenshots/mobile-unread.webp" alt="手机端会话未读状态" width="240">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="手机端主题色" width="240">
+  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="手机端四仓文档核查" width="240">
+  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="手机端上下文与会话统计" width="240">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="手机端模型选择" width="240">
+  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="手机端工作区抽屉" width="240">
+</p>
+
+### 桌面端
+
+<p align="center">
+  <img src="docs/assets/screenshots/desktop-split-screen.webp" alt="桌面端多机分屏" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshots/desktop-dashboard.webp" alt="桌面端会话全览" width="100%">
+  <img src="docs/assets/screenshots/desktop-session.webp" alt="桌面端会话页" width="100%">
+</p>
 ## ✨ 亮点
 
 1. **一个包，一个设置页。** 没有核心与适配器要分开装，不需要账号，也不用先准备服务器。移动端适配、二维码、密码、隧道、通知、端口，全在这一页里。
