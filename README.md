@@ -12,12 +12,14 @@
 
 ## 相关仓库
 
-本仓是四个独立仓之一，各自有 GitHub 页面：
+本项目拆成四个独立仓，各自负责一块。点仓库名打开 GitHub 页面。
 
-- [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) — 桌面 Tauri 壳 / Android 原生壳
-- [dsh-pocket-plugin（本仓）](https://github.com/yekz/dsh-pocket-plugin) — DSH 宿主插件、设置页、代理
-- [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) — 自建中转服务端
-- [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) — 积分与界面样式插件
+| 仓库 | 负责什么 | GitHub 页面 |
+| --- | --- | --- |
+| dsh-pocket-app | 桌面 Tauri 壳与 Android 原生壳：会话页、多电脑地址簿、内网优先与自动回切、工作区抽屉、通知 | [github.com/yekz/dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) |
+| dsh-pocket-plugin（本仓） | DSH 宿主插件：设置页「手机访问」、本机代理、密码与限速、局域网与公网入口、移动端样式适配 | [github.com/yekz/dsh-pocket-plugin](https://github.com/yekz/dsh-pocket-plugin) |
+| dsh-pocket-relay | 自建中转服务端：公网 HTTPS/WSS 转发、注册鉴权、nginx 与 systemd 部署脚本 | [github.com/yekz/dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) |
+| dsh-connect-credits | 积分与界面插件：汇总各连接器余额与积分、侧栏胶囊、输入框与会话页的样式收口 | [github.com/yekz/dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) |
 
 **本仓 fork 自 [shaobeichen/dsh-pocket](https://github.com/shaobeichen/dsh-pocket)**，在其基础上改造，由本仓库独立维护。不是上游官方版本，上游的徽章与发布资产不适用于本包。其余三个仓是本项目自己写的。
 
