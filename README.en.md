@@ -12,6 +12,11 @@
 
 > **The companion plugin for dsh-pocket-app. It runs on your computer.** It safely proxies your local `dsh web` to your phone. Scan a QR code once and your phone shows the exact same interface running on your computer — live view and full control. The app displays it on phone and desktop; this plugin makes the computer-side DSH reachable.
 
+## Highlights
+
+- **Android**: native rendering of the full DSH streaming session output. Most tool calls get a dedicated native tool card instead of a wrapped web view. Workflow tasks, subagents and goal progress are visualized, so the running state is clear at a glance.
+- **macOS / Windows**: manage several computers in one client. Split the view across machines with one click, or auto-tile the window to show every active session at once.
+
 **Phone**
 
 <p align="center">
