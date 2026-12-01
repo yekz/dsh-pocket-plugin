@@ -239,7 +239,7 @@ function PocketSettingsTab({ rpcCall, t }) {
     const check = async () => {
       try {
         const v = await call(POCKET_ENDPOINTS.version, {});
-        const meta = await (await fetch('https://registry.npmjs.org/dsh-pocket/latest', { cache: 'no-store' })).json();
+        const meta = await (await fetch('https://registry.npmjs.org/dsh-pocket-plugin/latest', { cache: 'no-store' })).json();
         if (!alive) return;
         const latest = typeof meta?.version === 'string' ? meta.version : null;
         if (latest && v.current && compareVersions(latest, v.current) > 0) {
@@ -661,7 +661,7 @@ function PocketSettingsTab({ rpcCall, t }) {
         h('strong', { style: { fontSize: 19, fontWeight: 600, letterSpacing: '-.01em' } }, t('title')),
         h('div', { style: styles.muted }, t('subtitle')),
       ),
-      h('a', { href: 'https://github.com/shaobeichen/dsh-pocket', target: '_blank', rel: 'noreferrer', style: { color: 'var(--dsw-alias-brand-primary,#3b5bdb)', fontSize: 12, textDecoration: 'none', padding: '6px 4px', whiteSpace: 'nowrap', flexShrink: 0 } }, 'GitHub ↗'),
+      h('a', { href: 'https://github.com/yekz/dsh-pocket-plugin', target: '_blank', rel: 'noreferrer', style: { color: 'var(--dsw-alias-brand-primary,#3b5bdb)', fontSize: 12, textDecoration: 'none', padding: '6px 4px', whiteSpace: 'nowrap', flexShrink: 0 } }, 'GitHub ↗'),
     ),
 
     // 更新横幅：单状态（有更新 / 更新中 / 已更新），桌面端不渲染
@@ -953,7 +953,7 @@ function PocketSettingsTab({ rpcCall, t }) {
 
     // 底部
     h('div', { style: { ...styles.block, textAlign: 'center' } },
-      h('a', { href: 'https://github.com/shaobeichen/dsh-pocket/issues', target: '_blank', rel: 'noreferrer', style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary,#6b7280)', textDecoration: 'none' } }, t('feedback')),
+      h('a', { href: 'https://github.com/yekz/dsh-pocket-plugin/issues', target: '_blank', rel: 'noreferrer', style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary,#6b7280)', textDecoration: 'none' } }, t('feedback')),
       h('div', { style: { marginTop: 10 } }, h('button', { style: { ...styles.btn, height: 28, padding: '0 12px', fontSize: 12 }, onClick: logout }, t('logout'))),
     ),
   );
