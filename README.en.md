@@ -31,7 +31,7 @@ DSH Pocket does one thing: it proxies the local `dsh web` out to your phone, saf
 5. **Rate limiting against brute force.** Five failures within 60 seconds from one IP locks it for 60 seconds. More than 50 global failures in a minute triggers a short global lock, which covers distributed scanning.
 6. **Transport work that shows.** Large JSON responses are compressed on the fly with gzip or brotli, so long session histories stop saturating your uplink. The page's EventSources are multiplexed into a single WebSocket, dodging the six-connection-per-origin limit of HTTP/1.1.
 7. **Notifications that pick their moment.** Five event kinds — question, plan review, approval, done, failure — each switchable. Nothing pops while the page is in the foreground, and system notifications arrive when the phone is locked.
-8. **An optional app.** Tauri shell on macOS and Windows, a native Kotlin shell on Android, with a multi-computer address book, split view and a session overview. The browser works without it. See [app/README.md](app/README.md).
+8. **An optional app.** Tauri shell on macOS and Windows, a native Kotlin shell on Android, with a multi-computer address book, split view and a session overview. The browser works without it. See [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app).
 
 ## 🚀 Quick start
 

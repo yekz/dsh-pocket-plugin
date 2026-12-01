@@ -10,6 +10,15 @@
 
 > **把 DeepSeek Harness 装进口袋。** 一个 DSH 宿主插件，一个设置页。手机扫一下二维码，看到的就是电脑上正在跑的那个界面：能实时看，也能直接操作。
 
+## 相关仓库
+
+本仓是四个独立仓之一，各自有 GitHub 页面：
+
+- [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) — 桌面 Tauri 壳 / Android 原生壳
+- **dsh-pocket-plugin（本仓）** — DSH 宿主插件、设置页、代理
+- [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) — 自建中转服务端
+- [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) — 积分与界面样式插件
+
 ## 这是什么
 
 **你不在电脑前，也想用电脑上的 DeepSeek Harness。**
@@ -31,7 +40,7 @@ DSH Pocket 只做一件事：把本机的 `dsh web` 安全地代理出去。手�
 5. **登录限速挡暴力破解。** 同一 IP 在 60 秒内失败 5 次锁定 60 秒。1 分钟内全局失败超过 50 次，短暂全锁，用来挡住换 IP 的分布式扫描。
 6. **传输层做了功课。** 大 JSON 响应流式 gzip/brotli 压缩，长会话历史不再吃满上行。页面的多条 EventSource 合并成一条 WebSocket，绕开 HTTP/1.1 每域 6 条连接的上限。
 7. **任务通知挑时机打扰。** 等你回答、计划评审、待审批、完成、失败五类事件，每类单独开关。页面在前台不弹，手机锁屏才推系统通知。
-8. **配套 App 可选。** 桌面端 mac / windows 是 Tauri 壳，安卓是原生 Kotlin 壳，支持多电脑地址簿、分屏与会话全览。不装 App 也能用浏览器，见 [app/README.md](app/README.md)。
+8. **配套 App 可选。** 桌面端 mac / windows 是 Tauri 壳，安卓是原生 Kotlin 壳，支持多电脑地址簿、分屏与会话全览。不装 App 也能用浏览器。详见 [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app)。
 
 ## 🚀 快速开始
 

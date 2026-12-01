@@ -1,5 +1,17 @@
 # AGENTS.md — dsh-pocket-plugin
 
+## 关联仓
+
+四个仓从同一项目拆出，各自独立发版。跨仓改动先到对应仓核对，不在本仓改别人的代码。
+
+| 仓 | 职责 | 本地路径 | GitHub 页面 |
+| --- | --- | --- | --- |
+| dsh-pocket-app | 桌面 Tauri 壳 / Android 原生壳 | `E:\projects\dsh-pocket` | https://github.com/yekz/dsh-pocket-app |
+| **dsh-pocket-plugin（本仓）** | DSH 宿主插件、设置页、代理 | `E:\projects\dsh-pocket-plugin` | https://github.com/yekz/dsh-pocket-plugin |
+| dsh-pocket-relay | 自建中转服务端 | `E:\projects\dsh-pocket-relay` | https://github.com/yekz/dsh-pocket-relay |
+| dsh-connect-credits | 积分与界面样式插件 | `E:\projects\dsh-connect-credits` | https://github.com/yekz/dsh-connect-credits |
+
+
 本仓是 DSH 宿主插件，包名 `dsh-pocket-plugin`。一个包、一个设置页，把本机 dsh web 安全地代理给手机。
 
 ## 目录
