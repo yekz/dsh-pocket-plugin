@@ -1,7 +1,4 @@
-<h1 align="center" style="display:flex;justify-content:center;align-items:center;gap:12px;margin:0">
-  <img src="icon.svg" alt="DSH Pocket 图标" width="48" height="48">
-  <span>DSH Pocket</span>
-</h1>
+<h1 align="center"><img src="https://raw.githubusercontent.com/yekz/dsh-pocket-app/main/app/app-icon.svg" alt="DSH Pocket 图标" width="48" height="48" align="absmiddle"> DSH Pocket</h1>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/v/dsh-pocket-plugin" alt="npm version"></a>
