@@ -10,134 +10,78 @@
 
 <p align="center"><sub>GPL-2.0 · Node ≥ 22 · version in <code>package.json</code></sub></p>
 
-> **DeepSeek Harness in your pocket.** One DSH host plugin, one settings page. Scan a QR code and your phone shows the very same UI that is running on your computer — live, and fully interactive.
+> **The companion plugin for dsh-pocket-app. It runs on your computer.** It safely proxies your local `dsh web` to your phone. Scan a QR code once and your phone shows the exact same interface running on your computer — live view and full control. The app displays it on phone and desktop; this plugin makes the computer-side DSH reachable.
 
-## Related repositories
+**Phone**
 
-This repo is one of four independent repositories, each with its own GitHub page:
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Mobile task tree" width="240">
+  <img src="docs/assets/screenshots/mobile-diff.webp" alt="Mobile diff stats" width="240">
+  <img src="docs/assets/screenshots/mobile-unread.webp" alt="Mobile unread state" width="240">
+</p>
 
-- [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) — desktop Tauri shell / Android native shell
-- [dsh-pocket-plugin (this repo)](https://github.com/yekz/dsh-pocket-plugin) — DSH host plugin, settings page, proxy
-- [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) — self-hosted relay server
-- [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) — credits and UI tweaks plugin
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="Mobile theme colors" width="240">
+  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="Mobile four-repo check" width="240">
+  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="Mobile context and session stats" width="240">
+</p>
 
-**This repo is a fork of [shaobeichen/dsh-pocket](https://github.com/shaobeichen/dsh-pocket)**, modified here and maintained independently. It is not an official upstream release. The other three repositories were written for this project.
-## What it is
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="Mobile model picker" width="240">
+  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Mobile workspace drawer" width="240">
+</p>
 
-**You are away from the keyboard, but you still want your DeepSeek Harness.**
+**Desktop**
 
-A task is running on your computer and you want to see how far it got. You want the agent to look something up, and there is no remote desktop and no SSH at hand. The computer sits in a dorm or an office and you want to send a task, watch the output, tap an approval.
+<p align="center">
+  <img src="docs/assets/screenshots/desktop-split-screen.webp" alt="Desktop split view" width="100%">
+</p>
 
-DSH Pocket does one thing: it proxies the local `dsh web` out to your phone, safely. What you open on the phone is the same UI, in sync, both directions. Install the plugin, restart `dsh web`, and a **Phone Access** tab appears in Settings with QR codes, passwords, tunnels and notifications.
+<p align="center">
+  <img src="docs/assets/screenshots/desktop-dashboard.webp" alt="Desktop session overview" width="100%">
+  <img src="docs/assets/screenshots/desktop-session.webp" alt="Desktop session page" width="100%">
+</p>
 
-## ✨ Highlights
+## What it does
 
-1. **One package, one settings page.** No separate core and adapter, no account, no server required up front. Mobile layout, QR codes, passwords, tunnels, notifications and ports all live on that one page.
-2. **Scan and go on your LAN.** The local address is detected for you. Under WSL it picks the Windows physical adapter, so it never hands your phone an address it cannot reach.
-3. **Three routes, picked per situation.** Direct on the same Wi-Fi, your own relay when you are away, or Tailcat hole punching when you do not want to run a server.
-4. **Authentication stays on your computer.** The relay only moves bytes. Passwords, cookies and the `Host → loopback` rewrite all happen in the local proxy. Public detection fails closed: any host it cannot classify is treated as public, so a different domain is not a way around the password.
-5. **Rate limiting against brute force.** Five failures within 60 seconds from one IP locks it for 60 seconds. More than 50 global failures in a minute triggers a short global lock, which covers distributed scanning.
-6. **Transport work that shows.** Large JSON responses are compressed on the fly with gzip or brotli, so long session histories stop saturating your uplink. The page's EventSources are multiplexed into a single WebSocket, dodging the six-connection-per-origin limit of HTTP/1.1.
-7. **Notifications that pick their moment.** Five event kinds — question, plan review, approval, done, failure — each switchable. Nothing pops while the page is in the foreground, and system notifications arrive when the phone is locked.
-8. **An optional app.** Tauri shell on macOS and Windows, a native Kotlin shell on Android, with a multi-computer address book, split view and a session overview. The browser works without it. See [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app).
+Install it and restart `dsh web`. A **Phone Access** page appears in Settings. QR codes, passwords, connection routes, ports and notifications are all configured there.
 
-## 🚀 Quick start
+- **Local proxy**: reverse-proxies `dsh web` to your phone, rewriting `Host` and `Origin` so the phone sees the real computer-side UI.
+- **Phone Access settings page**: generates QR codes, shows the current address and password, toggles LAN and public entry.
+- **Three connection routes**: direct LAN on the same Wi-Fi; self-hosted relay or Tailcat hole punching when away. The computer dials out, so no public IP or port forwarding is needed.
+- **Auth and rate limiting**: LAN requires a password by default, public access always requires a 16-character alphanumeric PIN generated at random. The public PIN is **not auto-rotated** — rotate it yourself in Settings. Five failures in 60 seconds from one IP lock it for 60 seconds.
+- **Mobile layout**: native-shell endpoints for sessions, history, model picker and workspace drawer, plus narrow-screen style fixes.
+- **Task notifications**: question, plan review, approval, done and failure, each switchable. No duplicate pop when the page is in the foreground.
+- **Transport tuning**: streamed compression for large responses, EventSources multiplexed into one WebSocket, so long sessions stay responsive.
 
-**Requires** Node ≥ 22 and a working DeepSeek Harness install. If `dsh` is not on your PATH:
+## Install
 
 ```sh
-npm install -g @deepseek-ai/dsh    # check with: dsh --version
-```
-
-```sh
-# 1. install the plugin
 dsh plugin --profile web add dsh-pocket-plugin -w
-
-# 2. restart dsh web
-npx @deepseek-ai/dsh web
+npx @deepseek-ai/dsh web   # restart to take effect
 ```
 
-Open **Settings**. A **Phone Access** entry now sits next to General and Models:
-
-Put the phone on the same Wi-Fi, scan the **LAN** QR code, enter the LAN password shown on the page, and you are looking at your computer's DSH.
-
-Upgrade later:
+Upgrade:
 
 ```sh
 dsh plugin --profile web update dsh-pocket-plugin --latest -w
 ```
 
-> The trailing `-w` works around the pnpm 9 workspace-root restriction. Always restart `dsh web` afterwards — a running process does not hot-reload the plugin.
+The trailing `-w` works around the pnpm 9 workspace-root restriction. Always restart `dsh web` afterwards; a running process does not hot-reload the plugin.
 
-## 🔌 Three ways to connect
+## Related repositories
 
-| Route | Path | When | Needs |
-| --- | --- | --- | --- |
-| **LAN** | phone → `http://<lan-ip>:3081` | same Wi-Fi | LAN password, can be disabled |
-| **Self-hosted relay** | phone → your nginx → relay → outbound WSS → computer | away, with a server | a Node 22 server |
-| **Tailcat** | direct hole punching between phone and computer | away, no server | the toggle plus one-time pairing |
+| Repository | Role |
+| --- | --- |
+| [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) | Desktop Tauri shell and Android native shell: session page, multi-computer address book, split view, notifications |
+| dsh-pocket-plugin (this repo) | DSH host plugin: Phone Access settings, local proxy, auth, three routes, mobile layout |
+| [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) | Self-hosted relay server, deployed on your own machine |
+| [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) | Credits and UI plugin: sidebar credits capsule and style fixes |
 
-The computer always dials out, so no public IP and no port forwarding are needed. The relay address is fixed per instance and survives restarts. Deployment steps are in [`server/README.md`](./server/README.md).
+## Problems?
 
-## 🔐 Security model
+Check the pitfall log [here](./docs/CHANGE_CHECKLIST-PITFALLS.md). When filing an issue, include reproduction steps, your OS and Node version, and the full error text.
 
-DSH runs code on your computer, so the defaults close the door first.
+## License
 
-- **Public access is off by default.** Every enable requires accepting the security disclaimer, and the server validates that flag — the front end cannot skip it.
-- **The LAN requires a password by default.** You can turn it off, which only affects same-network devices.
-- **Public access always requires a password.** A 16-character alphanumeric PIN is generated by default; custom pins accept the length range from `package.json`. The public PIN is **not auto-rotated** — rotate it yourself from the settings page.
-- **Sessions last 30 days** in a cookie bound to the `dsh web` process. Restart or update the host and you sign in once more.
-- **Secrets stay local** in `$DSH_HOME/dsh-pocket/` (`token`, `token-lan`, `settings.json`) with `0600` permissions. The settings page never echoes them back.
-- **Rate limiting** as described above, with counters cleared after a successful sign-in.
-
-> Do not hand the QR code, the public URL or the password to anyone else. Turn public access off when you are done. Do not enable it on networks you do not control.
-
-## 🗂 Architecture
-
-```
-        phone (browser / app)
-                 │
-      ┌──────────┴───────────┐
-      │ LAN over http        │ public: relay wss / Tailcat
-      ▼                      ▼
-┌─────────────────────────────────────────────────┐
-│ computer                                        │
-│  lib/proxy.mjs   header rewrite + auth + gzip   │
-│        │ 127.0.0.1:3080                         │
-│  dsh web (DeepSeek Harness)                     │
-│                                                 │
-│  lib/relay-client.mjs ──outbound WSS──▶ dsh-pocket-relay
-└─────────────────────────────────────────────────┘
-```
-
-The settings page and mobile layout in `client/` talk to the local plugin over WebSocket RPC. The plugin proxies to `dsh web` and opens a relay or Tailcat tunnel when asked. `bin/` is an equivalent standalone CLI. The relay server lives in its own repo: [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay).
-
-## 🛠 Development
-
-```sh
-npm install
-node client/build.mjs   # rebuild after editing client/
-npm test                # unit tests and guards
-npm run check           # pre-commit gate
-```
-
-Read [AGENTS.md](./AGENTS.md) before contributing: engineering rules, the architecture map, the backlog, the test strategy and the pitfall log all live there.
-
-## 🐛 Something broke?
-
-Check the FAQ in the Chinese README, then [the pitfall log](./docs/CHANGE_CHECKLIST-PITFALLS.md) — only problems hit twice get written down there, so the hit rate is decent.
-
-Still stuck? **Hand the code to your AI**, let it read and reason about a fix, and have it file the issue for you. That would make our day. A pull request would make our week.
-
-Please include reproduction steps, your OS and Node version, and the full error text. "It does not work" leaves even a very smart AI guessing.
-
-## 🤝 Credits and provenance
-
-
-
-- The mobile layout is ported from `dsh-web-mobile` (MIT, GPL-compatible). Its notice is kept in `client/mobile/LICENSE.dsh-web-mobile`.
-- Public access uses a self-hosted relay or Tailcat hole punching, with no third-party tunnel binary.
-
-## 📄 License
-
-[GPL-2.0](./LICENSE). Use, modify and redistribute freely. Modified versions must stay under the same license and keep the copyright notices. The `LICENSE` text is authoritative.
+[GPL-2.0](./LICENSE). The mobile layout is ported from `dsh-web-mobile` (MIT); its notice is kept in `client/mobile/LICENSE.dsh-web-mobile`.
