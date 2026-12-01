@@ -10,36 +10,7 @@
 
 > **把 DeepSeek Harness 装进口袋。** 一个 DSH 宿主插件，一个设置页。手机扫一下二维码，看到的就是电脑上正在跑的那个界面：能实时看，也能直接操作。
 
-## 相关仓库
-
-本项目拆成四个独立仓，各自负责一块。点仓库名打开 GitHub 页面。
-
-| 仓库 | 负责什么 | GitHub 页面 |
-| --- | --- | --- |
-| dsh-pocket-app | 桌面 Tauri 壳与 Android 原生壳：会话页、多电脑地址簿、内网优先与自动回切、工作区抽屉、通知 | [github.com/yekz/dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) |
-| dsh-pocket-plugin（本仓） | DSH 宿主插件：设置页「手机访问」、本机代理、密码与限速、局域网与公网入口、移动端样式适配 | [github.com/yekz/dsh-pocket-plugin](https://github.com/yekz/dsh-pocket-plugin) |
-| dsh-pocket-relay | 自建中转服务端：公网 HTTPS/WSS 转发、注册鉴权、nginx 与 systemd 部署脚本 | [github.com/yekz/dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) |
-| dsh-connect-credits | 积分与界面插件：汇总各连接器余额与积分、侧栏胶囊、输入框与会话页的样式收口 | [github.com/yekz/dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) |
-
-**本仓 fork 自 [shaobeichen/dsh-pocket](https://github.com/shaobeichen/dsh-pocket)**，在其基础上改造，由本仓库独立维护。不是上游官方版本，上游的徽章与发布资产不适用于本包。其余三个仓是本项目自己写的。
-
-## 这是什么
-
-**你不在电脑前，也想用电脑上的 DeepSeek Harness。**
-
-任务在电脑上跑着，人在路上，想看一眼它干到哪了。临时想让 agent 查点资料、写段代码，手边既没有远程桌面，也没有 SSH。电脑在宿舍或办公室，你想随时发任务、看输出、点审批。
-
-DSH Pocket 只做一件事：把本机的 `dsh web` 安全地代理出去。手机打开的就是电脑上那个界面，实时同步，双向操作。装上插件重启 `dsh web`，设置里会多出一个「手机访问」，二维码、密码、隧道、通知都在这一页。
-
-<p align="center">
-  <img src="docs/assets/interface.jpg" alt="手机上的 DSH 界面" width="100%">
-</p>
-
-## 截图一览
-
-下面 11 张是同一套源码截图，四个仓的 README 共用。手机 8 张，桌面 3 张。图片已压成 WebP，长边不超过 1600 px。
-
-### 手机端
+**手机端**
 
 <p align="center">
   <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="手机端任务树" width="240">
@@ -58,7 +29,7 @@ DSH Pocket 只做一件事：把本机的 `dsh web` 安全地代理出去。手�
   <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="手机端工作区抽屉" width="240">
 </p>
 
-### 桌面端
+**桌面端**
 
 <p align="center">
   <img src="docs/assets/screenshots/desktop-split-screen.webp" alt="桌面端多机分屏" width="100%">
@@ -68,6 +39,28 @@ DSH Pocket 只做一件事：把本机的 `dsh web` 安全地代理出去。手�
   <img src="docs/assets/screenshots/desktop-dashboard.webp" alt="桌面端会话全览" width="100%">
   <img src="docs/assets/screenshots/desktop-session.webp" alt="桌面端会话页" width="100%">
 </p>
+
+## 相关仓库
+
+| 仓库 | 负责什么 | GitHub 页面 |
+| --- | --- | --- |
+| dsh-pocket-app | 桌面 Tauri 壳与 Android 原生壳：会话页、多电脑地址簿、内网优先与自动回切、工作区抽屉、通知 | [github.com/yekz/dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) |
+| dsh-pocket-plugin（本仓） | DSH 宿主插件：设置页「手机访问」、本机代理、密码与限速、局域网与公网入口、移动端样式适配 | [github.com/yekz/dsh-pocket-plugin](https://github.com/yekz/dsh-pocket-plugin) |
+| dsh-pocket-relay | 自建中转服务端：公网 HTTPS/WSS 转发、注册鉴权、nginx 与 systemd 部署脚本 | [github.com/yekz/dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) |
+| dsh-connect-credits | 积分与界面插件：汇总各连接器余额与积分、侧栏胶囊、输入框与会话页的样式收口 | [github.com/yekz/dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) |
+
+## 这是什么
+
+**你不在电脑前，也想用电脑上的 DeepSeek Harness。**
+
+任务在电脑上跑着，人在路上，想看一眼它干到哪了。临时想让 agent 查点资料、写段代码，手边既没有远程桌面，也没有 SSH。电脑在宿舍或办公室，你想随时发任务、看输出、点审批。
+
+DSH Pocket 只做一件事：把本机的 `dsh web` 安全地代理出去。手机打开的就是电脑上那个界面，实时同步，双向操作。装上插件重启 `dsh web`，设置里会多出一个「手机访问」，二维码、密码、隧道、通知都在这一页。
+
+<p align="center">
+  <img src="docs/assets/interface.jpg" alt="手机上的 DSH 界面" width="100%">
+</p>
+
 ## ✨ 亮点
 
 1. **一个包，一个设置页。** 没有核心与适配器要分开装，不需要账号，也不用先准备服务器。移动端适配、二维码、密码、隧道、通知、端口，全在这一页里。
