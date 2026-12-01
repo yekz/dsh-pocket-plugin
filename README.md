@@ -15,7 +15,7 @@
 本仓是四个独立仓之一，各自有 GitHub 页面：
 
 - [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) — 桌面 Tauri 壳 / Android 原生壳
-- **dsh-pocket-plugin（本仓）** — DSH 宿主插件、设置页、代理
+- [dsh-pocket-plugin（本仓）](https://github.com/yekz/dsh-pocket-plugin) — DSH 宿主插件、设置页、代理
 - [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) — 自建中转服务端
 - [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) — 积分与界面样式插件
 
@@ -88,7 +88,7 @@ dsh plugin --profile web update dsh-pocket-plugin --latest -w
 
 电脑主动出一条出站 WSS 连接到你的服务器。服务器只做字节转发，域名、带宽、延迟都在自己手上。家里没有公网 IP、没开端口也能用。
 
-1. 服务器上按 [`server/README.md`](./server/README.md) 起 relay 与 nginx。relay 只监听 `127.0.0.1`，对外只需要 nginx 那一个端口。
+1. 服务器上按 [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) 仓的 README 起 relay 与 nginx。relay 只监听 `127.0.0.1`，对外只需要 nginx 那一个端口。
 2. 回设置页的公网区块，模式选「自建中转」，填中转地址和注册密钥（与服务端 `RELAY_SECRET` 一致，至少 32 字符），保存。
 3. 点「开启公网访问」，二维码里的地址就是你的域名。
 
@@ -126,16 +126,16 @@ DSH 能执行你电脑上的代码，所以这里的默认值是「先关上门�
         ▼
   dsh web          127.0.0.1:3080
 
-  电脑同时主动出一条出站 WSS 给 server/relay.mjs（部署在你的服务器上）
+  电脑同时主动出一条出站 WSS 给 dsh-pocket-relay（独立仓，部署在你的服务器上）
 ```
-浏览器里的设置页与移动端适配（`client/`）通过 WebSocket RPC 调本机插件（`lib/`）。插件把请求代理给 `dsh web`，并按需开自建中转或 Tailcat 直连。`bin/` 是等价的独立 CLI，`server/` 是部署在服务器上的中转端。
+浏览器里的设置页与移动端适配（`client/`）通过 WebSocket RPC 调本机插件（`lib/`）。插件把请求代理给 `dsh web`，并按需开自建中转或 Tailcat 直连。`bin/` 是等价的独立 CLI。中转服务端已拆到 [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) 仓。
 
 | 模块 | 职责 |
 | --- | --- |
 | `lib/index.js` | 插件入口：起代理、注册 RPC、密码管理、局域网总开关、桌面端适配 |
 | `lib/proxy.mjs` | 反向代理核心：Host 与 Origin 改写、密码与限速、流式压缩、页面注入 |
 | `lib/service.mjs` | 服务生命周期：端口自适应、中转与 Tailcat、状态快照（含二维码） |
-| `lib/relay-client.mjs` + `server/relay.mjs` | 自建中转：出站 WSS、注册与心跳、二进制帧转发 |
+| `lib/relay-client.mjs` | 自建中转客户端：出站 WSS、注册与心跳、二进制帧转发。服务端见 [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) |
 | `lib/tailcat-wiring.mjs` | Tailcat 打洞直连：开关、配对窗口、吊销 |
 | `lib/sse-mux.mjs` | SSE 合流：把页面多条 EventSource 并成一条 WebSocket |
 | `lib/notify.mjs` | 任务通知：五类事件与通道选择 |

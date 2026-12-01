@@ -10,6 +10,16 @@
 
 > **DeepSeek Harness in your pocket.** One DSH host plugin, one settings page. Scan a QR code and your phone shows the very same UI that is running on your computer — live, and fully interactive.
 
+## Related repositories
+
+This repo is one of four independent repositories, each with its own GitHub page:
+
+- [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) — desktop Tauri shell / Android native shell
+- [dsh-pocket-plugin (this repo)](https://github.com/yekz/dsh-pocket-plugin) — DSH host plugin, settings page, proxy
+- [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) — self-hosted relay server
+- [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) — credits and UI tweaks plugin
+
+**This repo is a fork of [shaobeichen/dsh-pocket](https://github.com/shaobeichen/dsh-pocket)**, modified here and maintained independently. It is not an official upstream release. The other three repositories were written for this project.
 ## What it is
 
 **You are away from the keyboard, but you still want your DeepSeek Harness.**
@@ -102,11 +112,11 @@ DSH runs code on your computer, so the defaults close the door first.
 │        │ 127.0.0.1:3080                         │
 │  dsh web (DeepSeek Harness)                     │
 │                                                 │
-│  lib/relay-client.mjs ──outbound WSS──▶ server/relay.mjs
+│  lib/relay-client.mjs ──outbound WSS──▶ dsh-pocket-relay
 └─────────────────────────────────────────────────┘
 ```
 
-The settings page and mobile layout in `client/` talk to the local plugin over WebSocket RPC. The plugin proxies to `dsh web` and opens a relay or Tailcat tunnel when asked. `bin/` is an equivalent standalone CLI, and `server/` is the relay deployed on your own box.
+The settings page and mobile layout in `client/` talk to the local plugin over WebSocket RPC. The plugin proxies to `dsh web` and opens a relay or Tailcat tunnel when asked. `bin/` is an equivalent standalone CLI. The relay server lives in its own repo: [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay).
 
 ## 🛠 Development
 
