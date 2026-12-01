@@ -1,8 +1,13 @@
-<p align="center">
-  <img src="docs/assets/banner.jpg" alt="DSH Pocket" width="100%">
-</p>
+<h1 align="center" style="display:flex;justify-content:center;align-items:center;gap:12px;margin:0">
+  <img src="icon.svg" alt="DSH Pocket icon" width="48" height="48">
+  <span>DSH Pocket</span>
+</h1>
 
-<h1 align="center">DSH Pocket</h1>
+<p align="center">
+  <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/v/dsh-pocket-plugin" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/dm/dsh-pocket-plugin" alt="npm downloads"></a>
+  <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/l/dsh-pocket-plugin" alt="license"></a>
+</p>
 
 <p align="center">English | <a href="README.md">中文</a></p>
 
@@ -27,10 +32,6 @@ This repo is one of four independent repositories, each with its own GitHub page
 A task is running on your computer and you want to see how far it got. You want the agent to look something up, and there is no remote desktop and no SSH at hand. The computer sits in a dorm or an office and you want to send a task, watch the output, tap an approval.
 
 DSH Pocket does one thing: it proxies the local `dsh web` out to your phone, safely. What you open on the phone is the same UI, in sync, both directions. Install the plugin, restart `dsh web`, and a **Phone Access** tab appears in Settings with QR codes, passwords, tunnels and notifications.
-
-<p align="center">
-  <img src="docs/assets/interface.jpg" alt="DSH UI on the phone" width="100%">
-</p>
 
 ## ✨ Highlights
 
@@ -60,10 +61,6 @@ npx @deepseek-ai/dsh web
 ```
 
 Open **Settings**. A **Phone Access** entry now sits next to General and Models:
-
-<p align="center">
-  <img src="docs/assets/entry.jpg" alt="Phone Access entry" width="70%">
-</p>
 
 Put the phone on the same Wi-Fi, scan the **LAN** QR code, enter the LAN password shown on the page, and you are looking at your computer's DSH.
 

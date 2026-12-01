@@ -1,8 +1,13 @@
-<p align="center">
-  <img src="docs/assets/banner.jpg" alt="DSH Pocket" width="100%">
-</p>
+<h1 align="center" style="display:flex;justify-content:center;align-items:center;gap:12px;margin:0">
+  <img src="icon.svg" alt="DSH Pocket 图标" width="48" height="48">
+  <span>DSH Pocket</span>
+</h1>
 
-<h1 align="center">DSH Pocket</h1>
+<p align="center">
+  <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/v/dsh-pocket-plugin" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/dm/dsh-pocket-plugin" alt="npm downloads"></a>
+  <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/l/dsh-pocket-plugin" alt="license"></a>
+</p>
 
 <p align="center"><a href="README.en.md">English</a> | 中文</p>
 
@@ -57,10 +62,6 @@
 
 DSH Pocket 只做一件事：把本机的 `dsh web` 安全地代理出去。手机打开的就是电脑上那个界面，实时同步，双向操作。装上插件重启 `dsh web`，设置里会多出一个「手机访问」，二维码、密码、隧道、通知都在这一页。
 
-<p align="center">
-  <img src="docs/assets/interface.jpg" alt="手机上的 DSH 界面" width="100%">
-</p>
-
 ## ✨ 亮点
 
 1. **一个包，一个设置页。** 没有核心与适配器要分开装，不需要账号，也不用先准备服务器。移动端适配、二维码、密码、隧道、通知、端口，全在这一页里。
@@ -89,10 +90,6 @@ npx @deepseek-ai/dsh web
 ```
 
 重启后打开 **设置**，左侧会多出 **「手机访问」** 入口，和「通用设置」「模型」同级：
-
-<p align="center">
-  <img src="docs/assets/entry.jpg" alt="手机访问入口" width="70%">
-</p>
 
 手机和电脑连同一个 WiFi，扫页面上的 **「局域网」** 二维码，输入设置页显示的局域网密码，打开的就是电脑上的 DSH。
 
