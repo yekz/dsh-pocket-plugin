@@ -310,3 +310,87 @@ test('handleRequest：GET 回 JSON 快照，其它方法 405', async () => {
   await hub.handleRequest(fakeReq(CREDITS_PATH, 'POST'), res405);
   assert.equal(res405.code, 405);
 });
+
+// ── dsh-opencode-go 三窗口额度：契约钉死，失败静默隐藏 ────────────────
+const GO_QUOTA_PATH = '/plugins/dsh-connect-credits/quota';
+
+function goQuotaData() {
+  return {
+    ok: true,
+    windows: [
+      { key: 'rolling', label: '5 小时', percent: 12, level: 'ok', resetText: '45m 后重置' },
+      { key: 'weekly', label: '每周', percent: 55, level: 'high', resetText: '3d 后重置' },
+      { key: 'monthly', label: '每月', percent: 80, level: 'high', resetText: '12 天后重置' },
+    ],
+    monthlyHigh: true,
+  };
+}
+
+function hubWithGoQuota(goQuotaFetch, onCall = null) {
+  return makeHub({
+    fetch: async (url, opts) => {
+      const u = new URL(url);
+      onCall?.(u.pathname, opts);
+      if (u.pathname === '/') return response({ setCookies: ['dsh-auth-a=v1; Path=/'] });
+      if (u.pathname === GO_QUOTA_PATH) return goQuotaFetch();
+      if (u.pathname.includes('workbuddy')) {
+        return response({ json: { pool: { accounts: [{ accountName: 'A', credits: 100, current: true }] } } });
+      }
+      return response({ status: 404, ok: false });
+    },
+  });
+}
+
+test('goQuota：路由 200 且 windows 三项 → payload.goQuota 按契约深等', async () => {
+  const data = goQuotaData();
+  const calls = [];
+  const hub = hubWithGoQuota(() => response({ json: data }), (pathname, opts) => {
+    calls.push({ pathname, cookie: opts?.headers?.cookie });
+  });
+  const snap = await hub.snapshot();
+
+  assert.equal(snap.status, 'ready');
+  assert.deepEqual(snap.goQuota, { windows: data.windows, monthlyHigh: true });
+  const call = calls.find((c) => c.pathname === GO_QUOTA_PATH);
+  assert.ok(call, 'goQuota 必须走独立路由');
+  assert.equal(call.cookie, 'dsh-auth-a=v1', 'goQuota 必须带 exchange 换到的 cookie');
+});
+
+test('goQuota：路由失败 / ok:false / 字段不全 → 快照不带 goQuota 字段', async () => {
+  const good = goQuotaData();
+  const cases = [
+    ['路由 500', () => response({ status: 500, ok: false })],
+    ['fetch 抛错', () => { throw new Error('boom'); }],
+    ['ok:false', () => response({ json: { ...good, ok: false } })],
+    ['windows 缺失', () => response({ json: { ok: true, monthlyHigh: true } })],
+    ['windows 只有两项', () => response({ json: { ...good, windows: good.windows.slice(0, 2) } })],
+    ['key 越界', () => response({ json: { ...good, windows: [good.windows[0], good.windows[1], { ...good.windows[2], key: 'daily' }] } })],
+    ['key 重复', () => response({ json: { ...good, windows: [good.windows[0], good.windows[1], { ...good.windows[2], key: 'rolling' }] } })],
+    ['percent 非数字', () => response({ json: { ...good, windows: [good.windows[0], good.windows[1], { ...good.windows[2], percent: '80' }] } })],
+    ['percent NaN', () => response({ json: { ...good, windows: [good.windows[0], good.windows[1], { ...good.windows[2], percent: Number.NaN }] } })],
+    ['level 越界', () => response({ json: { ...good, windows: [good.windows[0], good.windows[1], { ...good.windows[2], level: 'warn' }] } })],
+    ['label 缺失', () => response({ json: { ...good, windows: [good.windows[0], good.windows[1], { ...good.windows[2], label: undefined }] } })],
+    ['resetText 缺失', () => response({ json: { ...good, windows: [good.windows[0], good.windows[1], { ...good.windows[2], resetText: undefined }] } })],
+  ];
+  for (const [name, handler] of cases) {
+    const snap = await hubWithGoQuota(handler).snapshot();
+    assert.equal(snap.status, 'ready', `${name}：goQuota 失败不算 credits 失败`);
+    assert.equal(Object.hasOwn(snap, 'goQuota'), false, `${name}：快照不许带 goQuota 字段`);
+  }
+});
+
+test('goQuota 缺失 monthlyHigh 给 false，不伪造 windows', async () => {
+  const data = goQuotaData();
+  delete data.monthlyHigh;
+  const snap = await hubWithGoQuota(() => response({ json: data })).snapshot();
+  assert.deepEqual(snap.goQuota, { windows: data.windows, monthlyHigh: false });
+});
+
+test('goQuota 不进入 totals、不影响 groups', async () => {
+  const plain = await hubWithGoQuota(() => response({ status: 404, ok: false })).snapshot();
+  const withQuota = await hubWithGoQuota(() => response({ json: goQuotaData() })).snapshot();
+  assert.deepEqual(withQuota.totals, plain.totals);
+  assert.deepEqual(withQuota.groups, plain.groups);
+  assert.deepEqual(Object.keys(withQuota.totals), ['credits', 'expiringSoon', 'hasCredits', 'limited']);
+  assert.equal(Object.hasOwn(withQuota.totals, 'goQuota'), false);
+});

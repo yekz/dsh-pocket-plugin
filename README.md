@@ -83,6 +83,8 @@ dsh plugin --profile web update dsh-pocket-plugin --latest -w
 | [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) | 自建中转服务端，部署在你自己的服务器上 |
 | [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) | 积分与界面插件：侧栏积分胶囊与样式收口 |
 
+右栏积分快照由本仓在 Node 侧聚合。dsh-connect-credits 提供三窗口额度路由时，快照带上 `goQuota`；读不到或字段不全时省略该字段，不显示空态或假 0。
+
 ## 遇到问题
 
 先看常见问题与[踩坑清单](./docs/CHANGE_CHECKLIST-PITFALLS.md)。提 issue 请带复现步骤、系统与 Node 版本、完整报错原文。

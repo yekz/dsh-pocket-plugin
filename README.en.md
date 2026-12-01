@@ -83,6 +83,8 @@ The trailing `-w` works around the pnpm 9 workspace-root restriction. Always res
 | [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) | Self-hosted relay server, deployed on your own machine |
 | [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) | Credits and UI plugin: sidebar credits capsule and style fixes |
 
+The right-column credits snapshot is aggregated on the Node side in this repo. When dsh-connect-credits serves the three-window quota route, the snapshot carries `goQuota`. If the route fails or a field is missing, the field is omitted instead of showing an empty state or a fake 0.
+
 ## Problems?
 
 Check the pitfall log [here](./docs/CHANGE_CHECKLIST-PITFALLS.md). When filing an issue, include reproduction steps, your OS and Node version, and the full error text.
