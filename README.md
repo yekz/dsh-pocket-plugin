@@ -87,7 +87,7 @@ dsh plugin --profile web update dsh-pocket-plugin --latest -w
 
 ## 遇到问题
 
-先看常见问题与[踩坑清单](./docs/CHANGE_CHECKLIST-PITFALLS.md)。提 issue 请带复现步骤、系统与 Node 版本、完整报错原文。
+提 issue 请带复现步骤、系统与 Node 版本、完整报错原文。踩坑清单在 [dsh-pocket-app 仓](https://github.com/yekz/dsh-pocket-app/blob/main/CHANGE_CHECKLIST-PITFALLS.md)。
 
 ## License
 

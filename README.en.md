@@ -54,7 +54,7 @@ Install it and restart `dsh web`. A **Phone Access** page appears in Settings. Q
 - **Local proxy**: reverse-proxies `dsh web` to your phone, rewriting `Host` and `Origin` so the phone sees the real computer-side UI.
 - **Phone Access settings page**: generates QR codes, shows the current address and password, toggles LAN and public entry.
 - **Three connection routes**: direct LAN on the same Wi-Fi; self-hosted relay or Tailcat hole punching when away. The computer dials out, so no public IP or port forwarding is needed.
-- **Auth and rate limiting**: LAN requires a password by default, public access always requires a 16-character alphanumeric PIN generated at random. The public PIN is **not auto-rotated** — rotate it yourself in Settings. Five failures in 60 seconds from one IP lock it for 60 seconds.
+- **Auth and rate limiting**: LAN requires a password by default, and public access always requires a 16-character alphanumeric PIN generated at random. The public PIN is **not auto-rotated**. Five failures in 60 seconds from one IP lock it for 60 seconds.
 - **Mobile layout**: native-shell endpoints for sessions, history, model picker and workspace drawer, plus narrow-screen style fixes.
 - **Task notifications**: question, plan review, approval, done and failure, each switchable. No duplicate pop when the page is in the foreground.
 - **Transport tuning**: streamed compression for large responses, EventSources multiplexed into one WebSocket, so long sessions stay responsive.
@@ -87,7 +87,7 @@ The right-column credits snapshot is aggregated on the Node side in this repo. W
 
 ## Problems?
 
-Check the pitfall log [here](./docs/CHANGE_CHECKLIST-PITFALLS.md). When filing an issue, include reproduction steps, your OS and Node version, and the full error text.
+When filing an issue, include reproduction steps, your OS and Node version, and the full error text. The pitfall log lives in the [dsh-pocket-app repo](https://github.com/yekz/dsh-pocket-app/blob/main/CHANGE_CHECKLIST-PITFALLS.md).
 
 ## License
 
