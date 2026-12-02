@@ -129,6 +129,15 @@ export const zh = {
   'unknownError': '未知错误',
   'feedback': '有问题？欢迎到 GitHub Issues 反馈 🙏',
   'logout': '退出登录',
+  'appDownloadTitle': '📲 下载 Pocket App',
+  'appDownloadHint': '手机装好 App，扫码即可把这台电脑的 DSH 装进口袋。',
+  'appDownloadRepo': 'DSH Pocket App · GitHub 仓库主页',
+  'appDownloadRepoUrl': 'https://github.com/yekz/dsh-pocket-app',
+  'appDownloadCta': '去 GitHub 下载 ↗',
+  'appPhilosophyTitle': '设计哲学',
+  'appPhilosophyNative': '原生复刻 DSH 完整会话流，重绘每一种工具卡；手机壳用 Kotlin View 绘制，不套 WebView。',
+  'appPhilosophyProgress': '进行中的会话与任务树、目标、团队任务同屏呈现，进度一眼看清。',
+  'appPhilosophyMulti': '多机分屏、多电脑地址簿；内网优先，回家自动切回。',
 }
 
 /** English dictionary, key-identical to the Chinese source of truth. */
@@ -255,4 +264,13 @@ export const en = {
   'unknownError': 'unknown error',
   'feedback': '🙏 Questions? Open an issue on GitHub',
   'logout': 'Log out',
+  'appDownloadTitle': '📲 Get the Pocket App',
+  'appDownloadHint': 'Install the app on your phone, then scan the QR code below to carry this computer’s DSH in your pocket.',
+  'appDownloadRepo': 'DSH Pocket App · GitHub repository',
+  'appDownloadRepoUrl': 'https://github.com/yekz/dsh-pocket-app',
+  'appDownloadCta': 'Download on GitHub ↗',
+  'appPhilosophyTitle': 'Design philosophy',
+  'appPhilosophyNative': 'A native rebuild of the full DSH session flow, with every tool card redrawn; the phone shell is painted with Kotlin Views, not a WebView.',
+  'appPhilosophyProgress': 'Live sessions, task tree, goals and team tasks appear together. You see progress at a glance.',
+  'appPhilosophyMulti': 'Split-screen across computers and a multi-PC address book. LAN comes first and returns automatically when you are home.',
 }

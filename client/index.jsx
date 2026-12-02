@@ -664,6 +664,25 @@ function PocketSettingsTab({ rpcCall, t }) {
       h('a', { href: 'https://github.com/yekz/dsh-pocket-plugin', target: '_blank', rel: 'noreferrer', style: { color: 'var(--dsw-alias-brand-primary,#3b5bdb)', fontSize: 12, textDecoration: 'none', padding: '6px 4px', whiteSpace: 'nowrap', flexShrink: 0 } }, 'GitHub ↗'),
     ),
 
+    // 顶部常驻：App 下载入口 + 设计哲学（来源为 app 仓 README 的「设计理念」）
+    h('div', { style: { marginTop: 14, border: '1px solid var(--dsw-alias-border-l2,#e5e7eb)', borderRadius: 12, padding: '14px 16px', background: 'var(--dsw-alias-bg-layer-2,#f8f9fb)' } },
+      h('div', { style: { fontSize: 15, fontWeight: 600 } }, t('appDownloadTitle')),
+      h('div', { style: { ...styles.muted, marginTop: 4 } }, t('appDownloadHint')),
+      h('a', {
+        href: t('appDownloadRepoUrl'),
+        target: '_blank',
+        rel: 'noreferrer',
+        style: { ...styles.primary, marginTop: 10, textDecoration: 'none', background: 'var(--dsw-alias-brand-primary,#3b5bdb)' },
+      }, t('appDownloadCta')),
+      h('div', { style: { ...styles.muted, marginTop: 8 } }, t('appDownloadRepo')),
+      h('div', { style: { borderTop: '1px solid var(--dsw-alias-border-l2,#e5e7eb)', marginTop: 12, paddingTop: 10 } },
+        h('div', { style: { fontSize: 13, fontWeight: 600 } }, t('appPhilosophyTitle')),
+        h('ul', { style: { margin: '6px 0 0', paddingLeft: 18, ...styles.muted } },
+          h('li', { style: { marginBottom: 4 } }, t('appPhilosophyNative')),
+          h('li', { style: { marginBottom: 4 } }, t('appPhilosophyProgress')),
+          h('li', null, t('appPhilosophyMulti')))),
+    ),
+
     // 更新横幅：单状态（有更新 / 更新中 / 已更新），桌面端不渲染
     !isDesktop && updateInfo ? h('div', { style: { ...styles.block, borderLeft: '4px solid var(--dsw-alias-state-warn-primary,#b45309)', borderRadius: 8, background: 'var(--dsw-alias-bg-layer-2,#f3f4f6)', padding: '9px 12px', display: 'flex', alignItems: 'center', gap: 10 } },
       h('span', { style: { width: 7, height: 7, borderRadius: '50%', background: 'var(--dsw-alias-state-warn-primary,#b45309)', flexShrink: 0 } }),
