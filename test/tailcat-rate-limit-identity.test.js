@@ -234,7 +234,9 @@ test('login 限速：局域网来源伪造 tailcat 标记与身份头不能换�
       method: 'POST',
       path: '/pocket-login',
       headers: {
-        host: 'abc.pocket.example.com',
+        // Node 24 要求 Host 与 localAddress 的 authority 一致；本例的真实来源是局域网，
+        // Host 如实写局域网地址，伪造的部分只放在 tailcat 标记与身份头上。
+        host: `${lan}:${proxy.port}`,
         'content-type': 'application/x-www-form-urlencoded',
         [TAILCAT_VIA_HEADER]: VIA_TAILCAT,
         [IDENTITY_HEADER]: `tc1.${String(index).repeat(16)}.1`,
