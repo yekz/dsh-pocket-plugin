@@ -1,0 +1,66 @@
+# DSH Pocket：手机访问
+
+装好后重启 `dsh web`，设置页会多出「手机访问」一页。二维码、密码、连接线路、端口与任务通知都在这一页配置。
+
+手机看到的就是电脑上正在运行的同一个界面：同一条 WebSocket，同一份会话状态。手机不是另一套客户端，本插件只负责把请求安全地送到电脑。
+
+## 它做什么
+
+- **本机代理**：把 `dsh web` 反代给手机，改写 `Host` 与 `Origin`，让手机拿到电脑上的真实界面。
+- **设置页**：生成二维码，显示当前地址与密码，开关局域网与公网入口。
+- **三条连接线路**：同一个 WiFi 走局域网直连。人在外面走自建中转或 Tailcat 打洞直连。电脑主动出线，不需要公网 IP 或端口转发。
+- **认证与限速**：局域网默认要密码，公网永远要密码。同一 IP 60 秒失败 5 次锁 60 秒。
+- **移动端适配**：会话、历史、模型选择、工作区抽屉等原生壳端点，以及窄屏样式收口。
+- **任务通知**：等你回答、计划评审、待审批、完成、失败五类事件，按类型开关。
+- **传输优化**：大响应流式压缩，多条 EventSource 合并成一条 WebSocket，长会话不卡。
+
+## 端口与状态
+
+| 项 | 值 | 说明 |
+| --- | --- | --- |
+| 代理端口 | `0.0.0.0:3081` | 被占时顺延到下一个可用端口，设置页显示实际端口 |
+| 上游 | `127.0.0.1:3080` | `dsh web` 本体，端口改变时插件跟随 |
+| 状态目录 | `$DSH_HOME/dsh-pocket/` | `settings.json`、`token`、`token-lan` |
+
+状态目录不随包名改。包名是 `dsh-pocket-plugin`，目录仍是 `dsh-pocket`，老用户升级后配置与令牌不丢。
+
+## 三条线路怎么选
+
+| 线路 | 前提 | 适用 |
+| --- | --- | --- |
+| 局域网 | 手机与电脑同一个 WiFi | 家里、办公室，延迟最低 |
+| 自建中转 | 部署了 [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) | 有自己服务器的用户 |
+| Tailcat 打洞 | 电脑与手机都能出网 | 没有公网 IP、也不想自建服务 |
+
+三条线路可以同时开。App 只认地址簿里的线路，插件不会把内网地址暴露成免认证入口。
+
+## 界面
+
+<p align="center">
+  <img src="assets/screenshots/mobile-task-tree.webp" alt="手机端任务树" width="220">
+  <img src="assets/screenshots/mobile-diff.webp" alt="手机端差异统计" width="220">
+  <img src="assets/screenshots/mobile-unread.webp" alt="手机端会话未读" width="220">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/desktop-split-screen.webp" alt="桌面端多机分屏" width="520">
+</p>
+
+## 排障判据
+
+| 现象 | 先看 | 判据 |
+| --- | --- | --- |
+| 设置页没有「手机访问」 | 插件是否加载 | `dsh plugin --json list` 里 `fiberPhase` 为 `active`；为 `null` 表示模块没加载 |
+| 代理端口不监听 | 本地仓库依赖 | 仓库用 `link:` 装进 profile 时，宿主从这个目录解析依赖，仓库必须先 `npm install` |
+| 打开页面是登录页 | 认证状态 | 局域网首次访问要输密码，公网始终要密码 |
+
+插件仓改代码后，`lib/**` 重启 `dsh web` 生效，`client/**` 要先跑 `node client/build.mjs`。
+
+## 相关仓库
+
+| 仓库 | 负责什么 |
+| --- | --- |
+| dsh-pocket-plugin（本仓） | DSH 宿主插件：设置页、本机代理、认证、三条线路、移动端适配 |
+| [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) | 桌面 Tauri 壳与 Android 原生壳 |
+| [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) | 自建中转服务端 |
+| [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) | 积分与界面插件 |

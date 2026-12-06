@@ -23,7 +23,9 @@
     "icon.svg",
     "cordis.patch.yml",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "docs/DETAIL.md",
+    "docs/assets/screenshots/*.webp"
   ],
   "scripts": {
     "build:client": "node client/build.mjs",
