@@ -40,12 +40,26 @@
 
 ## 发布
 
+发布令牌在 macOS 登录钥匙串，条目名 `dsh-npm-token`。`~/.npmrc` 已写入 npmjs 的 `_authToken`，正常直接发布即可。
+换机器或 `~/.npmrc` 丢了，按下面恢复（令牌不出现在命令历史与日志里）：
+
+```sh
+TOKEN=$(security find-generic-password -s 'dsh-npm-token' -w)
+printf '//registry.npmjs.org/:_authToken=%s\n' "$TOKEN" >> ~/.npmrc
+chmod 600 ~/.npmrc
+npm whoami --registry https://registry.npmjs.org/
+```
+
+`npm whoami` 返回 `chonghuo`＝凭据有效。本机默认 registry 是 npmmirror，发布必须显式走 npmjs：
+
 ```sh
 node client/build.mjs
 npm run check
 npm pack --dry-run
-npm publish --access public
+npm publish --access public --registry https://registry.npmjs.org/
 ```
+
+禁用 `npm adduser` 或把令牌写进命令行参数：前者会覆盖钥匙串里的既有凭据，后者会留在 shell 历史与进程列表。
 
 ## License
 
