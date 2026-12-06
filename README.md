@@ -10,8 +10,6 @@
 
 <p align="center"><a href="README.en.md">English</a> | 中文</p>
 
-<p align="center"><sub>GPL-2.0 · Node ≥ 22 · 当前版本见 <code>package.json</code></sub></p>
-
 > **dsh-pocket-app 的配套插件，装在电脑上。** 它把本机 `dsh web` 安全地代理出去。手机扫一次二维码，看到的就是电脑上正在跑的同一个界面，能实时看，也能直接操作。App 负责在手机和桌面上显示，这个插件负责把电脑上的 DSH 送到位。
 
 ## 功能亮点
@@ -93,4 +91,4 @@ dsh plugin --profile web update dsh-pocket-plugin --latest -w
 
 ## License
 
-[GPL-2.0](./LICENSE)。移动端适配移植自 `dsh-web-mobile`（MIT 许可），版权声明保留在 `client/mobile/LICENSE.dsh-web-mobile`。
+[GPL-2.0](./LICENSE)。移动端适配移植自 `dsh-pocket`（MIT 许可），版权声明保留在 `client/mobile/LICENSE.dsh-web-mobile`。

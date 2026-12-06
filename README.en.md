@@ -10,8 +10,6 @@
 
 <p align="center">English | <a href="README.md">中文</a></p>
 
-<p align="center"><sub>GPL-2.0 · Node ≥ 22 · version in <code>package.json</code></sub></p>
-
 > **The companion plugin for dsh-pocket-app. It runs on your computer.** It safely proxies your local `dsh web` to your phone. Scan a QR code once and your phone shows the exact same interface running on your computer — live view and full control. The app displays it on phone and desktop; this plugin makes the computer-side DSH reachable.
 
 ## Highlights
@@ -93,4 +91,4 @@ When filing an issue, include reproduction steps, your OS and Node version, and 
 
 ## License
 
-[GPL-2.0](./LICENSE). The mobile layout is ported from `dsh-web-mobile` (MIT); its notice is kept in `client/mobile/LICENSE.dsh-web-mobile`.
+[GPL-2.0](./LICENSE). The mobile layout is ported from `dsh-pocket` (MIT); its notice is kept in `client/mobile/LICENSE.dsh-web-mobile`.
