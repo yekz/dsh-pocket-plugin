@@ -96,7 +96,7 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "version": "NaN",
+  "version": "2.12.16",
   "dshPocket": {
     "minRelay": "0.1.0",
     "minApp": "0.3.292"
