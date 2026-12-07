@@ -96,11 +96,11 @@ test('折叠：三连接器按渠道合并，OFM/豆包各成一组，totals 汇
   assert.equal(typeof snap.at, 'number');
   assert.deepEqual(snap.groups.map((g) => g.name), ['WorkBuddy', 'Trae', 'CodeArts', '豆包']);
   assert.deepEqual(snap.groups[0].accounts, [
-    { name: 'A', credits: 100, expiringSoon: 5, current: true, limit: null },
-    { name: 'B', credits: 40, expiringSoon: null, current: false, limit: null },
+    { name: 'A', credits: 100, expiringSoon: 5, current: true, limit: null, region: 'cn' },
+    { name: 'B', credits: 40, expiringSoon: null, current: false, limit: null, region: 'global' },
   ]);
   assert.deepEqual(snap.groups[1].accounts, [
-    { name: 'T', credits: 20, expiringSoon: 2, current: true, limit: null },
+    { name: 'T', credits: 20, expiringSoon: 2, current: true, limit: null, region: 'cn' },
   ]);
   assert.deepEqual(snap.groups[2].accounts, [
     { name: 'C', credits: 7, expiringSoon: null, current: false, limit: null },
@@ -137,7 +137,7 @@ test('缺值给 null：credits / expiringSoon / limit 不写 0', async () => {
 
   assert.equal(snap.groups.length, 1, '只有一条来源有账号');
   const [empty, limited] = snap.groups[0].accounts;
-  assert.deepEqual(empty, { name: '空', credits: null, expiringSoon: null, current: false, limit: null });
+  assert.deepEqual(empty, { name: '空', credits: null, expiringSoon: null, current: false, limit: null, region: 'cn' });
   assert.equal(limited.credits, null, 'credits 缺值不能写成 0');
   assert.equal(limited.expiringSoon, null, 'expiringSoon 缺值不能写成 0');
   assert.equal(typeof limited.limit, 'string');

@@ -382,10 +382,32 @@ test('creditsForModelGroup 只回一个合计，没匹配不拿全局串兜底',
     { name: 'WorkBuddy 国内版', accounts: [{ credits: 0.25 }] },
     { name: 'Trae', accounts: [{ credits: 20 }] },
   ] });
-  assert.equal(creditsForModelGroup({ id: 'workbuddy', name: 'WorkBuddy' }, map), '150.75', '同名渠道的账号并成一个合计');
-  assert.equal(creditsForModelGroup({ id: 'trae-global' }, map), '20', '区域后缀也应归到同一渠道');
+  assert.equal(creditsForModelGroup({ id: 'workbuddy', name: 'WorkBuddy' }, map), '150.75', '没区域字段时维持同名渠道合并');
   assert.equal(creditsForModelGroup({ id: 'mystery', name: '未知渠道' }, map), null);
   assert.equal(creditsForModelGroup({}, map), null, '没有分组键就不猜');
+});
+
+test('creditsForModelGroup 按区域取各自池，国内与国际不再同值', () => {
+  const map = creditsBySupplier({ groups: [
+    { name: 'WorkBuddy', accounts: [
+      { credits: 6000, region: 'cn' },
+      { credits: 7259.9, region: 'global' },
+    ] },
+    { name: 'Trae', accounts: [
+      { credits: 12, region: 'cn' },
+      { credits: 8, region: 'ai' },
+    ] },
+  ] });
+  assert.equal(creditsForModelGroup({ id: 'workbuddy', name: 'WorkBuddy' }, map), '6000', '国内组只取国内池');
+  assert.equal(creditsForModelGroup({ id: 'workbuddy-global', name: 'WorkBuddy Global' }, map), '7259.9', '国际组只取国际池');
+  assert.equal(creditsForModelGroup({ id: 'trae', name: 'Trae' }, map), '12');
+  assert.equal(creditsForModelGroup({ id: 'trae-global' }, map), '8', 'Trae 国际区实际 region 是 ai');
+});
+
+test('区域组缺区域读数不回退合计', () => {
+  const map = creditsBySupplier({ groups: [{ name: 'WorkBuddy', accounts: [{ credits: 13259.9 }] }] });
+  assert.equal(creditsForModelGroup({ id: 'workbuddy', name: 'WorkBuddy' }, map), '13259.9');
+  assert.equal(creditsForModelGroup({ id: 'workbuddy-global', name: 'WorkBuddy Global' }, map), null, '没有独立国际池就不画，不能拿合计顶');
 });
 
 test('models.list 真机分组 id 不收到全局积分串', async () => {
@@ -427,6 +449,20 @@ test('models.list 按渠道把积分写进对应分组，不把全局串复制�
   assert.equal(data.groups[2].credits, undefined, '没有匹配渠道的分组不该带积分');
   assert.equal(data.groups[3].credits, '宿主自带 7', '宿主自带的组尾积分不能被覆盖');
   assert.equal(data.credits, 'WorkBuddy 100 · WorkBuddy 50 · Trae 20', '顶层全局串仍保留');
+});
+
+test('models.list 国内与国际模型分组各拿各的积分', async () => {
+  const apiProxy = { sessions: { models: async () => ({ result: { ok: true, value: { groups: [
+    { id: 'workbuddy', name: 'WorkBuddy', models: [{ id: 'wb-1', name: 'WB' }] },
+    { id: 'workbuddy-global', name: 'WorkBuddy Global', models: [{ id: 'wb-g-1', name: 'WBG' }] },
+  ] } } }) } };
+  const creditsOf = async () => ({ groups: [
+    { name: 'WorkBuddy', accounts: [{ credits: 6000, region: 'cn' }, { credits: 7259.9, region: 'global' }] },
+  ] });
+  const { handler } = harness({ apiProxy, creditsOf });
+  const { data } = await post(handler, { action: 'models.list', sessionId: 's1' });
+  assert.equal(data.groups[0].credits, '6000');
+  assert.equal(data.groups[1].credits, '7259.9');
 });
 
 test('team.get 回可用性与开关状态', async () => {
