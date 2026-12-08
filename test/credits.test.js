@@ -328,10 +328,10 @@ function goQuotaData() {
 
 function hubWithGoQuota(goQuotaFetch, onCall = null) {
   return makeHub({
-    gatewayInvoker: async (namespace, method, args) => {
+    quotaReader: async () => {
       const r = await goQuotaFetch();
       if (!r.ok) throw new Error('quota http ' + r.status);
-      return { result: { ok: true, value: await r.json() } };
+      return await r.json();
     },
     fetch: async (url, opts) => {
       const u = new URL(url);
