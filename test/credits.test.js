@@ -346,6 +346,30 @@ function hubWithGoQuota(goQuotaFetch, onCall = null) {
   });
 }
 
+test('goQuota：RPC 原始 rolling/weekly/monthly 归一化成三圆环', async () => {
+  const { createCreditsHub } = await import('../lib/credits.mjs');
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    const u = new URL(url);
+    if (u.pathname === '/') return response({ setCookies: ['dsh-auth-a=v1; Path=/'] });
+    if (u.pathname === '/api/opencodeGoUsage/read') {
+      calls.push(JSON.parse(opts.body));
+      return response({ json: { type: 'server-response', result: { ok: true, value: {
+        rolling: { status: 'ok', percent: 1, resetsAt: '2026-12-09T00:00:00.000Z' },
+        weekly: { status: 'ok', percent: 2, resetsAt: '2026-12-14T00:00:00.000Z' },
+        monthly: { status: 'ok', percent: 3, resetsAt: '2026-12-26T00:00:00.000Z' },
+      } } } });
+    }
+    if (u.pathname.includes('workbuddy')) return response({ json: { pool: { accounts: [{ accountName: 'A', credits: 1 }] } } });
+    return response({ status: 404, ok: false });
+  };
+  const hub = createCreditsHub({ dshPort: 3099, launchToken: () => 'tok', fetch: fetchImpl });
+  const snap = await hub.snapshot();
+  assert.equal(snap.goQuota.windows.length, 3);
+  assert.deepEqual(snap.goQuota.windows.map(w => w.label), ['5 小时', '每周', '每月']);
+  assert.equal(calls[0].method, 'opencodeGoUsage/read');
+  assert.deepEqual(calls[0].payload, { args: {} });
+});
 test('goQuota：路由 200 且 windows 三项 → payload.goQuota 按契约深等', async () => {
   const data = goQuotaData();
   const calls = [];
