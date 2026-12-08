@@ -60,69 +60,6 @@ function makeHub(overrides = {}) {
   });
 }
 
-test('文件桥：有快照文件时优先用它，不再逐个读 HTTP 路由', async () => {
-  const snapshot = {
-    ok: true, at: 1234, totals: { credits: 7 },
-    groups: [{ name: 'WorkBuddy', accounts: [] }],
-    goQuota: { windows: [
-      { key: 'rolling', label: '5 小时', percent: 10, level: 'ok', resetText: '1h 重置' },
-      { key: 'weekly', label: '每周', percent: 20, level: 'ok', resetText: '2d 重置' },
-      { key: 'monthly', label: '每月', percent: 30, level: 'ok', resetText: '3d 重置' },
-    ], monthlyHigh: false },
-  };
-  const calls = [];
-  const hub = makeHub({
-    snapshotFile: () => '/tmp/dsh-connect-credits-snapshot.json',
-    readFile: (file) => JSON.stringify(snapshot),
-    fetch: async (url) => { calls.push(String(url)); return response({ status: 404, ok: false }); },
-  });
-  const got = await hub.snapshot();
-  assert.equal(got.goQuota.windows.length, 3);
-  assert.equal(calls.length, 0, '有文件就不该再发 HTTP 请求');
-});
-
-test('文件桥：没装插件（文件不存在）时退回 HTTP 取数，不画空态', async () => {
-  const calls = [];
-  const hub = makeHub({
-    snapshotFile: () => '/tmp/missing-snapshot.json',
-    readFile: () => { const e = new Error('ENOENT'); e.code = 'ENOENT'; throw e; },
-    fetch: async (url) => {
-      calls.push(String(url));
-      const u = new URL(url);
-      if (u.pathname === '/') return response({ setCookies: ['dsh-auth-a=v1; Path=/'] });
-      if (u.pathname.includes('workbuddy')) return response({ json: { pool: { accounts: [{ accountName: 'A', credits: 5 }] } } });
-      if (u.pathname.includes('quota')) return response({ status: 404, ok: false });
-      return response({ status: 404, ok: false });
-    },
-  });
-  const got = await hub.snapshot();
-  assert.equal(got.goQuota, undefined, '文件不存在时不补 goQuota 空对象');
-  assert.ok(calls.length > 0, '文件不存在时应退回 HTTP 取数');
-});
-test('文件桥：文件 mtime 变化立刻跳过 120 秒缓存', async () => {
-  let mtime = 100;
-  let reads = 0;
-  const snapshot = (v) => ({ ok: true, at: v, totals: { credits: v }, groups: [],
-    goQuota: { windows: [
-      { key: 'rolling', label: '5 小时', percent: v, level: 'ok', resetText: '1h 重置' },
-      { key: 'weekly', label: '每周', percent: v, level: 'ok', resetText: '2d 重置' },
-      { key: 'monthly', label: '每月', percent: v, level: 'ok', resetText: '3d 重置' },
-    ], monthlyHigh: false } });
-  let current = 1;
-  const hub = makeHub({
-    snapshotFile: () => '/tmp/snap.json',
-    statFile: () => ({ mtimeMs: mtime }),
-    readFile: () => { reads++; return JSON.stringify(snapshot(current)); },
-    fetch: async () => response({ status: 404, ok: false }),
-    ttlMs: 120000,
-  });
-  const first = await hub.snapshot();
-  assert.equal(first.totals.credits, 1);
-  current = 2; mtime = 200;
-  const second = await hub.snapshot();
-  assert.equal(second.totals.credits, 2, '文件变了要立刻重读，不等 TTL');
-  assert.equal(reads, 2);
-});
 test('折叠：三连接器按渠道合并，OFM/豆包各成一组，totals 汇总所有账号', async () => {
   const fetchImpl = async (url) => {
     const u = new URL(url);
@@ -391,6 +328,11 @@ function goQuotaData() {
 
 function hubWithGoQuota(goQuotaFetch, onCall = null) {
   return makeHub({
+    gatewayInvoker: async (namespace, method, args) => {
+      const r = await goQuotaFetch();
+      if (!r.ok) throw new Error('quota http ' + r.status);
+      return { result: { ok: true, value: await r.json() } };
+    },
     fetch: async (url, opts) => {
       const u = new URL(url);
       onCall?.(u.pathname, opts);
@@ -414,9 +356,7 @@ test('goQuota：路由 200 且 windows 三项 → payload.goQuota 按契约深�
 
   assert.equal(snap.status, 'ready');
   assert.deepEqual(snap.goQuota, { windows: data.windows, monthlyHigh: true });
-  const call = calls.find((c) => c.pathname === GO_QUOTA_PATH);
-  assert.ok(call, 'goQuota 必须走独立路由');
-  assert.equal(call.cookie, 'dsh-auth-a=v1', 'goQuota 必须带 exchange 换到的 cookie');
+  assert.equal(calls.some((c) => c.pathname === GO_QUOTA_PATH), false, 'goQuota 不再走 HTTP 路由');
 });
 
 test('goQuota：路由失败 / ok:false / 字段不全 → 快照不带 goQuota 字段', async () => {
