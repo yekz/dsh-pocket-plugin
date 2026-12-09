@@ -25,6 +25,23 @@ const NOTIFY_KIND_ROWS = [
 const name = 'dsh-pocket';
 const inject = ['slots', 'connection', 'layout', 'locale', 'sessionLogDownload'];
 
+// pocket 品牌 app 图标（与 icon.svg 同一枚几何 P：浅底、深色 P、红色块）。
+// 设置页页头与设置菜单条目共用，避免两处出现不同图形。size 默认 34（页头），
+// 设置菜单传入宿主给的 16px。
+const AppIcon = ({ size = 34 }) => h('svg', {
+  viewBox: '0 0 36 36', width: size, height: size, 'aria-label': 'DSH Pocket',
+  style: { display: 'block', flexShrink: 0 },
+},
+  h('rect', { width: 36, height: 36, rx: 8, fill: '#F4F3EE' }),
+  h('g', { fill: '#121211' },
+    h('rect', { x: 9, y: 8, width: 3.4, height: 20 }),
+    h('rect', { x: 12.4, y: 8, width: 10, height: 3.4 }),
+    h('rect', { x: 22.4, y: 11.4, width: 3.4, height: 3.4 }),
+    h('rect', { x: 12.4, y: 14.8, width: 10, height: 3.4 }),
+  ),
+  h('rect', { x: 22.4, y: 21.2, width: 3.4, height: 3.4, fill: '#D2341F' }),
+);
+
 // 词典在 pocket-locales.js；这里只做「取 key → 替换 {占位符} → 字符串」。
 // 不依赖 DSH t() 的插值能力，避免行为不一致。
 function fmt(t, key, vars) {
@@ -643,19 +660,10 @@ function PocketSettingsTab({ rpcCall, t }) {
     }
   };
 
-  // 页头：真实品牌图标 + 标题 + 副标题 + GitHub 入口（设计稿 v3）
-  const crabLogo = h('svg', { viewBox: '0 0 1024 1024', width: 34, height: 34, 'aria-label': 'DSH Pocket' },
-    h('g', { fill: '#DA765C' },
-      h('rect', { x: 320, y: 320, width: 384, height: 48 }), h('rect', { x: 224, y: 464, width: 576, height: 96 }), h('rect', { x: 320, y: 560, width: 384, height: 96 }),
-      h('rect', { x: 320, y: 656, width: 48, height: 96 }), h('rect', { x: 416, y: 656, width: 48, height: 96 }), h('rect', { x: 560, y: 656, width: 48, height: 96 }), h('rect', { x: 656, y: 656, width: 48, height: 96 }),
-      h('rect', { x: 320, y: 368, width: 48, height: 48 }), h('rect', { x: 416, y: 368, width: 192, height: 48 }), h('rect', { x: 656, y: 368, width: 48, height: 48 })),
-    h('g', { fill: '#141413' }, h('rect', { x: 368, y: 368, width: 48, height: 48 }), h('rect', { x: 608, y: 368, width: 48, height: 48 })),
-  );
-
   return h('div', { style: styles.card },
     // 页头
     h('div', { style: { display: 'flex', alignItems: 'flex-start', gap: 13 } },
-      h('span', { style: { width: 46, height: 46, borderRadius: 12, background: 'var(--dsw-alias-bg-layer-2,#f2f3ee)', display: 'grid', placeItems: 'center', flexShrink: 0 } }, crabLogo),
+      h('span', { style: { width: 46, height: 46, borderRadius: 12, background: 'var(--dsw-alias-bg-layer-2,#f2f3ee)', display: 'grid', placeItems: 'center', flexShrink: 0 } }, h(AppIcon, { size: 34 })),
       h('div', { style: { minWidth: 0, flex: 1 } },
         h('strong', { style: { fontSize: 19, fontWeight: 600, letterSpacing: '-.01em' } }, t('title')),
         h('div', { style: styles.muted }, t('subtitle')),
@@ -1158,6 +1166,14 @@ export function apply(ctx) {
         inject: () => ({ rpcCall, t: translate }),
       },
       PocketSettingsTab,
+    ),
+  );
+  // 设置菜单里「手机访问」条目的图标：槽位 id 必须与 settings.section 的 id 相同，
+  // 否则宿主不渲染；不注册时显示的是默认齿轮。传入宿主给的 size（16px）。
+  ctx.slots.inject('settings.section.icon', () =>
+    ctx.slots.register(
+      { name: 'settings.section.icon', id: 'pocket' },
+      ({ size }) => h(AppIcon, { size: size || 16 }),
     ),
   );
 }
