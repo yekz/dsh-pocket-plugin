@@ -52,6 +52,8 @@ npm whoami --registry https://registry.npmjs.org/
 
 `npm whoami` 返回 `chonghuo`＝凭据有效。本机默认 registry 是 npmmirror，发布必须显式走 npmjs：
 
+> 发版后不核验 npm 传播：`npm publish` 返回成功即视为完成，不要再跑 `npm view`、下载 `dist.tarball` 或反复查版本。npm 的 staged 发布有传播延迟，短时查到旧版本或 tarball 404 属正常；重复 publish 会撞 E409，禁止用重发去「修」延迟。
+>
 ```sh
 node client/build.mjs
 npm run check
