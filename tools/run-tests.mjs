@@ -11,6 +11,20 @@ import { WRAPPER_TEMP_PREFIX } from './clean-temp-dirs.mjs'
 
 const args = process.argv.slice(2)
 
+// Node 的 http.request 会读这些变量。测试里大量用例连本机回环/局域网地址，
+// 代理变量会把这些请求劫持到代理服务器而挂住（典型症状：限速用例 30s 超时）。
+// 测试进程一律不继承代理；这不影响被测代码自身对代理的处理（那由用例自行 stub）。
+const PROXY_ENV_KEYS = [
+  'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY',
+  'http_proxy', 'https_proxy', 'all_proxy',
+]
+
+function withoutProxy(env) {
+  const clean = { ...env }
+  for (const name of PROXY_ENV_KEYS) delete clean[name]
+  return clean
+}
+
 function run(env) {
   const result = spawnSync(process.execPath, args, { stdio: 'inherit', env })
   if (result.error) {
@@ -21,11 +35,11 @@ function run(env) {
 }
 
 if (process.platform !== 'darwin') {
-  process.exit(run(process.env))
+  process.exit(run(withoutProxy(process.env)))
 }
 
 const tempRoot = mkdtempSync(join(tmpdir(), WRAPPER_TEMP_PREFIX))
-const env = { ...process.env, TMPDIR: tempRoot, TMP: tempRoot, TEMP: tempRoot }
+const env = { ...withoutProxy(process.env), TMPDIR: tempRoot, TMP: tempRoot, TEMP: tempRoot }
 let status = 1
 try {
   status = run(env)
