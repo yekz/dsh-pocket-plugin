@@ -12,7 +12,9 @@ import {
   isImageAttachment,
   collectImageAttachments,
   imageAttachmentsFromEvents,
+  deriveTurns,
 } from '../lib/native/history.mjs';
+import { MAX_IMAGES } from '../lib/native/send.mjs';
 
 function imageBlock(id, mediaType = 'image/png') {
   return { type: 'image', attachment: { attachmentId: id, mediaType, bytes: 10 } };
@@ -20,6 +22,14 @@ function imageBlock(id, mediaType = 'image/png') {
 
 function event(type, data) {
   return { type, data, time: 1 };
+}
+
+/** 真人 user 事件：deriveTurns 只认 source.kind === 'user'。 */
+function realUser(content) {
+  return event('user/message', {
+    source: { kind: 'user' },
+    content: [{ type: 'text', text: '看图' }, ...content],
+  });
 }
 
 function fakeRes() {
@@ -153,4 +163,63 @@ test('失败响应也带 images 空数组，形状与成功响应一致', async 
   await createNativeHistory({ ctx }).handleRequest(fakeReq(`${NATIVE_HISTORY_PATH}?sessionId=s1`), res);
   assert.equal(res.statusCode, 200);
   assert.deepEqual(JSON.parse(res.body), { ok: false, turns: [], total: 0, nextBefore: 0, images: [] });
+});
+
+// 用户气泡缩略图：user turn 带图片引用，App 据引用现取字节重画。
+test('deriveTurns：真人 user turn 带 images 引用，按出现顺序、去重、上限同源 MAX_IMAGES', () => {
+  const blocks = [];
+  for (let i = 1; i <= MAX_IMAGES + 2; i += 1) {
+    blocks.push({ type: 'image', attachment: { attachmentId: 'img-' + i, mediaType: 'image/png', name: i + '.png' } });
+  }
+  blocks.push({ type: 'image', attachment: { attachmentId: 'img-1', mediaType: 'image/png', name: 'again.png' } });
+  const turns = deriveTurns([realUser(blocks)]);
+  assert.equal(turns.length, 1);
+  assert.deepEqual(turns[0].images, [
+    { attachmentId: 'img-1', mediaType: 'image/png', name: '1.png' },
+    { attachmentId: 'img-2', mediaType: 'image/png', name: '2.png' },
+    { attachmentId: 'img-3', mediaType: 'image/png', name: '3.png' },
+    { attachmentId: 'img-4', mediaType: 'image/png', name: '4.png' },
+  ]);
+  assert.equal(new Set(turns[0].images.map((ref) => ref.attachmentId)).size, MAX_IMAGES);
+});
+
+test('deriveTurns：user turn 认 image/* 的 file 块，name 缺失回空串', () => {
+  const turns = deriveTurns([realUser([
+    { type: 'file', attachment: { attachmentId: 'f1', mediaType: 'image/jpeg' } },
+    { type: 'file', attachment: { attachmentId: 'f2', mediaType: 'application/pdf' } },
+  ])]);
+  assert.deepEqual(turns[0].images, [
+    { attachmentId: 'f1', mediaType: 'image/jpeg', name: '' },
+  ]);
+});
+
+test('deriveTurns：纯文字与注入 user turn 不带 images 字段', () => {
+  const text = deriveTurns([realUser([])]);
+  assert.equal('images' in text[0], false);
+  const injected = deriveTurns([event('user/message', {
+    source: { kind: 'runtime-context' },
+    content: [{ type: 'text', text: '上下文' }, imageBlock('ctx-img')],
+  })]);
+  assert.ok(injected.every((turn) => !('images' in turn)));
+});
+
+test('deriveTurns：user turn 的 images 只有引用，不夹带图片字节', () => {
+  const turns = deriveTurns([realUser([imageBlock('no-bytes')])]);
+  assert.deepEqual(Object.keys(turns[0].images[0]).sort(), ['attachmentId', 'mediaType', 'name']);
+  assert.ok(!('bytes' in turns[0].images[0]));
+  assert.ok(!('data' in turns[0].images[0]));
+});
+
+test('history 响应：turns 里的 user turn 带 images 引用，不下发图片字节', async () => {
+  const events = [realUser([imageBlock('wire-img')])];
+  const calls = [];
+  const res = fakeRes();
+  await createNativeHistory({ ctx: ctxWithEvents(events, calls) })
+    .handleRequest(fakeReq(NATIVE_HISTORY_PATH + '?sessionId=s1'), res);
+  assert.equal(res.statusCode, 200);
+  const body = JSON.parse(res.body);
+  assert.deepEqual(body.turns[0].images, [
+    { attachmentId: 'wire-img', mediaType: 'image/png', name: '' },
+  ]);
+  assert.deepEqual(calls, [], '用户气泡缩略图只带引用，字节按需另取');
 });
