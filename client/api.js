@@ -40,6 +40,8 @@ export const POCKET_ENDPOINTS = Object.freeze({
   tailcatEnroll: 'tailcat.enroll',
   tailcatPair: 'tailcat.pair',
   tailcatRevoke: 'tailcat.revoke',
+  // 一键安全退出：撤销所有访问凭证（本机急停）。
+  securityRevoke: 'security.revoke',
 });
 
 /** 语义化版本比较：a > b 返回正数，相等 0，a < b 负数（数字段 + 预发布后缀）。 */
