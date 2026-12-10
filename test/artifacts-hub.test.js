@@ -60,6 +60,29 @@ function makeHub(overrides = {}) {
   });
 }
 
+test('present-only：默认不读 workspace/changes，也不取 changes.summary', async () => {
+  let summaryCalls = 0;
+  const hub = makeHub({
+    loadEvents: async () => [changesRec(9, 5), deliverableRec(3, 1, [{ path: '/w/report.md' }])],
+    loadChangesSummary: async () => { summaryCalls += 1; return { cwd: '/w', files: [{ path: 'a.md' }] }; },
+  });
+  const snap = await hub.snapshot('s-present');
+  assert.equal(summaryCalls, 0, '产物只取 present，不该再为 changed 产物读 summary');
+  assert.deepEqual(snap.artifacts.map((a) => a.source), ['delivered'], 'changed 产物不该再出现在右栏');
+  hub.stop();
+});
+
+test('取数窗口只读最近几轮，不再扫 2000 条会话历史', async () => {
+  let seen = null;
+  const hub = makeHub({
+    loadEvents: async (_sid, _signal, opts) => { seen = opts; return []; },
+  });
+  await hub.snapshot('s-window');
+  assert.ok(seen, '窗口参数必须传到 loadEvents');
+  assert.ok(seen.maxMessages <= 300, `窗口上限必须收窄，实际 ${seen.maxMessages}`);
+  hub.stop();
+});
+
 test('snapshot：交付事件解析成产物，命中缓存后不再读宿主', async () => {
   let calls = 0;
   const hub = makeHub({
@@ -80,6 +103,7 @@ test('snapshot：交付事件解析成产物，命中缓存后不再读宿主', 
 test('snapshot：只取最近一轮改动，summary 缺失也降级为空', async () => {
   let seenSeq = null;
   const hub = makeHub({
+    includeChanged: true,
     loadEvents: async () => [changesRec(4, 2), changesRec(9, 5)],
     loadChangesSummary: async (sid, seq) => { seenSeq = seq; return null; },
   });
@@ -91,6 +115,7 @@ test('snapshot：只取最近一轮改动，summary 缺失也降级为空', asyn
 
 test('getWorkspaceRoots：收集 summary.cwd 供产物端点白名单放行会话工作区', async () => {
   const hub = makeHub({
+    includeChanged: true,
     loadEvents: async () => [changesRec(9, 5)],
     loadChangesSummary: async () => ({
       cwd: '/ws/session-workspace',
@@ -107,6 +132,7 @@ test('getWorkspaceRoots：收集 summary.cwd 供产物端点白名单放行会�
 test('snapshot：sessionId 为空时 resolveSession 解析真实会话，changed 项带上它', async () => {
   let resolved = '';
   const hub = makeHub({
+    includeChanged: true,
     loadEvents: async () => [changesRec(9, 5)],
     loadChangesSummary: async () => ({
       cwd: '/ws',
@@ -358,6 +384,7 @@ test('预览全链：summary.cwd 解析 + 白名单放行 + handler 返回正文
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, 'HELLO_PREVIEW_BODY');
   const hub = makeHub({
+    includeChanged: true,
     loadEvents: async () => [changesRec(9, 5)],
     loadChangesSummary: async () => ({
       cwd: ws,
@@ -431,7 +458,7 @@ test('下载 handler：isAllowed 缺失或非函数一律 403', async () => {
   assert.equal(denied.code, 403);
 });
 
-test('产物取数请求三轮窗口，能覆盖上一轮的交付事件', async () => {
+test('产物取数只请求最近两轮窗口，冷会话不在整段历史上卡住', async () => {
   let payload = null;
   const hub = createArtifactsHub({
     loadEvents: async (_sid, _signal, opts) => { payload = opts; return []; },
@@ -440,7 +467,8 @@ test('产物取数请求三轮窗口，能覆盖上一轮的交付事件', async
   });
   await hub.snapshot('session-x');
   assert.ok(payload, 'loadEvents 必须收到窗口参数');
-  assert.equal(payload.turnWindow?.minTurns, 3, '至少覆盖三轮');
+  assert.equal(payload.turnWindow?.minTurns, 2, '只覆盖最近两轮的交付事件');
+  assert.equal(payload.maxMessages, 300, '窗口上限必须收窄，避免扫 2000 条消息');
   hub.stop();
 });
 

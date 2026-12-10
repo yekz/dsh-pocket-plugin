@@ -76,6 +76,7 @@ test('M-8：会话工作区内的兄弟文件仍可下载，收窄只针对交�
   writeFileSync(listed, 'LISTED');
   writeFileSync(sibling, 'WORKSPACE_SIBLING');
   const hub = createArtifactsHub({
+    includeChanged: true,
     loadEvents: async () => [{
       type: 'event',
       event: { type: 'workspace/changes', seq: 2, data: { turn: 1 } },
