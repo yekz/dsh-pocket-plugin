@@ -59,7 +59,7 @@ Setelah dipasang, mulai ulang `dsh web`, dan halaman pengaturan akan bertambah s
 - **Halaman pengaturan Aplikasi remote ponsel**: membuat kode QR, menampilkan alamat dan kata sandi saat ini, serta menyalakan atau mematikan akses LAN dan akses publik.
 - **Tiga jalur koneksi**: WiFi yang sama lewat LAN langsung; saat di luar, lewat relay mandiri atau Tailcat hole punching. Komputer yang aktif membuka koneksi, jadi tidak perlu IP publik atau port forwarding.
 - **Autentikasi dan pembatasan laju**: LAN secara default memerlukan kata sandi, akses publik selalu memerlukan kata sandi. PIN publik berupa 16 karakter alfanumerik acak dan **tidak diperbarui otomatis**. Lima kegagalan dalam 60 detik dari IP yang sama mengunci 60 detik, menahan brute force.
-- **Adaptasi seluler**: endpoint native shell untuk sesi, riwayat, pemilihan model, dan laci workspace, serta perapian gaya halaman di layar sempit.
+- **Adaptasi seluler**: endpoint native shell untuk sesi, riwayat, pemilihan model, dan laci workspace, serta penyesuaian gaya halaman di layar sempit.
 - **Notifikasi tugas**: lima jenis peristiwa—menunggu jawaban, tinjauan rencana, menunggu persetujuan, selesai, gagal—dapat dinyalakan per jenis, dan tidak muncul ganda saat halaman berada di depan.
 - **Optimasi transfer**: respons besar dikompresi secara streaming, beberapa EventSource digabung menjadi satu WebSocket, sesi panjang tidak tersendat.
 
@@ -72,13 +72,13 @@ dsh plugin --profile web add dsh-pocket-plugin -w
 npx @deepseek-ai/dsh web   # berlaku setelah restart
 ```
 
-Peningkatan:
+Pembaruan:
 
 ```sh
 dsh plugin --profile web update dsh-pocket-plugin --latest -w
 ```
 
-`-w` di akhir perintah melewati batasan pnpm 9 pada workspace root. Setelah memasang atau meningkatkan, `dsh web` harus dimulai ulang; proses yang berjalan tidak memuat kode baru secara hot.
+`-w` di akhir perintah melewati batasan pnpm 9 pada workspace root. Setelah memasang atau memperbarui, `dsh web` harus dimulai ulang; proses yang berjalan tidak memuat kode baru secara hot.
 
 ## Repositori terkait
 
@@ -87,7 +87,7 @@ dsh plugin --profile web update dsh-pocket-plugin --latest -w
 | [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) | Shell Tauri desktop dan shell native Android: halaman sesi, buku alamat multi-komputer, tampilan terbagi, dan notifikasi |
 | dsh-pocket-plugin (repo ini) | Plugin host DSH: halaman pengaturan Aplikasi remote ponsel, proksi lokal, autentikasi, tiga jalur koneksi, adaptasi seluler |
 | [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) | Server relay mandiri, dipasang di server Anda sendiri |
-| [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) | Plugin kredit dan antarmuka: kapsul kredit di sidebar dan perapian gaya |
+| [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) | Plugin kredit dan antarmuka: kapsul kredit di sidebar dan penyesuaian gaya |
 
 Snapshot kredit di kolom kanan diagregasi di sisi Node oleh repo ini. Saat dsh-connect-credits menyediakan rute kuota tiga jendela, snapshot membawa `goQuota`; jika tidak terbaca atau kolomnya tidak lengkap, kolom itu dihilangkan, bukan menampilkan keadaan kosong atau 0 palsu.
 
@@ -97,4 +97,4 @@ Saat membuka issue, sertakan langkah reproduksi, versi sistem dan Node, serta te
 
 ## License
 
-[GPL-2.0](./LICENSE). Adaptasi seluler diporting dari `dsh-pocket` (lisensi MIT), pemberitahuan hak cipta dipertahankan di `client/mobile/LICENSE.dsh-web-mobile`.
+[GPL-2.0](./LICENSE). Adaptasi seluler diadopsi dari `dsh-pocket` (lisensi MIT), pemberitahuan hak cipta dipertahankan di `client/mobile/LICENSE.dsh-web-mobile`.

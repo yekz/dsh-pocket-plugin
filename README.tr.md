@@ -43,7 +43,7 @@
 **Masaüstü**
 
 <p align="center">
-  <img src="docs/assets/screenshots/desktop-split-screen.webp" alt="Masaüstünde çoklu makine bölünmüş görünümü" width="100%">
+  <img src="docs/assets/screenshots/desktop-split-screen.webp" alt="Masaüstünde çoklu makine bölünmüş görünüm" width="100%">
 </p>
 
 <p align="center">
@@ -56,9 +56,9 @@
 Kurduktan sonra `dsh web` komutunu yeniden başlatın; ayarlar sayfasına “Telefon Uzak Uygulaması” adlı bir sayfa eklenir. QR kodu, parola, bağlantı yolları, port ve bildirimler bu sayfada yapılandırılır.
 
 - **Yerel proxy**: `dsh web` hizmetini telefona ters proxy olarak aktarır, `Host` ve `Origin` başlıklarını yeniden yazar, böylece telefon bilgisayardaki gerçek arayüzü alır.
-- **Telefon Uzak Uygulaması ayarlar sayfası**: QR kodu üretir, geçerli adresi ve parolayı gösterir, yerel ağ ve genel ağ girişini açar kapatır.
+- **Telefon Uzak Uygulaması ayarlar sayfası**: QR kodu üretir, geçerli adresi ve parolayı gösterir, yerel ağ ve genel ağ girişini açar veya kapatır.
 - **Üç bağlantı yolu**: aynı WiFi üzerinden yerel ağ ile doğrudan; dışarıdayken kendi relay sunucunuz veya Tailcat delik açma ile doğrudan. Bağlantıyı bilgisayar başlatır, genel IP ya da port yönlendirme gerekmez.
-- **Kimlik doğrulama ve hız sınırı**: yerel ağ varsayılan olarak parola ister, genel ağ her zaman parola ister. Genel PIN rastgele 16 haneli alfanümeriktir ve **otomatik olarak yenilenmez**. Aynı IP'den 60 saniyede 5 başarısız deneme 60 saniye kilit uygular, kaba kuvvet denemelerini engeller.
+- **Kimlik doğrulama ve hız sınırı**: yerel ağ varsayılan olarak parola ister, genel ağ her zaman parola ister. Genel PIN rastgele 16 haneli alfanümeriktir ve **otomatik olarak yenilenmez**. Aynı IP'den 60 saniyede 5 başarısız deneme 60 saniye kilitler, kaba kuvvet denemelerini engeller.
 - **Mobil uyarlama**: oturum, geçmiş, model seçimi, çalışma alanı çekmecesi gibi yerel kabuk uç noktaları ve dar ekranda sayfa stillerinin toparlanması.
 - **Görev bildirimleri**: yanıt bekleyen, plan incelemesi, onay bekleyen, tamamlandı, başarısız olmak üzere beş olay türü, türe göre açılıp kapatılır; sayfa ön plandayken tekrar açılır pencere göstermez.
 - **Aktarım iyileştirmesi**: büyük yanıtlar akış halinde sıkıştırılır, birden çok EventSource tek bir WebSocket'te birleştirilir, uzun oturumlar takılmaz.
