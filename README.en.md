@@ -13,7 +13,7 @@
 
 > **Companion app: [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app), installers in [releases](https://github.com/yekz/dsh-pocket-app/releases/latest).**
 >
-> **This plugin installs into DSH on your computer.** It safely proxies your local `dsh web` to your phone. Scan a QR code once and your phone shows the exact same interface running on your computer — live view and full control. The app displays it on phone and desktop; this plugin makes the computer-side DSH reachable.
+> **This plugin installs into DSH on your computer.** With dsh-pocket-app you can keep using that same computer's DSH from your phone when you're away — and for some of it (streaming sessions, task progress) the phone experience is better than the desktop one. Scan a QR code once and the computer's sessions are live on your phone, ready to drive.
 
 ## Highlights
 
