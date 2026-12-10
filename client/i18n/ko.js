@@ -92,6 +92,7 @@ export default {
     'tailcatTitle': 'Tailcat 직결',
     'tailcatHint': '켜면 휴대폰이 내부 네트워크나 중계에 연결되는 즉시 직결 터널을 자동으로 맺습니다. 추가 조작이 필요 없습니다',
     'notifyTitle': '작업 알림',
+    'notifyManagedByApp': '작업 알림은 이제 DSH Pocket 앱에서 통합 관리합니다. 앱의 「설정 → 알림 및 권한」에서 조정하세요.',
     'notifyHint': '작업 완료, 작업 실패 종료, Agent가 답을 기다리며 멈출 때 알림을 보냅니다. 페이지가 백그라운드이거나 화면이 잠겨 있어도 받을 수 있습니다',
     'notifyGranted': '✅ 알림이 허용되었습니다. 이벤트가 발생하면 시스템 알림 센터에 표시됩니다',
     'notifyAllow': '알림 허용',

@@ -57,10 +57,11 @@ test('三线路共用状态胶囊与开关', () => {
   assert.ok(Object.hasOwn(en, 'stateOff'), 'en 缺 stateOff');
 });
 
-test('通知区写明两道闸门的关系', () => {
-  assert.ok(Object.hasOwn(zh, 'notifyTwoGates'), 'zh 缺 notifyTwoGates');
-  assert.ok(Object.hasOwn(en, 'notifyTwoGates'), 'en 缺 notifyTwoGates');
-  assert.match(ui, /t\('notifyTwoGates'\)/, '通知区要渲染串联说明');
+test('通知区说明由 App 统一管理，电脑侧不再放开关', () => {
+  assert.ok(Object.hasOwn(zh, 'notifyManagedByApp'), 'zh 缺 notifyManagedByApp');
+  assert.ok(Object.hasOwn(en, 'notifyManagedByApp'), 'en 缺 notifyManagedByApp');
+  assert.match(ui, /t\('notifyManagedByApp'\)/, '通知区要渲染 App 接管说明');
+  assert.doesNotMatch(ui, /notifySetEnabled|notifySetKind/, '电脑侧设置页不再调用通知开关 RPC');
 });
 
 test('按钮规格统一：全页一个 .pocket-set-btn，颜色只用 data-tone 区分', () => {

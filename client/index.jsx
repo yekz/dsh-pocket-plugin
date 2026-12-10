@@ -192,9 +192,6 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
   const [updateInfo, setUpdateInfo] = useState(null); // { current, latest, updating, result, startedAt } | null
   const [updateConfirmOpen, setUpdateConfirmOpen] = useState(false); // 更新前显式确认（预览版本后安装）
   const [isDesktop, setIsDesktop] = useState(false); // DSH Desktop（Electron）环境：更新/重启由桌面版管理
-  // 浏览器通知权限：由代理注入的脚本暴露在 window.__dshPocketNotify（页面同源，
-  // 只要本次页面注入成功就能读到）。设置页只负责「问一次权限」+ 展示当前状态。
-  const [notifyPerm, setNotifyPerm] = useState('unknown');
   const [now, setNow] = useState(Date.now()); // 每秒 tick，驱动倒计时
   // 明文 PIN 与组合二维码按需从独立 RPC 端点取（安全修复 P0）：
   // status 每 3 秒轮询一次，只回 tokenSet/lanTokenSet 布尔，不再回明文 PIN 与 addQr 组合码。
@@ -284,13 +281,6 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
       clearInterval(t);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, []);
-
-  // 通知权限只能由浏览器给：每 2 秒读一次（用户在地址栏改了权限也能同步）
-  useEffect(() => {
-    setNotifyPerm(readNotifyPerm());
-    const t = setInterval(() => setNotifyPerm(readNotifyPerm()), 2000);
-    return () => clearInterval(t);
   }, []);
 
   // 每次页面加载清掉自动刷新标记——这样下次重启（更新后）才能再次触发自动刷新
@@ -460,53 +450,6 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
       const r = await call(POCKET_ENDPOINTS.lanAuthSetEnabled, { on });
       setStatus((s) => ({ ...s, lanAuthEnabled: r.lanAuthEnabled }));
     } catch { /* 忽略 */ }
-  };
-
-  // 读/申请通知权限。权限是浏览器按 origin 记的，申请必须发生在用户手势里
-  // （点这个按钮就是手势），所以能给用户一个「现在允许」的明确入口。
-  const readNotifyPerm = () => {
-    try {
-      const api = globalThis.__dshPocketNotify;
-      if (api?.permission) return api.permission();
-      return globalThis.Notification?.permission ?? 'unsupported';
-    } catch { return 'unsupported'; }
-  };
-  const requestNotifyPerm = async () => {
-    try {
-      const api = globalThis.__dshPocketNotify;
-      const next = api?.requestPermission
-        ? await api.requestPermission()
-        : await globalThis.Notification.requestPermission();
-      setNotifyPerm(next ?? readNotifyPerm());
-    } catch {
-      setNotifyPerm(readNotifyPerm());
-    }
-  };
-
-  const setNotify = async (on) => {
-    try {
-      const r = await call(POCKET_ENDPOINTS.notifySetEnabled, { on });
-      const enabled = r.notifyEnabled !== false;
-      setStatus((s) => ({ ...s, notifyEnabled: enabled }));
-      // 打开开关就顺手问一次权限：用户点这个开关的意图就是要收通知
-      if (enabled && readNotifyPerm() === 'default') void requestNotifyPerm();
-    } catch (err) {
-      setError(err.message);
-    }
-  };
-
-  // 逐类型开关：只关掉这一类事件，其它类照旧。乐观更新 + 失败回滚，
-  // 因为 RPC 往返期间用户已经在看开关的状态。
-  const setNotifyKind = async (kind, on) => {
-    // 只记当前 key 的旧值：并发切两个开关时，第一发失败不能把第二发已成功的也抹回去。
-    const before = status?.notifyKinds?.[kind];
-    setStatus((s) => (s ? { ...s, notifyKinds: { ...(s.notifyKinds ?? {}), [kind]: on } } : s));
-    try {
-      await call(POCKET_ENDPOINTS.notifySetKind, { kind, on });
-    } catch (err) {
-      setStatus((s) => (s ? { ...s, notifyKinds: { ...(s.notifyKinds ?? {}), [kind]: before } } : s));
-      setError(err.message);
-    }
   };
 
   const setMobileRightbar = async (on) => {
@@ -959,33 +902,9 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
           Switch(status?.mobileRightbarEnabled !== false, () => setMobileRightbar(status?.mobileRightbarEnabled === false))),
       )),
 
-    // 04 任务通知：总闸 + 权限 + 逐类型
+    // 04 任务通知：由 DSH Pocket App 统一管理，电脑侧不再放开关。
     section('04', t('notifyTitle'),
-      h('div', null,
-        setRow(t('notifyTitle'), t('notifyHint'),
-          Switch(status?.notifyEnabled !== false, () => setNotify(status?.notifyEnabled === false))),
-        subRow(t('notifyTwoGates'), null,
-          notifyPerm === 'granted'
-            ? h('div', { className: 'pocket-set-note ok' }, t('notifyGranted'))
-            : h('div', { style: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' } },
-              h('button', { className: 'pocket-set-btn', onClick: requestNotifyPerm },
-                notifyPerm === 'denied' ? t('notifyRetry') : t('notifyAllow')),
-              h('span', { className: 'pocket-set-note' },
-                notifyPerm === 'unsupported' ? t('notifyUnsupported') : notifyPerm === 'denied' ? t('notifyDenied') : t('notifyAsk')))),
-        status?.notifyKinds
-          ? h('div', { style: { marginTop: 4 } },
-            h('div', { className: 'pocket-set-kicker' }, t('notifyKindsTitle')),
-            h('div', { className: 'pocket-set-note', style: { marginBottom: 4 } }, t('notifyKindsHint')),
-            ...NOTIFY_KIND_ROWS.map(([kind, labelKey]) => h('div', { key: kind, className: 'pocket-set-sub', style: { gridTemplateColumns: 'minmax(0,1fr) auto' } },
-              h('div', { className: 'pocket-set-sub-title', style: { fontWeight: 400, opacity: status?.notifyEnabled === false ? 0.5 : 1 } }, t(labelKey)),
-              h('div', { className: 'pocket-set-row-ctl' },
-                Switch(status?.notifyKinds?.[kind] !== false && status?.notifyEnabled !== false, () => {
-                  if (status?.notifyEnabled === false) return;
-                  setNotifyKind(kind, status?.notifyKinds?.[kind] === false);
-                })),
-            )))
-          : null,
-      )),
+      h('div', { className: 'pocket-set-note' }, t('notifyManagedByApp'))),
 
     // 05 维护
     section('05', t('maintainSection'),

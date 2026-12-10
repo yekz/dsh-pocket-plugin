@@ -92,6 +92,7 @@ export default {
     'tailcatTitle': 'Tailcat direct tunnel',
     'tailcatHint': 'Once on, the phone pairs the direct tunnel automatically over LAN or relay — nothing else to do',
     'notifyTitle': 'Task notifications',
+    'notifyManagedByApp': 'Task notifications are now managed and delivered by the DSH Pocket app. Adjust them in App Settings → Notifications & permissions.',
     'notifyHint': 'Notify you when a task finishes, fails, or the agent stops to ask a question — works while the page is in the background or the phone is locked',
     'notifyGranted': '✅ Notifications allowed — events will appear in your system notification center',
     'notifyAllow': 'Allow notifications',

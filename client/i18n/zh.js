@@ -92,6 +92,7 @@ export default {
     'tailcatTitle': 'Tailcat 直连',
     'tailcatHint': '开启后，手机连上内网或中转即自动配对直连隧道，无需额外操作',
     'notifyTitle': '任务通知',
+    'notifyManagedByApp': '任务通知现由 DSH Pocket App 统一管理与推送，请在 App 的「设置 → 通知与权限」中调整。',
     'notifyHint': '任务完成、任务失败终止、Agent 停下来等你回答时弹通知；页面在后台或锁屏也能收到',
     'notifyGranted': '✅ 已允许通知，事件发生时会弹在系统通知中心',
     'notifyAllow': '允许通知',

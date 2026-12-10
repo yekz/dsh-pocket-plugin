@@ -9,7 +9,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer, request as httpRequest } from 'node:http';
 
-import { createNotifyHub, notifyScript, NOTIFY_PATH } from '../lib/notify.mjs';
+import { readFileSync } from 'node:fs';
+import { createNotifyHub, notifyScript, NOTIFY_PATH, NOTIFY_STREAM_PATH } from '../lib/notify.mjs';
 
 const SID = 'sess-1';
 const session = (extra = {}) => ({ id: SID, header: { id: SID, ...extra } });
@@ -643,4 +644,57 @@ test('user/message 的 user-question-reply 按 callId 清问号（超时后补�
   assert.match(hub.listSignals()[SID].waiting, /补答这题/, '别人的回答不能清这一问');
   hub.onSessionEvent(session(), reply('c2'));
   assert.equal(hub.listSignals()[SID].waiting, '', '自己的补答要灭问号');
+});
+
+// App 接管系统通知后，点击必须知道跳哪条会话。通知项要带 sessionId；
+// 只带正文里的会话标题不足以定位（标题可重名、会变）。
+test('通知项携带 sessionId，供桌面 App 点击后打开对应会话', () => {
+  const hub = createNotifyHub({ sendNative: (item) => {} });
+  hub.onSessionEvent(session(), { type: 'session/title', data: { title: '修登录' } });
+  hub.onSessionEvent(session(), { type: 'turn/end', data: { turn: 1, reason: { kind: 'completed' } } });
+
+  const list = hub.listItems();
+  assert.equal(list.length, 1);
+  assert.equal(list[0].sessionId, SID, '通知项必须带 sessionId，点击才能跳对应会话');
+});
+
+
+test('App 通知流：SSE 订阅后新通知实时推送，断开后移除订阅', () => {
+  const hub = createNotifyHub({ sendNative: () => {} });
+  const chunks = [];
+  let onClose = null;
+  const res = {
+    status: 0,
+    headers: {},
+    writeHead(status, headers) { this.status = status; this.headers = headers; },
+    write(chunk) { chunks.push(String(chunk)); return true; },
+    on() {},
+    end() {},
+    destroy() {},
+  };
+  const req = {
+    url: NOTIFY_STREAM_PATH,
+    on(event, fn) { if (event === 'close') onClose = fn; },
+  };
+
+  assert.equal(hub.handleRequest(req, res), undefined, '流端点由 handleRequest 自己持有连接');
+  assert.equal(res.status, 200);
+  assert.match(res.headers['content-type'] ?? '', /text\/event-stream/);
+  assert.ok(chunks[0].includes('retry: 3000'), '先给客户端重连间隔');
+
+  hub.push({ kind: 'done', title: '完成', body: '正文', url: '/', sessionId: SID });
+  const frame = chunks.find((chunk) => chunk.includes('id: 1'));
+  assert.ok(frame, '新通知要实时写一帧');
+  assert.ok(frame.includes(`"sessionId":"${SID}"`), '帧里带 sessionId，App 才能跳会话');
+
+  onClose?.();
+  const before = chunks.length;
+  hub.push({ kind: 'done', title: '断开后', body: '不应写入', url: '/' });
+  assert.equal(chunks.length, before, '客户端断开后不得继续写');
+});
+
+test('proxy 把 App 通知流端点挂到本地短路，不转发上游', () => {
+  const proxy = readFileSync(new URL('../lib/proxy.mjs', import.meta.url), 'utf8');
+  assert.match(proxy, /NOTIFY_STREAM_PATH/, 'proxy 必须导入流端点常量');
+  assert.match(proxy, /notifyPath === NOTIFY_STREAM_PATH/, 'proxy 必须把流端点交给 notify hub');
 });
