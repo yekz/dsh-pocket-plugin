@@ -6,21 +6,17 @@
 //
 // 只做扫码同屏：浏览器推送依赖 Google FCM 等境外服务，国内直连不可用，不接入。
 
-import { createElement as h, memo, useEffect, useRef, useState } from 'react';
+import { createElement as h, memo, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { POCKET_RPC_CHANNEL, POCKET_ENDPOINTS, MOBILE_RIGHTBAR_ATTRIBUTE, MOBILE_RIGHTBAR_EVENT, MIN_LENGTH, MAX_LENGTH, redactStatus, compareVersions } from './api.js';
 import { mobileApply } from './mobile/mobile-apply.tsx';
-import { NS as POCKET_NS, zh as POCKET_ZH, en as POCKET_EN } from './pocket-locales.js';
-
-// 逐类型通知开关的行（kind → 词典 key）。顺序即设置页展示顺序，与 lib/notify.mjs 的
-// NOTIFY_KINDS 一致：先「在等你的」，后「跑完了的」。
-const NOTIFY_KIND_ROWS = [
-  ['ask', 'notifyKindAsk'],
-  ['plan', 'notifyKindPlan'],
-  ['approval', 'notifyKindApproval'],
-  ['done', 'notifyKindDone'],
-  ['error', 'notifyKindError'],
-];
+import {
+  NS as POCKET_NS,
+  MOBILE_NS,
+  bindTranslate,
+  dictionariesFor,
+  resolveCopyLocale,
+} from './i18n/index.js';
 
 const name = 'dsh-pocket';
 const inject = ['slots', 'connection', 'layout', 'locale', 'sessionLogDownload'];
@@ -42,7 +38,7 @@ const AppIcon = ({ size = 34 }) => h('svg', {
   h('rect', { x: 22.4, y: 21.2, width: 3.4, height: 3.4, fill: '#D2341F' }),
 );
 
-// 词典在 pocket-locales.js；这里只做「取 key → 替换 {占位符} → 字符串」。
+// 词典在 client/i18n/（单源）；这里只做「取 key → 替换 {占位符} → 字符串」。
 // 不依赖 DSH t() 的插值能力，避免行为不一致。
 function fmt(t, key, vars) {
   let s = t(key);
@@ -184,7 +180,9 @@ function sameStatus(prev, next) {
   return true;
 }
 
-function PocketSettingsTab({ rpcCall, t }) {
+function PocketSettingsTab({ rpcCall, t, locale }) {
+  // 直接订阅 DSH locale：插件不保存独立语言偏好，语言选择器与 DSH 同步。
+  const localeSnapshot = useSyncExternalStore(locale.subscribe, locale.getSnapshot);
 
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -220,7 +218,7 @@ function PocketSettingsTab({ rpcCall, t }) {
 
   const call = async (endpoint, payload) => {
     const res = await rpcCall(endpoint, payload);
-    if (!res?.ok) throw new Error(res?.error?.message ?? 'RPC failed');
+    if (!res?.ok) throw new Error(res?.error?.message ?? t('rpcFailed'));
     return res.value;
   };
 
@@ -382,7 +380,7 @@ function PocketSettingsTab({ rpcCall, t }) {
     }
     setBusy(true);
     setError(null);
-    setTunnelState({ phase: 'starting', detail: '正在开启…', startedAt: Date.now() });
+    setTunnelState({ phase: 'starting', detail: t('tunnelStartingDetail'), startedAt: Date.now() });
     try {
       setStatus(await call(POCKET_ENDPOINTS.tunnelStart, { disclaimer: true }));
     } catch (err) {
@@ -653,7 +651,7 @@ function PocketSettingsTab({ rpcCall, t }) {
     const s = String(msg ?? '');
     const i = s.indexOf(' | ');
     if (i < 0) return s;
-    return (t('ok') === POCKET_ZH.ok ? s.slice(0, i) : s.slice(i + 3)).trim();
+    return (resolveCopyLocale(localeSnapshot.active) === 'zh' ? s.slice(0, i) : s.slice(i + 3)).trim();
   };
   // 轻量 Toast：操作成功/失败后短暂提示（自动消失，不打断操作）
   const [toast, setToast] = useState(null);
@@ -796,7 +794,7 @@ function PocketSettingsTab({ rpcCall, t }) {
       addInfo?.addQr
         ? h('div', null,
           h('div', { className: 'pocket-set-qr' },
-            h(QrImage, { src: addInfo.addQr, alt: 'App QR', style: { width: 160, height: 160 } }),
+            h(QrImage, { src: addInfo.addQr, alt: t('addQrAlt'), style: { width: 160, height: 160 } }),
             h('div', { className: 'pocket-set-qr-main' },
               h('div', { className: 'pocket-set-qr-title' }, t('addQrTitle')),
               h('div', { className: 'pocket-set-qr-hint' }, t('addQrHint')),
@@ -936,6 +934,13 @@ function PocketSettingsTab({ rpcCall, t }) {
     // 03 系统
     section('03', t('systemSection'),
       h('div', null,
+        setRow(t('language'), t('languageHint'),
+          h('select', {
+            className: 'pocket-set-select',
+            'aria-label': t('language'),
+            value: localeSnapshot.active,
+            onChange: (e) => locale.setLocale(e.target.value),
+          }, localeSnapshot.locales.map((item) => h('option', { key: item.id, value: item.id }, item.label)))),
         setRow(t('proxyPort'),
           (status?.proxyPortSetting || 0) && status?.proxyPort && status.proxyPortSetting !== status.proxyPort
             ? fmt(t, 'proxyPortPending', { live: status.proxyPort, next: status.proxyPortSetting })
@@ -989,7 +994,7 @@ function PocketSettingsTab({ rpcCall, t }) {
         setRow(t('resetFactory'), t('resetIntro'),
           h('button', { className: 'pocket-set-btn', 'data-tone': 'danger', onClick: () => setResetOpen(true) }, t('resetGo'))),
         setRow(t('feedback'), t('developer'),
-          h('a', { href: 'https://github.com/yekz/dsh-pocket-plugin/issues', target: '_blank', rel: 'noreferrer', className: 'pocket-set-link' }, 'GitHub Issues ↗')),
+          h('a', { href: 'https://github.com/yekz/dsh-pocket-plugin/issues', target: '_blank', rel: 'noreferrer', className: 'pocket-set-link' }, t('feedbackCta'))),
         // 一键安全退出：始终显示（桌面与手机都能做本机急停），点击二次确认。
         setRow(t('securityRevoke'), t('securityRevokeIntro'),
           h('button', { className: 'pocket-set-btn', 'data-tone': 'danger', onClick: () => setRevokeOpen(true), disabled: revoking }, revoking ? '…' : t('securityRevoke'))),
@@ -1251,9 +1256,23 @@ export function apply(ctx) {
   const rpcCall = (endpoint, payload, signal) =>
     ctx.connection.rpc.call(POCKET_RPC_CHANNEL, endpoint, payload, signal);
 
-  // 设置页签接入 DSH 本地化：注册 pocket 词典（zh/en），并绑定一个随当前 locale 切换的 t()。
-  const translate = ctx.locale.bind(POCKET_NS);
-  ctx.effect(() => ctx.locale.register(POCKET_NS, { zh: POCKET_ZH, en: POCKET_EN }), 'dsh-pocket: pocket locale dictionaries');
+  // 文案单源：设置页与移动端共用 client/i18n 的同一份词典。
+  // 语言本身完全跟随 DSH：这里只注册词典 + 补 DSH 尚未内置的韩语语言包，
+  // 不保存任何插件私有语言偏好。
+  const translate = bindTranslate(() => ctx.locale.getLocale().active, POCKET_NS);
+  ctx.effect(() => ctx.locale.register(POCKET_NS, dictionariesFor(POCKET_NS)), 'dsh-pocket: pocket locale dictionaries');
+  ctx.effect(() => ctx.locale.register(MOBILE_NS, dictionariesFor(MOBILE_NS)), 'dsh-pocket: mobile locale dictionaries');
+  ctx.effect(() => {
+    // DSH 已内置 zh/en/ja/es/fr/de/ru/pt，韩语由插件补上；
+    // 已存在时不再重复注册（重复 addLanguage 会抛错）。
+    const hasKorean = ctx.locale.getLocale().locales.some((item) => String(item.id).toLowerCase() === 'ko');
+    return hasKorean ? () => {} : ctx.locale.addLanguage({ id: 'ko', label: '한국어', fallback: 'en' });
+  }, 'dsh-pocket: Korean language pack');
+  const localeBridge = {
+    subscribe: (onChange) => ctx.locale.subscribe(onChange),
+    getSnapshot: () => ctx.locale.getLocale(),
+    setLocale: (id) => ctx.locale.setLocale(id),
+  };
 
   // 设置一级入口（与 通用设置/模型/插件 同级，order 1 = 通用之后、最外层）
   ctx.slots.inject('settings.section', () =>
@@ -1263,7 +1282,7 @@ export function apply(ctx) {
         id: 'pocket',
         order: 1,
         label: () => translate('section'),
-        inject: () => ({ rpcCall, t: translate }),
+        inject: () => ({ rpcCall, t: translate, locale: localeBridge }),
       },
       PocketSettingsTab,
     ),

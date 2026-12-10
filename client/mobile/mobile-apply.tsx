@@ -7,16 +7,8 @@ import { startFileGuard } from './fileGuard.ts'
 import { subscribeDom, mutationElement, type AttributeBatch, type ContentBatch } from './domScheduler.ts'
 import { MOBILE_CSS } from './mobile.css.ts'
 import { POCKET_RPC_CHANNEL, POCKET_ENDPOINTS, MOBILE_RIGHTBAR_ATTRIBUTE, MOBILE_RIGHTBAR_EVENT, MOBILE_MAX_PX } from '../api.js'
-import { NS, en, zh } from './locales.ts'
-import type { MobileNavKey } from './locales.ts'
+import { MOBILE_NS, bindTranslate } from '../i18n/index.js'
 import { resolveLayout, persistLayoutFromUrl } from './layout-mode.mjs'
-
-declare module '@deepseek-ai/dsh-client-ui-slots' {
-  interface LocaleNamespaceMap {
-    /** Directory-drawer controls copy. */
-    'pocketMobileNav': MobileNavKey
-  }
-}
 
 /**
  * Mobile-adaptive shell, browser half: injects the mobile stylesheet, then
@@ -41,8 +33,9 @@ export function mobileApply(ctx): void {
     narrow = { matches: true, addEventListener: () => {}, removeEventListener: () => {} } as MediaQueryList;
   }
 
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-mobile-nav: dictionaries')
-  const navT = ctx.locale.bind(NS) as (key: MobileNavKey) => string
+  // 词典由 client/index.jsx 统一注册；这里只绑定一个随 DSH locale 实时取值的 t()。
+  // 不支持的语言由 i18n 统一回退中文（见 client/i18n/index.js）。
+  const navT = bindTranslate(() => ctx.locale.getLocale().active, MOBILE_NS)
 
   ctx.effect(() => {
     let active = true
@@ -572,7 +565,7 @@ export function mobileApply(ctx): void {
   ctx.effect(() => {
     if (!narrow.matches) return () => {}
     const PHRASES = ['加载提供方目录失败', 'Settings are unavailable in this browser']
-    const NOTICE = '手机上不支持模型设置，请去电脑端修改设置'
+    const NOTICE = navT('modelSettingsUnsupported')
     // 取包含报错文案的最深节点，避免把外层大容器整块清掉。
     const findDeepest = (el: Element): Element => {
       let deepest = el
@@ -614,8 +607,8 @@ export function mobileApply(ctx): void {
     name: 'conversation.session.header.actions',
     id: 'mobile-nav-toggle',
     order: 10,
-    locale: NS,
     inject: () => ({
+      t: navT,
       toggleSidebar: () => ctx.layout.toggleSidebar(),
     }),
   }, MobileNavToggle))
@@ -624,8 +617,8 @@ export function mobileApply(ctx): void {
     name: 'shell.overlay',
     id: 'mobile-nav-overlay',
     order: 10,
-    locale: NS,
     inject: () => ({
+      t: navT,
       toggleSidebar: () => ctx.layout.toggleSidebar(),
     }),
   }, MobileNavOverlay))
@@ -638,8 +631,8 @@ export function mobileApply(ctx): void {
     name: 'sidebar.footer.action',
     id: 'mobile-nav-session-log',
     order: 10,
-    locale: NS,
     inject: () => ({
+      t: navT,
       downloadSessionLog: (sessionId: string) => ctx.sessionLogDownload.download(sessionId),
       toggleSidebar: () => ctx.layout.toggleSidebar(),
     }),

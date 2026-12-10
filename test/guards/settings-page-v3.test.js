@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 const ui = readFileSync(new URL('../../client/index.jsx', import.meta.url), 'utf8');
 const css = ui;
-const { zh, en } = await import('../../client/pocket-locales.js');
+const { zh, en } = await import('../../client/i18n/index.js');
 
 test('版式骨架：编号分区 + 96px 栏 + 细分隔线', () => {
   assert.match(ui, /const section = \(no, title, body\)/, '要有编号分区渲染器');

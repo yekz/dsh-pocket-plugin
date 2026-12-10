@@ -1,6 +1,5 @@
 import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import * as primitives from '@deepseek-ai/dsh-client-ui-primitives'
-import { NS } from './locales.ts'
 import { MobileIcon } from './MobileIcon.tsx'
 import { resolveMobileIcons } from './icon-compat.mjs'
 
@@ -8,7 +7,7 @@ import { resolveMobileIcons } from './icon-compat.mjs'
 const icons = resolveMobileIcons(primitives)
 
 /** Full props for the session-header directory toggle. */
-export interface MobileNavToggleProps extends PropsRuntime<'conversation.session.header.actions'>, PropsLocale<typeof NS> {
+export interface MobileNavToggleProps extends PropsRuntime<'conversation.session.header.actions'>, PropsLocale<'pocketMobileNav'> {
   /** Bound ctx.layout.toggleSidebar(). */
   toggleSidebar: () => void
 }

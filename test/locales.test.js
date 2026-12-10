@@ -1,35 +1,118 @@
-// 设置页 i18n 词典完整性（PR #36）：zh/en key 集合必须一致、占位符一致、
-// 源码 t()/fmt() 引用的 key 必须都在词典中——防止加字符串时 key 不同步（英文漏翻/白屏 key）。
+// 设置页/移动端 i18n 词典完整性：zh/en/ja/ko/ru 的 key 集合、占位符、源码引用必须一致。
+// 单源在 client/i18n/；locale/*.json 由 tools/gen-locales.mjs 从同一份 meta 生成。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  LOCALE_IDS, FALLBACK_LOCALE, LANGUAGE_LABELS, catalogs,
+  zh, en, ja, ko, ru, pocketMobileNav, pluginMeta,
+  translate, resolveCopyLocale, normalizeLocale, dictionariesFor, NS, MOBILE_NS,
+} from '../client/i18n/index.js';
+import { renderLocaleJson } from '../tools/gen-locales.mjs';
 
-const { NS, zh, en } = await import('../client/pocket-locales.js');
-
+const root = fileURLToPath(new URL('..', import.meta.url));
+const read = (rel) => readFileSync(join(root, rel), 'utf8');
+const byId = { zh, en, ja, ko, ru };
 const ph = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
-test('pocket 词典：zh/en key 集合完全一致', () => {
-  const zhKeys = Object.keys(zh).sort();
-  const enKeys = Object.keys(en).sort();
-  assert.deepEqual(enKeys, zhKeys, 'en 与 zh 的 key 必须一一对应');
-  assert.ok(zhKeys.length >= 40, `词典 key 数异常（${zhKeys.length}）——i18n 重构后应有 40+`);
+test('首批语言固定为 zh/en/ja/ko/ru，回退中文', () => {
+  assert.deepEqual([...LOCALE_IDS], ['zh', 'en', 'ja', 'ko', 'ru']);
+  assert.equal(FALLBACK_LOCALE, 'zh');
+  assert.deepEqual(Object.keys(LANGUAGE_LABELS), [...LOCALE_IDS]);
+  assert.equal(LANGUAGE_LABELS.ko, '한국어');
+  for (const id of LOCALE_IDS) assert.equal(typeof byId[id], 'object', `${id} 词典缺失`);
 });
 
-test('pocket 词典：占位符 {placeholder} 在 zh/en 中一致', () => {
-  for (const key of Object.keys(zh)) {
-    assert.deepEqual(ph(en[key]), ph(zh[key]), `key "${key}" 的占位符在 zh/en 不一致`);
+test('pocket 与 pocketMobileNav：五种语言 key 集合完全一致', () => {
+  for (const ns of [NS, MOBILE_NS]) {
+    const base = Object.keys(catalogs.zh[ns]).sort();
+    assert.ok(base.length >= (ns === NS ? 40 : 5), `${ns} key 数异常（${base.length}）`);
+    for (const id of LOCALE_IDS) {
+      assert.deepEqual(Object.keys(catalogs[id][ns]).sort(), base, `${id} 的 ${ns} key 与 zh 不一致`);
+    }
+  }
+  assert.equal(NS, 'pocket');
+  assert.equal(MOBILE_NS, 'pocketMobileNav');
+  assert.equal(zh.section, '手机访问');
+  assert.equal(en.section, 'Phone access');
+});
+
+test('占位符 {placeholder} 在五种语言中一致', () => {
+  for (const ns of [NS, MOBILE_NS]) {
+    for (const key of Object.keys(catalogs.zh[ns])) {
+      const expected = ph(catalogs.zh[ns][key]);
+      for (const id of LOCALE_IDS) {
+        assert.deepEqual(ph(catalogs[id][ns][key]), expected, `${id}/${ns}/${key} 占位符不一致`);
+      }
+    }
   }
 });
 
-test('pocket 词典：源码 t()/fmt() 引用的 key 都在词典中', () => {
-  const src = readFileSync(new URL('../client/index.jsx', import.meta.url), 'utf8');
+test('译文非空，且不含零宽空格或 BOM', () => {
+  for (const id of LOCALE_IDS) {
+    for (const ns of [NS, MOBILE_NS]) {
+      for (const [key, value] of Object.entries(catalogs[id][ns])) {
+        assert.equal(typeof value, 'string', `${id}/${ns}/${key} 必须是字符串`);
+        assert.ok(value.trim().length > 0, `${id}/${ns}/${key} 不能为空`);
+        assert.ok(!/[\u200b\ufeff]/.test(value), `${id}/${ns}/${key} 含零宽字符/BOM`);
+      }
+    }
+  }
+});
+
+test('源码引用的 key 都在词典中（设置页 + 移动端 + 语言切换）', () => {
+  const files = [
+    'client/index.jsx',
+    'client/mobile/mobile-apply.tsx',
+    'client/mobile/fileGuard.ts',
+    'client/mobile/MobileDrawerFooter.tsx',
+    'client/mobile/MobileNavOverlay.tsx',
+    'client/mobile/MobileNavToggle.tsx',
+  ];
   const used = new Set();
-  for (const m of src.matchAll(/\bt\('([^']+)'\)/g)) used.add(m[1]);
-  for (const m of src.matchAll(/fmt\(t,\s*'([^']+)'/g)) used.add(m[1]);
-  const missing = [...used].filter((k) => !(k in zh));
+  for (const file of files) {
+    const src = read(file);
+    for (const m of src.matchAll(/\bt\('([^']+)'\)/g)) used.add(m[1]);
+    for (const m of src.matchAll(/\bnavT\('([^']+)'\)/g)) used.add(m[1]);
+    for (const m of src.matchAll(/fmt\(t,\s*'([^']+)'/g)) used.add(m[1]);
+  }
+  const missing = [...used].filter((key) => !Object.hasOwn(zh, key) && !Object.hasOwn(pocketMobileNav.zh, key));
   assert.deepEqual(missing, [], '源码引用了词典中不存在的 key');
-  // section 经 translate() 调用，单独校验
-  assert.equal(zh.section, '手机访问', 'tab 标签中文');
-  assert.equal(en.section, 'Phone access', 'tab 标签英文');
-  assert.equal(NS, 'pocket', 'namespace 固定');
+});
+
+test('DSH 未支持的语言回退中文，地区后缀归一', () => {
+  assert.equal(resolveCopyLocale('fr'), 'zh');
+  assert.equal(resolveCopyLocale('es-MX'), 'zh');
+  assert.equal(resolveCopyLocale('pt-BR'), 'zh');
+  assert.equal(resolveCopyLocale('ja-JP'), 'ja');
+  assert.equal(resolveCopyLocale('ko-KR'), 'ko');
+  assert.equal(resolveCopyLocale('ru'), 'ru');
+  assert.equal(normalizeLocale('de'), null);
+  assert.equal(translate('fr', NS, 'section'), zh.section);
+  assert.equal(translate('ja', NS, 'section'), ja.section);
+  assert.equal(translate('ko', MOBILE_NS, 'copy'), pocketMobileNav.ko.copy);
+  assert.equal(translate('ru', NS, 'updateTo', { ver: '9.9.9' }), ru.updateTo.replace('{ver}', '9.9.9'));
+  assert.equal(translate('zh', NS, 'missing-key'), 'missing-key');
+});
+
+test('注册给 DSH 的词典每个命名空间都覆盖五种语言', () => {
+  for (const ns of [NS, MOBILE_NS]) {
+    const dicts = dictionariesFor(ns);
+    assert.deepEqual(Object.keys(dicts), [...LOCALE_IDS]);
+    for (const id of LOCALE_IDS) assert.equal(dicts[id], catalogs[id][ns]);
+  }
+  assert.equal(pocketMobileNav.ko.copy, '복사');
+});
+
+test('locale/*.json 由单源 meta 生成，五种语言齐全且无多余文件', () => {
+  const files = readdirSync(join(root, 'locale')).filter((name) => name.endsWith('.json')).sort();
+  assert.deepEqual(files, LOCALE_IDS.map((id) => `${id}.json`).sort());
+  for (const id of LOCALE_IDS) {
+    const actual = read(`locale/${id}.json`);
+    assert.equal(actual, renderLocaleJson(id), `locale/${id}.json 与 client/i18n 单源不一致，请跑 npm run gen:locales`);
+    assert.deepEqual(JSON.parse(actual).meta, pluginMeta[id]);
+    assert.ok(existsSync(join(root, pluginMeta[id].detail)), `${id} 的 meta.detail 指向的文件不存在`);
+  }
 });

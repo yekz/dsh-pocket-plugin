@@ -48,6 +48,10 @@
 
 ## 界面
 
+界面文案跟随 DSH 的语言设置：设置页与手机端都从 `client/i18n/` 这一份单源词典取词，首批完整提供中文、English、日本語、한국어、Русский。首次启动由 DSH 按系统语言自动匹配；插件没有对应译文时回退中文。设置页「系统」分区里的语言选择直接写 DSH locale，不另存插件私有偏好。
+
+改文案只改 `client/i18n/<语言>.js`：先加 `zh.js`，再补齐其余四种语言，然后跑 `npm run gen:locales` 重新生成 `locale/*.json`（插件市场标题/简介）。占位符 `{name}` 在五种语言里必须一致。
+
 <p align="center">
   <img src="assets/screenshots/mobile-task-tree.webp" alt="手机端任务树" width="220">
   <img src="assets/screenshots/mobile-diff.webp" alt="手机端差异统计" width="220">

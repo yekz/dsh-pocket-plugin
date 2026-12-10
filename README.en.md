@@ -19,6 +19,7 @@
 
 - **Android**: native rendering of the full DSH streaming session output. Most tool calls get a dedicated native tool card instead of a wrapped web view. Workflow tasks, subagents and goal progress are visualized, so the running state is clear at a glance.
 - **macOS / Windows**: manage several computers in one client. Split the view across machines with one click, or auto-tile the window to show every active session at once.
+- **Languages**: settings and mobile copy follow the DSH interface language, with Chinese, English, Japanese, Korean and Russian in the first batch. The first launch matches the system language and falls back to Chinese when the plugin has no translation.
 
 **Phone**
 

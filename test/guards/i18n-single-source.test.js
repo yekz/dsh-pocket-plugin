@@ -1,0 +1,82 @@
+// i18n 单源守卫：所有用户可见文案只能来自 client/i18n，语言只跟随 DSH locale。
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const read = (rel) => readFileSync(join(root, rel), 'utf8');
+const ui = read('client/index.jsx');
+const mobileApply = read('client/mobile/mobile-apply.tsx');
+const guard = read('client/mobile/fileGuard.ts');
+
+function clientSources(dir = join(root, 'client'), out = []) {
+  for (const name of readdirSync(dir)) {
+    const abs = join(dir, name);
+    if (statSync(abs).isDirectory()) {
+      if (name !== 'i18n') clientSources(abs, out);
+    } else if (/\.(js|jsx|ts|tsx)$/.test(name) && name !== 'client.js') {
+      out.push(abs);
+    }
+  }
+  return out;
+}
+
+test('旧的双词典文件已删除，文案只收口在 client/i18n', () => {
+  assert.equal(existsSync(join(root, 'client/pocket-locales.js')), false, 'client/pocket-locales.js 应删除');
+  assert.equal(existsSync(join(root, 'client/mobile/locales.ts')), false, 'client/mobile/locales.ts 应删除');
+  assert.equal(existsSync(join(root, 'client/i18n/index.js')), true);
+  for (const id of ['zh', 'en', 'ja', 'ko', 'ru']) {
+    assert.equal(existsSync(join(root, `client/i18n/${id}.js`)), true, `缺少 client/i18n/${id}.js`);
+  }
+});
+
+test('client/i18n 之外不再出现词条定义', () => {
+  const needles = ["'section': '手机访问'", "'open': '打开目录'", "'guardMessage':"];
+  for (const file of clientSources()) {
+    const src = readFileSync(file, 'utf8');
+    for (const needle of needles) {
+      assert.equal(src.includes(needle), false, `${file} 仍有重复词条：${needle}`);
+    }
+  }
+});
+
+test('设置页与移动端都从同一 i18n 单源取文案', () => {
+  assert.match(ui, /from '\.\/i18n\/index\.js'/, 'index.jsx 必须从 i18n 单源导入');
+  assert.match(mobileApply, /from '\.\.\/i18n\/index\.js'/, 'mobile-apply 必须从 i18n 单源导入');
+  assert.doesNotMatch(mobileApply, /ctx\.locale\.register/, '移动端不得再单独注册词典');
+});
+
+test('插件跟随 DSH locale：注册五语词典并补韩语语言包', () => {
+  assert.match(ui, /bindTranslate\(\(\) => ctx\.locale\.getLocale\(\)\.active/, 't() 必须读取 DSH 当前 locale');
+  assert.match(ui, /ctx\.locale\.register\(POCKET_NS, dictionariesFor\(POCKET_NS\)\)/, '设置页词典注册');
+  assert.match(ui, /ctx\.locale\.register\(MOBILE_NS, dictionariesFor\(MOBILE_NS\)\)/, '移动端词典注册');
+  assert.match(ui, /addLanguage\(\{ id: 'ko', label: '한국어', fallback: 'en' \}\)/, '韩语由插件补注册');
+  assert.match(ui, /item\.id\)\.toLowerCase\(\) === 'ko'/, '重复注册前必须检查已有语言');
+});
+
+test('设置页语言切换直接写 DSH locale，不保存插件私有偏好', () => {
+  assert.match(ui, /t\('language'\)/, '设置页要有语言行');
+  assert.match(ui, /localeSnapshot\.locales\.map/, '语言选项来自 DSH 已注册语言');
+  assert.match(ui, /locale\.setLocale\(e\.target\.value\)/, '选择语言必须调用 DSH setLocale');
+  assert.doesNotMatch(ui, /localStorage[^\n]*(?:locale|language)/i, '不得把语言偏好写进插件 localStorage');
+  assert.doesNotMatch(ui, /pocket[^\n]*language[^\n]*localStorage/i, '不得另建插件语言存储');
+});
+
+test('用户可见硬编码文案已迁入词典', () => {
+  for (const [file, src] of [['client/index.jsx', ui], ['client/mobile/mobile-apply.tsx', mobileApply], ['client/mobile/fileGuard.ts', guard]]) {
+    for (const literal of ['正在开启…', '手机上无法直接打开电脑上的文件', '复制失败，请手动选择', '手机上不支持模型设置，请去电脑端修改设置', "'RPC failed'", "'GitHub Issues ↗'", "alt: 'App QR'"]) {
+      assert.equal(src.includes(literal), false, `${file} 仍有硬编码文案：${literal}`);
+    }
+  }
+});
+
+test('移动端组件由注入的 t 渲染，不再声明框架 locale 座位', () => {
+  assert.ok((mobileApply.match(/t: navT/g) ?? []).length >= 3, '三个移动端槽位都要注入随 DSH 变化的 t');
+  for (const file of ['client/mobile/MobileDrawerFooter.tsx', 'client/mobile/MobileNavOverlay.tsx', 'client/mobile/MobileNavToggle.tsx']) {
+    const src = read(file);
+    assert.doesNotMatch(src, /from '\.\/locales\.ts'/, `${file} 仍引用已删除的 locales.ts`);
+    assert.match(src, /PropsLocale<'pocketMobileNav'>/, `${file} 命名空间应固定为 pocketMobileNav`);
+  }
+});

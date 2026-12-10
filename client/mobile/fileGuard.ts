@@ -11,12 +11,13 @@
 
 import { subscribeDom, mutationElement, type ContentBatch } from './domScheduler.ts'
 
-/** 手机上点击文件时弹出的提示。 */
-const GUARD_MSG = '手机上无法直接打开电脑上的文件'
 /** 「添加工作区」入口的文案（随语言变化），两种都覆盖。 */
 const WS_LABELS = ['添加工作区', '添加工作区…', 'Add workspace', 'Add workspace…']
 /** 当前语言下的文案查询，由 mobile-apply 绑定 pocketMobileNav 命名空间后传入。 */
-type NavT = (key: 'copy') => string
+type NavT = (
+  key: 'copy' | 'guardMessage' | 'copyFailed' | 'copiedFile' | 'copyFailedManual',
+  vars?: Record<string, string | number>,
+) => string
 
 /** 主机 fileRead 回调返回结构（本模块本地定义，不落在 client/api.js）。 */
 interface ReadFileResponse {
@@ -113,7 +114,7 @@ export function startFileGuard(
     if (!looksLikeFilePath(el.textContent)) return
     event.preventDefault()
     event.stopImmediatePropagation()
-    showToast(GUARD_MSG)
+    showToast(t('guardMessage'))
   }
   document.addEventListener('click', onClick, true)
 
@@ -138,19 +139,19 @@ export function startFileGuard(
       try {
         const res = await readFile(filePath)
         if (!res?.ok) {
-          showToast(res?.error?.message ?? '复制失败')
+          showToast(res?.error?.message ?? t('copyFailed'))
           return
         }
         const content = res.value?.content ?? ''
         const copied = await copyText(content)
         if (copied) {
           const kb = Math.max(1, Math.round((res.value?.size ?? content.length) / 1024))
-          showToast(`已复制文件内容（${kb} KB）`)
+          showToast(t('copiedFile', { kb }))
         } else {
-          showToast('复制失败，请手动选择')
+          showToast(t('copyFailedManual'))
         }
       } catch (err) {
-        showToast(err instanceof Error ? err.message : '复制失败')
+        showToast(err instanceof Error ? err.message : t('copyFailed'))
       } finally {
         btn.disabled = false
         btn.textContent = t('copy')

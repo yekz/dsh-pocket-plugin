@@ -41,16 +41,13 @@ test('英文 README 与中文一致：16 位字母数字、公网密码不自动
 });
 
 test('中英 resetBody 的自动密码位数取自 GENERATED_LENGTH，不写死 8 位', () => {
-  const src = read('client/pocket-locales.js');
-  const zhSection = src.slice(src.indexOf('export const zh'), src.indexOf('export const en'));
-  const enSection = src.slice(src.indexOf('export const en'));
   const resetBodyOf = (section) => {
     const m = section.match(/['"]resetBody['"]:\s*'((?:[^'\\]|\\.)*)'/);
     assert.ok(m, '找不到 resetBody 文案');
     return m[1];
   };
-  const zhBody = resetBodyOf(zhSection);
-  const enBody = resetBodyOf(enSection);
+  const zhBody = resetBodyOf(read('client/i18n/zh.js'));
+  const enBody = resetBodyOf(read('client/i18n/en.js'));
 
   assert.doesNotMatch(zhBody, /随机 8 位/, '中文 resetBody 不应写死随机 8 位');
   assert.match(zhBody, new RegExp(`随机 ${GENERATED_LENGTH} 位`), `中文 resetBody 应写随机 ${GENERATED_LENGTH} 位`);

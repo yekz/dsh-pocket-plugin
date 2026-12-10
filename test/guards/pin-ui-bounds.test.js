@@ -53,9 +53,8 @@ test('index.jsx 自定义 PIN 注释不再写死 8–64 位', () => {
   assert.ok(!/8\s*[–—-]\s*64\s*位/.test(indexSrc), '注释不应写死 8–64 位');
 });
 
-const locales = read('client/pocket-locales.js');
-const zhSection = locales.slice(locales.indexOf('export const zh'), locales.indexOf('export const en'));
-const enSection = locales.slice(locales.indexOf('export const en'));
+const zhLocale = read('client/i18n/zh.js');
+const enLocale = read('client/i18n/en.js');
 const customizingLine = (section) => {
   const line = section.split('\n').find((l) => /['"]customizing['"]\s*:/.test(l));
   assert.ok(line, '找不到 customizing 文案行');
@@ -63,21 +62,21 @@ const customizingLine = (section) => {
 };
 
 test('中文 customizing 文案不再写死 8–64 位', () => {
-  assert.doesNotMatch(customizingLine(zhSection), /8\s*[–—-]\s*64\s*位/, '中文 customizing 不应写死 8–64 位');
+  assert.doesNotMatch(customizingLine(zhLocale), /8\s*[–—-]\s*64\s*位/, '中文 customizing 不应写死 8–64 位');
 });
 
 test('中文 customizing 文案用 MIN_LENGTH 与 MAX_LENGTH 插值', () => {
-  const line = customizingLine(zhSection);
+  const line = customizingLine(zhLocale);
   assert.match(line, /\$\{MIN_LENGTH\}/, '中文 customizing 必须插值 ${MIN_LENGTH}');
   assert.match(line, /\$\{MAX_LENGTH\}/, '中文 customizing 必须插值 ${MAX_LENGTH}');
 });
 
 test('英文 customizing 文案不再写死 8–64 chars', () => {
-  assert.doesNotMatch(customizingLine(enSection), /8\s*[–—-]\s*64\s*chars/, '英文 customizing 不应写死 8–64 chars');
+  assert.doesNotMatch(customizingLine(enLocale), /8\s*[–—-]\s*64\s*chars/, '英文 customizing 不应写死 8–64 chars');
 });
 
 test('英文 customizing 文案用 MIN_LENGTH 与 MAX_LENGTH 插值', () => {
-  const line = customizingLine(enSection);
+  const line = customizingLine(enLocale);
   assert.match(line, /\$\{MIN_LENGTH\}/, '英文 customizing 必须插值 ${MIN_LENGTH}');
   assert.match(line, /\$\{MAX_LENGTH\}/, '英文 customizing 必须插值 ${MAX_LENGTH}');
 });

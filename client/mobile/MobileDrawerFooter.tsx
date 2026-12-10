@@ -1,6 +1,5 @@
 import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import * as primitives from '@deepseek-ai/dsh-client-ui-primitives'
-import { NS } from './locales.ts'
 import { MobileIcon } from './MobileIcon.tsx'
 import { resolveMobileIcons } from './icon-compat.mjs'
 
@@ -8,7 +7,7 @@ import { resolveMobileIcons } from './icon-compat.mjs'
 const icons = resolveMobileIcons(primitives)
 
 /** Full props for the sidebar footer action entry. */
-export interface MobileDrawerFooterProps extends PropsRuntime<'sidebar.footer.action'>, PropsLocale<typeof NS> {
+export interface MobileDrawerFooterProps extends PropsRuntime<'sidebar.footer.action'>, PropsLocale<'pocketMobileNav'> {
   /** Bound ctx.sessionLogDownload.download() for the current session. */
   downloadSessionLog: (sessionId: string) => void
   /** Bound ctx.layout.toggleSidebar(): the Files sheet closes the drawer. */

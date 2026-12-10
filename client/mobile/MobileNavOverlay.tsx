@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import * as primitives from '@deepseek-ai/dsh-client-ui-primitives'
-import { NS } from './locales.ts'
 import { MobileIcon } from './MobileIcon.tsx'
 import { resolveMobileIcons } from './icon-compat.mjs'
 import { subscribeDom, mutationElement } from './domScheduler.ts'
@@ -17,7 +16,7 @@ import {
 const icons = resolveMobileIcons(primitives)
 
 /** Full props for the shell overlay entry. */
-export interface MobileNavOverlayProps extends PropsRuntime<'shell.overlay'>, PropsLocale<typeof NS> {
+export interface MobileNavOverlayProps extends PropsRuntime<'shell.overlay'>, PropsLocale<'pocketMobileNav'> {
   /** Bound ctx.layout.toggleSidebar(). */
   toggleSidebar: () => void
 }

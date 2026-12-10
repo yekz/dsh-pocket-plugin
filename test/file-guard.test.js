@@ -27,9 +27,12 @@ test('mobile-apply 已接线 startFileGuard（窄屏生效、传入 readFile，�
   assert.ok(!apply.includes('startFileCopyInjection'), '不应再引用已删除的复制按钮模块');
 });
 
-test('源码含提示文案与「添加工作区」隐藏文案（产物会被 esbuild 转义，故查源码）', () => {
-  // 提示文案
-  assert.ok(src.includes('手机上无法直接打开电脑上的文件'), 'fileGuard.ts 必须定义「无法打开」提示文案');
+test('源码通过词典 key 取提示文案，并含「添加工作区」隐藏文案', () => {
+  // 提示文案走 i18n 单源，不在组件里硬编码
+  assert.ok(src.includes("t('guardMessage')"), 'fileGuard.ts 必须从词典取「无法打开」提示');
+  assert.ok(src.includes("t('copyFailed')"), '复制失败提示必须从词典取');
+  assert.ok(src.includes("t('copiedFile', { kb })"), '复制成功提示必须从词典取并插值');
+  assert.ok(apply.includes("navT('modelSettingsUnsupported')"), '模型设置提示必须从词典取');
   // 中英双语隐藏标签
   assert.ok(src.includes('添加工作区') && src.includes('Add workspace'), '必须覆盖中英双语的添加工作区入口');
 });

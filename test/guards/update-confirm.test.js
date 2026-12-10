@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { catalogs, LOCALE_IDS } from '../../client/i18n/index.js';
 
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
@@ -20,10 +21,9 @@ test('更新按钮先开确认框，确认框的确认按钮才真正调 runUpda
 });
 
 test('更新确认文案 zh / en 都齐全', () => {
-  const loc = read('client/pocket-locales.js');
   for (const key of ['updateConfirmTitle', 'updateConfirmBody', 'updateConfirmWarn']) {
-    const re = new RegExp("'" + key + "': '[^']+'", 'g');
-    const hits = loc.match(re) || [];
-    assert.ok(hits.length >= 2, key + ' 要有 zh / en 两条，实际 ' + hits.length);
+    for (const id of LOCALE_IDS) {
+      assert.ok(Object.hasOwn(catalogs[id].pocket, key), `${id} 缺 ${key}`);
+    }
   }
 });

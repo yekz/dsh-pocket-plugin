@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const ui = readFileSync(new URL('../../client/index.jsx', import.meta.url), 'utf8');
-const { zh, en } = await import('../../client/pocket-locales.js');
+const { zh, en } = await import('../../client/i18n/index.js');
 
 const KEYS = [
   'appDownloadTitle',
