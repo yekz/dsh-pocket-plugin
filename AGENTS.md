@@ -31,6 +31,7 @@
 5. 包身份三处同步：`package.json.name`、`cordis.patch.yml` 行名、`client/build.mjs` 的 loader id。状态目录 `dsh-pocket` 不随包名改。
 6. `npm run check` 全绿才提交。提交前 `git status` 核对，明确路径 add 与 commit。
 7. 测试与文档随代码走。本仓测试不得读 App 仓或 relay 仓文件。
+8. 改完就收尾：提交 → 推送 → 发版，三步一条龙（见 `## 发布`），不留本地提交、不留远端落后、不留只改了没发的包。只动不进 npm 包的文件时，提交并推送即可。
 
 ## 版本
 
@@ -39,6 +40,22 @@
 做了不兼容变更时，改的是对端仓清单里的最低要求，不是自己的版本。
 
 ## 发布
+
+每次改动收尾都走同一条流水线：**提交 → 推送 → 发版**。不要停在「本地改了、测试也过了」。
+
+1. **提交**：`npm run check` 全绿，`git status` 核对，明确路径 add 与 commit。
+2. **升版本**：`npm version patch --no-git-tag-version`，同时改 `package.json` 与 `package-lock.json`；单独提交 `chore(release): x.y.z`。默认补丁版，minor / major 先问用户。
+3. **推送**：`git push origin main`。npm 上有版本、git 上没有，是最难查的一类不一致。
+4. **发版**：
+
+```sh
+node client/build.mjs
+npm run check
+npm pack --dry-run
+npm publish --access public --registry https://registry.npmjs.org/
+```
+
+不进 npm 包的改动（`AGENTS.md`、`test/`、`.github/`，以及 `package.json.files` 未列出的文档）同样提交并推送，但跳过第 2、4 步：包内容没变，不发空版本。
 
 发布令牌在 macOS 登录钥匙串，条目名 `dsh-npm-token`。`~/.npmrc` 已写入 npmjs 的 `_authToken`，正常直接发布即可。
 换机器或 `~/.npmrc` 丢了，按下面恢复（令牌不出现在命令历史与日志里）：
@@ -53,13 +70,6 @@ npm whoami --registry https://registry.npmjs.org/
 `npm whoami` 返回 `chonghuo`＝凭据有效。本机默认 registry 是 npmmirror，发布必须显式走 npmjs：
 
 > 发版后不核验 npm 传播：`npm publish` 返回成功即视为完成，不要再跑 `npm view`、下载 `dist.tarball` 或反复查版本。npm 的 staged 发布有传播延迟，短时查到旧版本或 tarball 404 属正常；重复 publish 会撞 E409，禁止用重发去「修」延迟。
->
-```sh
-node client/build.mjs
-npm run check
-npm pack --dry-run
-npm publish --access public --registry https://registry.npmjs.org/
-```
 
 禁用 `npm adduser` 或把令牌写进命令行参数：前者会覆盖钥匙串里的既有凭据，后者会留在 shell 历史与进程列表。
 
