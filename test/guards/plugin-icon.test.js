@@ -24,7 +24,7 @@ test('icon.svg 不再含积分插件的蓝色横条与橙点', () => {
   assert.doesNotMatch(svg, /#E08635/, '不应残留积分橙点');
 });
 
-test('中英文标题只讲手机访问，不再混入积分总览', () => {
+test('中英文标题只讲手机远程 APP，不再混入积分总览', () => {
   const zh = JSON.parse(read('locale/zh.json')).meta.title;
   const en = JSON.parse(read('locale/en.json')).meta.title;
   assert.doesNotMatch(zh, /积分/, '中文标题不含积分');

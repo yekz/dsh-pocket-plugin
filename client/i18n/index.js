@@ -30,6 +30,15 @@ export const LANGUAGE_LABELS = Object.freeze({
   ru: 'Русский',
 });
 
+/** 插件页顶部一键切换用的短标签（中 / EN / 日 / 한 / RU）。 */
+export const LANGUAGE_SHORT_LABELS = Object.freeze({
+  zh: '中',
+  en: 'EN',
+  ja: '日',
+  ko: '한',
+  ru: 'RU',
+});
+
 /** 全部语言词典：locale -> { pocket, pocketMobileNav, meta }。 */
 export const catalogs = Object.freeze({
   zh: zhCatalog,

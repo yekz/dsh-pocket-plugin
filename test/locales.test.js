@@ -35,8 +35,8 @@ test('pocket 与 pocketMobileNav：五种语言 key 集合完全一致', () => {
   }
   assert.equal(NS, 'pocket');
   assert.equal(MOBILE_NS, 'pocketMobileNav');
-  assert.equal(zh.section, '手机访问');
-  assert.equal(en.section, 'Phone access');
+  assert.equal(zh.section, '手机远程 APP');
+  assert.equal(en.section, 'Phone remote app');
 });
 
 test('占位符 {placeholder} 在五种语言中一致', () => {

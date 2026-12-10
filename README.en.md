@@ -9,7 +9,7 @@
   <a href="https://awesome-dsh-plugin.com/p/yekz/dsh-pocket-plugin/"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="Awesome DSH Plugin"></a>
 </p>
 
-<p align="center">English | <a href="README.md">中文</a></p>
+<p align="center"><a href="README.md">中文</a> | English | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a></p>
 
 > **Companion app: [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app), installers in [releases](https://github.com/yekz/dsh-pocket-app/releases/latest).**
 >

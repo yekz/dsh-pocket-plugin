@@ -8,8 +8,8 @@ import { MIN_LENGTH, MAX_LENGTH } from '../contracts.generated.js';
  */
 export default {
   pocket: {
-    'section': '手机访问',
-    'title': '手机访问',
+    'section': '手机远程 APP',
+    'title': '手机远程 APP',
     'maintainSection': '维护',
     'subtitle': '手机扫码打开的就是电脑上的这个界面，实时同步',
     'developer': '开发者：DSH Pocket 团队',
@@ -170,7 +170,7 @@ export default {
     'modelSettingsUnsupported': '手机上不支持模型设置，请去电脑端修改设置',
   },
   meta: {
-    'title': 'DSH Pocket：手机访问',
+    'title': 'DSH Pocket：手机远程 APP',
     'description': '一个插件提供局域网/公网手机访问、移动端适配，以及连接器积分总览、模型促销胶囊、关键词高亮和会话图片条。积分与词表由宿主侧统一取数，桌面与手机共用同一份配置。',
     'detail': 'docs/DETAIL.md',
   },

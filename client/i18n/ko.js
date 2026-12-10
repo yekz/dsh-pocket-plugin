@@ -8,8 +8,8 @@ import { MIN_LENGTH, MAX_LENGTH } from '../contracts.generated.js';
  */
 export default {
   pocket: {
-    'section': '휴대폰 접속',
-    'title': '휴대폰 접속',
+    'section': '휴대폰 원격 앱',
+    'title': '휴대폰 원격 앱',
     'maintainSection': '유지 관리',
     'subtitle': '휴대폰에서 여는 화면은 컴퓨터의 이 화면과 같고, 실시간으로 동기화됩니다',
     'developer': '개발: DSH Pocket 팀',
@@ -170,7 +170,7 @@ export default {
     'modelSettingsUnsupported': '휴대폰에서는 모델 설정을 지원하지 않습니다. 컴퓨터에서 설정을 변경하세요',
   },
   meta: {
-    'title': 'DSH Pocket: 휴대폰 접속',
+    'title': 'DSH Pocket: 휴대폰 원격 앱',
     'description': '하나의 플러그인이 LAN/외부 휴대폰 접속과 모바일 레이아웃을 제공하고, 커넥터 크레딧 개요·모델 프로모션 칩·키워드 강조·세션 이미지 스트립까지 담당합니다. 크레딧과 키워드 목록은 호스트 측에서 일괄 조회하므로 데스크톱과 휴대폰이 같은 설정을 공유합니다.',
     'detail': 'docs/DETAIL.md',
   },

@@ -8,8 +8,8 @@ import { MIN_LENGTH, MAX_LENGTH } from '../contracts.generated.js';
  */
 export default {
   pocket: {
-    'section': 'Phone access',
-    'title': 'Phone access',
+    'section': 'Phone remote app',
+    'title': 'Phone remote app',
     'maintainSection': 'Maintenance',
     'subtitle': 'The phone shows this exact screen, live',
     'developer': 'Developer: DSH Pocket contributors',
@@ -170,7 +170,7 @@ export default {
     'modelSettingsUnsupported': 'Model settings are not available on the phone — change them on the computer',
   },
   meta: {
-    'title': 'DSH Pocket: mobile access',
+    'title': 'DSH Pocket: phone remote app',
     'description': 'One plugin for LAN and public mobile access, mobile layout, connector credits, model promo chips, keyword highlights and the session image strip. Credits and keyword rules are read on the host side so desktop and phone share one source of truth.',
     'detail': 'docs/DETAIL.md',
   },

@@ -8,8 +8,8 @@ import { MIN_LENGTH, MAX_LENGTH } from '../contracts.generated.js';
  */
 export default {
   pocket: {
-    'section': 'スマホからアクセス',
-    'title': 'スマホからアクセス',
+    'section': 'スマホ遠隔アプリ',
+    'title': 'スマホ遠隔アプリ',
     'maintainSection': 'メンテナンス',
     'subtitle': 'スマホでスキャンして開くのは、いまパソコンに表示されているこの画面そのものです。リアルタイムで同期します',
     'developer': '開発：DSH Pocket チーム',
@@ -170,7 +170,7 @@ export default {
     'modelSettingsUnsupported': 'スマホではモデル設定に対応していません。パソコン側で設定を変更してください',
   },
   meta: {
-    'title': 'DSH Pocket：スマホからアクセス',
+    'title': 'DSH Pocket：スマホ遠隔アプリ',
     'description': '1 つのプラグインで、LAN/インターネット経由のスマホアクセス、モバイル向けレイアウト、コネクターのクレジット概要、モデルのプロモーションチップ、キーワードハイライト、セッションの画像ストリップを提供します。クレジットと語表はホスト側で一元取得し、デスクトップとスマホが同じ設定を共有します。',
     'detail': 'docs/DETAIL.md',
   },
