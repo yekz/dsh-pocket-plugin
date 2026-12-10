@@ -13,7 +13,7 @@
 
 > **Companion app: [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app), installers in [releases](https://github.com/yekz/dsh-pocket-app/releases/latest).**
 >
-> **This plugin installs into DSH on your computer.** With dsh-pocket-app you can keep using that same computer's DSH from your phone when you're away — and for sessions, progress viewing and the like the phone experience is actually better than the desktop one, if you like this live, detailed, clear session-stream style. Scan a QR code once and the computer's sessions are live on your phone, ready to drive.
+> **This plugin installs into DSH on your computer.** With dsh-pocket-app you can keep using that same computer's DSH from your phone when you're away — and for sessions, progress viewing and the like the phone experience is even better than the desktop one, if you like this live / detailed / clear session-stream style. Scan a QR code once and the computer's sessions are live on your phone, ready to drive.
 
 ## Highlights
 

@@ -13,7 +13,7 @@
 
 > **配套 App：[dsh-pocket-app](https://github.com/yekz/dsh-pocket-app)，安装包在 [Releases](https://github.com/yekz/dsh-pocket-app/releases/latest)。**
 >
-> **本插件装在电脑的 DSH 桌面端。** 配套 dsh-pocket-app，出门在外也能在手机上接着用同一台电脑的 DSH；会话流、进度查看这类体验还比桌面端更好（如果你也喜欢这种实时、详细、清晰的会话流风格）。手机扫码一次，电脑上的会话就在手机上实时可见、可直接操作。
+> **本插件装在电脑的 DSH 桌面端。** 配套 dsh-pocket-app，出门在外也能在手机上接着用同一台电脑的 DSH；会话流、进度查看这类体验甚至还比桌面端更好（如果你也喜欢这种实时 / 详细 / 清晰的会话流风格）。手机扫码一次，电脑上的会话就在手机上实时可见、可直接操作。
 
 ## 功能亮点
 
