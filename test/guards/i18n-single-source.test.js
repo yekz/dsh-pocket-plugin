@@ -67,9 +67,11 @@ test('插件页顶部有 中 / EN / 日 / 한 / RU 一键切换，直接写 DSH 
   assert.match(ui, /const activeCopyLocale = normalizeLocale\(localeSnapshot\.active\)/, '高亮项按 DSH 当前语言归一');
   assert.match(ui, /'data-active': activeCopyLocale === id/, '当前语言要标 data-active');
   assert.match(ui, /onClick: \(\) => locale\.setLocale\(id\)/, '点击必须调用 DSH setLocale');
-  const langAt = ui.indexOf('pocket-set-langs');
-  const titleAt = ui.indexOf("className: 'pocket-set-title'");
-  assert.ok(langAt > 0 && titleAt > langAt, '一键切换必须在页头标题之前（页面顶部）');
+  assert.match(ui, /className: 'pocket-set-topbar'/, '语言切换要单独成一栏');
+  assert.match(ui, /\.pocket-set-topbar\{[^}]*grid-template-columns:96px/, '语言栏与页头共用 96px 网格');
+  const langAt = ui.indexOf('pocket-set-topbar');
+  const mastAt = ui.indexOf("className: 'pocket-set-mast'");
+  assert.ok(langAt > 0 && mastAt > langAt, '语言栏必须在页头 00 分割线之上');
   assert.doesNotMatch(ui, /localStorage[^\n]*(?:locale|language)/i, '不得把语言偏好写进插件 localStorage');
 });
 

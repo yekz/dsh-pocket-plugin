@@ -9,6 +9,16 @@ const ui = readFileSync(new URL('../../client/index.jsx', import.meta.url), 'utf
 const css = ui;
 const { zh, en } = await import('../../client/i18n/index.js');
 
+test('页面底部不再保留开发者/副标题页脚', () => {
+  assert.doesNotMatch(ui, /pocket-set-foot/, '底部页脚块与样式都应移除');
+  assert.doesNotMatch(ui, /'aria-hidden': 'true' \}, '·'\)/, '不再渲染开发者 · 副标题分隔行');
+});
+
+test('页头编号只留 00，不再重复页面标题', () => {
+  assert.match(ui, /className: 'pocket-set-index' \}, '00'\)/, '页头编号只渲染 00');
+  assert.doesNotMatch(ui, /'00 \/ ' \+ t\('section'\)/, '页头不再拼接 / 页面标题');
+});
+
 test('版式骨架：编号分区 + 96px 栏 + 细分隔线', () => {
   assert.match(ui, /const section = \(no, title, body\)/, '要有编号分区渲染器');
   assert.match(ui, /pocket-set-section-head/, '分区头要渲染');

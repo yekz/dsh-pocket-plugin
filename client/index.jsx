@@ -59,10 +59,12 @@ function fmt(t, key, vars) {
 // 只在客户端 apply 时注入一次；宿主令牌全部带兜底值，深浅主题都跟随 DSH。
 const SETTINGS_CSS = `
 .pocket-set{display:flex;flex-direction:column;max-width:760px;padding:4px 2px 28px;color:var(--dsw-alias-label-primary);font-size:13px;line-height:1.6}
+.pocket-set-topbar{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;padding-bottom:12px}
+.pocket-set-topbar .pocket-set-langs{grid-column:2}
 .pocket-set-mast{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;border-top:3px solid var(--dsw-alias-label-primary);padding-top:16px}
 .pocket-set-index{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dsw-alias-brand-primary,#5686fe);padding-top:6px}
 .pocket-set-title{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0}
-.pocket-set-langs{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:-2px 0 8px}
+.pocket-set-langs{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:0}
 .pocket-set-lang{font:inherit;font-size:12px;font-weight:600;line-height:1;letter-spacing:.02em;color:var(--dsw-alias-label-tertiary,#6b7280);background:none;border:0;border-radius:4px;padding:4px 5px;cursor:pointer}
 .pocket-set-lang:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05))}
 .pocket-set-lang[data-active=true]{color:var(--dsw-alias-brand-primary,#5686fe)}
@@ -136,7 +138,6 @@ const SETTINGS_CSS = `
 .pocket-set-input:focus{border-color:var(--dsw-alias-brand-primary,#5686fe)}
 .pocket-set-select{box-sizing:border-box;font:inherit;font-size:12.5px;height:28px;padding:0 8px;border-radius:5px;border:1px solid var(--dsw-alias-border-l2,#e2e5ea);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary)}
 .pocket-set-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dsw-alias-label-secondary)}
-.pocket-set-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:32px;padding-top:10px;border-top:1px solid var(--dsw-alias-border-l2,#e2e5ea);font-size:12px;color:var(--dsw-alias-label-tertiary,#6b7280)}
 `;
 
 function applyMobileRightbarSetting(enabled) {
@@ -693,28 +694,29 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
     }
   };
   return h('div', { className: 'pocket-set' },
+    // 语言栏：单独一栏，放在页头 3px 分割线之上。
+    // 只列插件完整支持的五种语言，点击直接切 DSH locale；短标签来自 i18n 单源。
+    h('div', { className: 'pocket-set-topbar' },
+      h('div', { className: 'pocket-set-langs', role: 'group', 'aria-label': t('language'), title: t('languageHint') },
+        LOCALE_IDS.flatMap((id, index) => [
+          index > 0
+            ? h('span', { key: `${id}-sep`, className: 'pocket-set-lang-sep', 'aria-hidden': 'true' }, '/')
+            : null,
+          h('button', {
+            key: id,
+            type: 'button',
+            className: 'pocket-set-lang',
+            'data-active': activeCopyLocale === id ? 'true' : 'false',
+            'aria-pressed': activeCopyLocale === id,
+            'aria-label': LANGUAGE_LABELS[id],
+            title: LANGUAGE_LABELS[id],
+            onClick: () => locale.setLocale(id),
+          }, LANGUAGE_SHORT_LABELS[id]),
+        ]))),
     // 页头
     h('header', { className: 'pocket-set-mast' },
-      h('div', { className: 'pocket-set-index' }, '00 / ' + t('section')),
+      h('div', { className: 'pocket-set-index' }, '00'),
       h('div', { style: { minWidth: 0 } },
-        // 顶部一键切换：只列插件完整支持的五种语言，点击直接切 DSH locale。
-        // 短标签（中 / EN / 日 / 한 / RU）来自 i18n 单源，不随界面语言变化。
-        h('div', { className: 'pocket-set-langs', role: 'group', 'aria-label': t('language'), title: t('languageHint') },
-          LOCALE_IDS.flatMap((id, index) => [
-            index > 0
-              ? h('span', { key: `${id}-sep`, className: 'pocket-set-lang-sep', 'aria-hidden': 'true' }, '/')
-              : null,
-            h('button', {
-              key: id,
-              type: 'button',
-              className: 'pocket-set-lang',
-              'data-active': activeCopyLocale === id ? 'true' : 'false',
-              'aria-pressed': activeCopyLocale === id,
-              'aria-label': LANGUAGE_LABELS[id],
-              title: LANGUAGE_LABELS[id],
-              onClick: () => locale.setLocale(id),
-            }, LANGUAGE_SHORT_LABELS[id]),
-          ])),
         h('h1', { className: 'pocket-set-title' }, t('title')),
         h('p', { className: 'pocket-set-intro' }, t('subtitle')),
         // App 入口：品牌图标 + 一句说明，整块可点
@@ -942,10 +944,6 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
           h('button', { className: 'pocket-set-btn', 'data-tone': 'danger', onClick: () => setRevokeOpen(true), disabled: revoking }, revoking ? '…' : t('securityRevoke'))),
       )),
 
-    h('div', { className: 'pocket-set-foot' },
-      h('span', null, t('developer')),
-      h('span', { 'aria-hidden': 'true' }, '·'),
-      h('span', null, t('subtitle'))),
 
     // 一键安全退出确认弹框
     revokeOpen ? h('div', { style: { position: 'fixed', inset: 0, zIndex: 10002, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 } },
