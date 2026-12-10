@@ -11,9 +11,9 @@
 
 <p align="center"><a href="README.en.md">English</a> | 中文</p>
 
-> **手机和桌面上要装的 App 在 [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) 仓：** 原生客户端、说明、截图与安装包都在那里，先去看清楚再装（[下载最新安装包](https://github.com/yekz/dsh-pocket-app/releases/latest)）。
+> **配套 App：[dsh-pocket-app](https://github.com/yekz/dsh-pocket-app)，安装包在 [Releases](https://github.com/yekz/dsh-pocket-app/releases/latest)。**
 >
-> **本仓是装在电脑上的配套插件。** 它把本机 `dsh web` 安全地代理出去。手机扫一次二维码，看到的就是电脑上正在跑的同一个界面，能实时看，也能直接操作。App 负责在手机和桌面上显示，这个插件负责把电脑上的 DSH 送到位。
+> **本插件装在电脑的 DSH 桌面端。** 它把本机 `dsh web` 安全地代理出去。手机扫一次二维码，看到的就是电脑上正在跑的同一个界面，能实时看，也能直接操作。App 负责在手机和桌面上显示，这个插件负责把电脑上的 DSH 送到位。
 
 ## 功能亮点
 
@@ -64,7 +64,7 @@
 
 ## 安装
 
-手机与桌面先装 [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app)（安装包在 [Releases](https://github.com/yekz/dsh-pocket-app/releases/latest)）；电脑侧再装本插件：
+手机与桌面先装 [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app)（安装包在 [Releases](https://github.com/yekz/dsh-pocket-app/releases/latest)）；再在电脑的 DSH 桌面端装本插件：
 
 ```sh
 dsh plugin --profile web add dsh-pocket-plugin -w
