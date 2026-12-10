@@ -11,7 +11,9 @@
 
 <p align="center">English | <a href="README.md">中文</a></p>
 
-> **The companion plugin for dsh-pocket-app. It runs on your computer.** It safely proxies your local `dsh web` to your phone. Scan a QR code once and your phone shows the exact same interface running on your computer — live view and full control. The app displays it on phone and desktop; this plugin makes the computer-side DSH reachable.
+> **The app your phone and desktop run lives in the [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) repo:** native clients, docs, screenshots and installers are all there — go there first to see it and install ([latest release](https://github.com/yekz/dsh-pocket-app/releases/latest)).
+>
+> **This repo is the companion plugin that runs on your computer.** It safely proxies your local `dsh web` to your phone. Scan a QR code once and your phone shows the exact same interface running on your computer — live view and full control. The app displays it on phone and desktop; this plugin makes the computer-side DSH reachable.
 
 ## Highlights
 
@@ -61,6 +63,8 @@ Install it and restart `dsh web`. A **Phone Access** page appears in Settings. Q
 - **Transport tuning**: streamed compression for large responses, EventSources multiplexed into one WebSocket, so long sessions stay responsive.
 
 ## Install
+
+Install the app on your phone and desktop first: [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) ([releases](https://github.com/yekz/dsh-pocket-app/releases/latest)). Then install this plugin on the computer:
 
 ```sh
 dsh plugin --profile web add dsh-pocket-plugin -w
