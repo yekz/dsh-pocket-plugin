@@ -9,7 +9,7 @@
   <a href="https://awesome-dsh-plugin.com/p/yekz/dsh-pocket-plugin/"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="Awesome DSH Plugin"></a>
 </p>
 
-<p align="center">中文 | <a href="README.en.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a></p>
+<p align="center">中文 | <a href="README.en.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.ar.md">العربية</a> | <a href="README.bn.md">বাংলা</a> | <a href="README.pt.md">Português</a> | <a href="README.ur.md">اردو</a> | <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.de.md">Deutsch</a> | <a href="README.tr.md">Türkçe</a></p>
 
 > **配套 App：[dsh-pocket-app](https://github.com/yekz/dsh-pocket-app)，安装包在 [Releases](https://github.com/yekz/dsh-pocket-app/releases/latest)。**
 >
@@ -19,7 +19,7 @@
 
 - **安卓端**：原生渲染完整的 DSH 会话流式输出；绝大多数工具调用配有专属原生工具卡，而非网页套壳。工作流任务、子代理与目标进度可视化，运行状态一目了然。
 - **macOS / Windows 端**：统一管理多台电脑。支持一键分屏并排显示，也可一键自动自适应切分窗口，同时呈现所有进行中的会话。
-- **多语言**：设置页与手机端文案跟随 DSH 界面语言，首批完整提供中文、English、日本語、한국어、Русский；首次启动按系统语言自动匹配，未匹配时插件文案回退中文。
+- **多语言**：设置页与手机端文案跟随 DSH 界面语言，完整提供中文、English、日本語、한국어、Русский、हिन्दी、Español、Français、العربية、বাংলা、Português、اردو、Bahasa Indonesia、Deutsch、Türkçe；首次启动按系统语言自动匹配，未匹配时插件文案回退中文。
 
 **手机端**
 

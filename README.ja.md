@@ -9,7 +9,7 @@
   <a href="https://awesome-dsh-plugin.com/p/yekz/dsh-pocket-plugin/"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="Awesome DSH Plugin"></a>
 </p>
 
-<p align="center"><a href="README.md">中文</a> | <a href="README.en.md">English</a> | 日本語 | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="README.md">中文</a> | <a href="README.en.md">English</a> | 日本語 | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.ar.md">العربية</a> | <a href="README.bn.md">বাংলা</a> | <a href="README.pt.md">Português</a> | <a href="README.ur.md">اردو</a> | <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.de.md">Deutsch</a> | <a href="README.tr.md">Türkçe</a></p>
 
 > **対応アプリ：[dsh-pocket-app](https://github.com/yekz/dsh-pocket-app)、インストーラーは [Releases](https://github.com/yekz/dsh-pocket-app/releases/latest) にあります。**
 >
@@ -19,7 +19,7 @@
 
 - **Android**：DSH セッションのストリーミング出力をネイティブに描画します。ほとんどのツール呼び出しには専用のネイティブツールカードが付き、Web ページを包んだだけのものではありません。ワークフロータスク、サブエージェント、ゴールの進捗を可視化し、実行状態が一目で分かります。
 - **macOS / Windows**：複数のコンピューターをまとめて管理できます。ワンクリックで分割表示して並べることも、ウィンドウを自動で最適に分割して進行中のセッションをすべて同時に表示することもできます。
-- **多言語対応**：設定ページとスマホ側の文言は DSH の画面言語に追従し、中国語、English、日本語、한국어、Русский を最初のバッチとして完全に提供します。初回起動時はシステム言語に自動で合わせ、一致するものがない場合はプラグインの文言を中国語にフォールバックします。
+- **多言語対応**：設定ページとスマホ側の文言は DSH の画面言語に追従し、中国語、English、日本語、한국어、Русский、हिन्दी、Español、Français、العربية、বাংলা、Português、اردو、Bahasa Indonesia、Deutsch、Türkçe を完全に提供します。初回起動時はシステム言語に自動で合わせ、一致するものがない場合はプラグインの文言を中国語にフォールバックします。
 
 **スマホ側**
 

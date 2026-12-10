@@ -9,7 +9,7 @@
   <a href="https://awesome-dsh-plugin.com/p/yekz/dsh-pocket-plugin/"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="Awesome DSH Plugin"></a>
 </p>
 
-<p align="center"><a href="README.md">中文</a> | <a href="README.en.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | Русский</p>
+<p align="center"><a href="README.md">中文</a> | <a href="README.en.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | Русский | <a href="README.hi.md">हिन्दी</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.ar.md">العربية</a> | <a href="README.bn.md">বাংলা</a> | <a href="README.pt.md">Português</a> | <a href="README.ur.md">اردو</a> | <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.de.md">Deutsch</a> | <a href="README.tr.md">Türkçe</a></p>
 
 > **Сопутствующее приложение: [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app), установочные пакеты в [Releases](https://github.com/yekz/dsh-pocket-app/releases/latest).**
 >
@@ -19,7 +19,7 @@
 
 - **Android**: нативная отрисовка полного потокового вывода сессий DSH; для большинства вызовов инструментов есть отдельная нативная карточка инструмента, а не обёртка веб-страницы. Задачи workflow, субагенты и прогресс целей визуализированы — состояние выполнения видно с первого взгляда.
 - **macOS / Windows**: единое управление несколькими компьютерами. Разделение экрана в один клик для показа рядом, а также автоматическая подгонка разбиения окна, чтобы одновременно показать все активные сессии.
-- **Многоязычность**: тексты страницы настроек и мобильного приложения следуют языку интерфейса DSH; в первой партии полностью доступны 中文, English, 日本語, 한국어, Русский; при первом запуске язык подбирается по системному, а при отсутствии совпадения тексты плагина откатываются к китайскому.
+- **Многоязычность**: тексты страницы настроек и мобильного приложения следуют языку интерфейса DSH; полностью доступны 中文, English, 日本語, 한국어, Русский, हिन्दी, Español, Français, العربية, বাংলা, Português, اردو, Bahasa Indonesia, Deutsch, Türkçe; при первом запуске язык подбирается по системному, а при отсутствии совпадения тексты плагина откатываются к китайскому.
 
 **Телефон**
 

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Pocket: Aplikasi remote ponsel",
+    "description": "Satu plugin untuk akses ponsel lewat LAN/jaringan publik, penyesuaian tampilan seluler, serta ringkasan kredit konektor, kapsul promo model, sorotan kata kunci, dan bilah gambar sesi. Kredit dan daftar kata diambil di sisi host, jadi desktop dan ponsel memakai satu konfigurasi yang sama.",
+    "detail": "docs/DETAIL.md"
+  }
+}

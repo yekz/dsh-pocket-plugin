@@ -151,7 +151,7 @@ export default {
     'appPhilosophyProgress': '进行中的会话与任务树、目标、团队任务同屏呈现，进度一眼看清。',
     'appPhilosophyMulti': '多机分屏、多电脑地址簿；内网优先，回家自动切回。',
     'language': '语言',
-    'languageHint': '与 DSH 界面语言保持一致；切换后立即生效。插件首批提供中文、English、日本語、한국어、Русский，其余语言回退中文。',
+    'languageHint': "与 DSH 界面语言保持一致；切换后立即生效。插件未翻译的语言回退中文。",
     'addQrAlt': 'App 二维码',
     'rpcFailed': 'RPC 调用失败',
     'tunnelStartingDetail': '正在开启…',

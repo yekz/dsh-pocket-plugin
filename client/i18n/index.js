@@ -10,17 +10,26 @@ import enCatalog from './en.js';
 import jaCatalog from './ja.js';
 import koCatalog from './ko.js';
 import ruCatalog from './ru.js';
+import hiCatalog from './hi.js';
+import esCatalog from './es.js';
+import frCatalog from './fr.js';
+import arCatalog from './ar.js';
+import bnCatalog from './bn.js';
+import ptCatalog from './pt.js';
+import urCatalog from './ur.js';
+import idCatalog from './id.js';
+import deCatalog from './de.js';
+import trCatalog from './tr.js';
 
 /** 设置页签命名空间。 */
 export const NS = 'pocket';
 /** 移动端抽屉/文件守卫命名空间。 */
 export const MOBILE_NS = 'pocketMobileNav';
 
-/** 插件首批完整支持的语言；顺序即回退/注册顺序。 */
-export const LOCALE_IDS = Object.freeze(['zh', 'en', 'ja', 'ko', 'ru']);
+/** 插件完整支持的语言（15 种）；顺序即回退/注册顺序。 */
+export const LOCALE_IDS = Object.freeze(['zh', 'en', 'ja', 'ko', 'ru', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'id', 'de', 'tr']);
 /** 缺少对应译文时使用的文案语言。 */
 export const FALLBACK_LOCALE = 'zh';
-
 /** 语言自身的名称（用该语言书写），用于设置页选择器。 */
 export const LANGUAGE_LABELS = Object.freeze({
   zh: '中文',
@@ -28,6 +37,16 @@ export const LANGUAGE_LABELS = Object.freeze({
   ja: '日本語',
   ko: '한국어',
   ru: 'Русский',
+  hi: 'हिन्दी',
+  es: 'Español',
+  fr: 'Français',
+  ar: 'العربية',
+  bn: 'বাংলা',
+  pt: 'Português',
+  ur: 'اردو',
+  id: 'Bahasa Indonesia',
+  de: 'Deutsch',
+  tr: 'Türkçe',
 });
 
 /** 插件页顶部一键切换用的短标签（中 / EN / 日 / 한 / RU）。 */
@@ -37,7 +56,25 @@ export const LANGUAGE_SHORT_LABELS = Object.freeze({
   ja: '日',
   ko: '한',
   ru: 'RU',
+  hi: 'HI',
+  es: 'ES',
+  fr: 'FR',
+  ar: 'AR',
+  bn: 'BN',
+  pt: 'PT',
+  ur: 'UR',
+  id: 'ID',
+  de: 'DE',
+  tr: 'TR',
 });
+
+/** DSH 语言目录外需要插件补注册的语言包（已内置的语言会在运行时跳过）。 */
+export const LANGUAGE_PACKS = Object.freeze(
+  LOCALE_IDS
+    .filter((id) => id !== 'zh' && id !== 'en')
+    .map((id) => Object.freeze({ id, label: LANGUAGE_LABELS[id], fallback: 'en' })),
+);
+
 
 /** 全部语言词典：locale -> { pocket, pocketMobileNav, meta }。 */
 export const catalogs = Object.freeze({
@@ -46,6 +83,16 @@ export const catalogs = Object.freeze({
   ja: jaCatalog,
   ko: koCatalog,
   ru: ruCatalog,
+  hi: hiCatalog,
+  es: esCatalog,
+  fr: frCatalog,
+  ar: arCatalog,
+  bn: bnCatalog,
+  pt: ptCatalog,
+  ur: urCatalog,
+  id: idCatalog,
+  de: deCatalog,
+  tr: trCatalog,
 });
 
 /** 设置页词典（扁平 key，便于既有测试与调用点直接读取）。 */
@@ -124,7 +171,7 @@ export function bindTranslate(getActive, ns) {
 }
 
 /**
- * 给 DSH locale.register 用的完整词典集合（五种语言）。
+ * 给 DSH locale.register 用的完整词典集合（十五种语言）。
  * @param ns 命名空间。
  */
 export function dictionariesFor(ns) {

@@ -151,7 +151,7 @@ export default {
     'appPhilosophyProgress': 'Live sessions, task tree, goals and team tasks appear together. You see progress at a glance.',
     'appPhilosophyMulti': 'Split-screen across computers and a multi-PC address book. LAN comes first and returns automatically when you are home.',
     'language': 'Language',
-    'languageHint': 'Matches the DSH interface language and applies immediately. This plugin ships Chinese, English, 日本語, 한국어 and Русский; other languages fall back to Chinese.',
+    'languageHint': "Matches the DSH interface language and applies immediately. Languages without a plugin translation fall back to Chinese.",
     'addQrAlt': 'App QR code',
     'rpcFailed': 'RPC call failed',
     'tunnelStartingDetail': 'Starting…',

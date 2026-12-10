@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Pocket: Telefon-Fernzugriff",
+    "description": "Ein Plugin für mobilen Zugriff über LAN und Internet, mobile Oberfläche, Connector-Punkteübersicht, Modell-Promo-Chips, Keyword-Hervorhebung und Bildleiste in Sitzungen. Punkte und Wortlisten werden hostseitig gelesen, Desktop und Handy teilen eine Konfiguration.",
+    "detail": "docs/DETAIL.md"
+  }
+}

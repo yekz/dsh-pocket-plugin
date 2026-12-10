@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOCALE_IDS, LANGUAGE_SHORT_LABELS } from '../../client/i18n/index.js';
+import { LOCALE_IDS, LANGUAGE_PACKS, LANGUAGE_SHORT_LABELS } from '../../client/i18n/index.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
@@ -28,7 +28,7 @@ test('旧的双词典文件已删除，文案只收口在 client/i18n', () => {
   assert.equal(existsSync(join(root, 'client/pocket-locales.js')), false, 'client/pocket-locales.js 应删除');
   assert.equal(existsSync(join(root, 'client/mobile/locales.ts')), false, 'client/mobile/locales.ts 应删除');
   assert.equal(existsSync(join(root, 'client/i18n/index.js')), true);
-  for (const id of ['zh', 'en', 'ja', 'ko', 'ru']) {
+  for (const id of LOCALE_IDS) {
     assert.equal(existsSync(join(root, `client/i18n/${id}.js`)), true, `缺少 client/i18n/${id}.js`);
   }
 });
@@ -49,17 +49,21 @@ test('设置页与移动端都从同一 i18n 单源取文案', () => {
   assert.doesNotMatch(mobileApply, /ctx\.locale\.register/, '移动端不得再单独注册词典');
 });
 
-test('插件跟随 DSH locale：注册五语词典并补韩语语言包', () => {
+test('插件跟随 DSH locale：注册十五语词典并补齐 DSH 缺失语言包', () => {
   assert.match(ui, /bindTranslate\(\(\) => ctx\.locale\.getLocale\(\)\.active/, 't() 必须读取 DSH 当前 locale');
   assert.match(ui, /ctx\.locale\.register\(POCKET_NS, dictionariesFor\(POCKET_NS\)\)/, '设置页词典注册');
   assert.match(ui, /ctx\.locale\.register\(MOBILE_NS, dictionariesFor\(MOBILE_NS\)\)/, '移动端词典注册');
-  assert.match(ui, /addLanguage\(\{ id: 'ko', label: '한국어', fallback: 'en' \}\)/, '韩语由插件补注册');
-  assert.match(ui, /item\.id\)\.toLowerCase\(\) === 'ko'/, '重复注册前必须检查已有语言');
+  assert.equal(LANGUAGE_PACKS.length, 13, '除 zh/en 外的语言都要有语言包定义');
+  assert.deepEqual(LANGUAGE_PACKS.find((item) => item.id === 'ko'), { id: 'ko', label: '한국어', fallback: 'en' });
+  assert.deepEqual(LANGUAGE_PACKS.find((item) => item.id === 'hi'), { id: 'hi', label: 'हिन्दी', fallback: 'en' });
+  assert.match(ui, /ctx\.locale\.addLanguage\(item\)/, '缺失语言由插件补注册');
+  assert.match(ui, /existing\.has\(item\.id\)/, '重复注册前必须检查已有语言');
 });
 
-test('插件页顶部有 中 / EN / 日 / 한 / RU 一键切换，直接写 DSH locale', () => {
-  assert.deepEqual([...LOCALE_IDS], ['zh', 'en', 'ja', 'ko', 'ru']);
-  assert.deepEqual(LANGUAGE_SHORT_LABELS, { zh: '中', en: 'EN', ja: '日', ko: '한', ru: 'RU' });
+test('插件页顶部有 15 种语言一键切换，直接写 DSH locale', () => {
+  assert.deepEqual([...LOCALE_IDS], ['zh', 'en', 'ja', 'ko', 'ru', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ur', 'id', 'de', 'tr']);
+  assert.equal(Object.keys(LANGUAGE_SHORT_LABELS).length, 15);
+  assert.deepEqual(LANGUAGE_SHORT_LABELS, { zh: '中', en: 'EN', ja: '日', ko: '한', ru: 'RU', hi: 'HI', es: 'ES', fr: 'FR', ar: 'AR', bn: 'BN', pt: 'PT', ur: 'UR', id: 'ID', de: 'DE', tr: 'TR' });
   assert.match(ui, /className: 'pocket-set-langs'/, '页头要有语言切换组');
   assert.match(ui, /LOCALE_IDS\.flatMap/, '切换项来自插件完整支持的语言');
   assert.match(ui, /LANGUAGE_SHORT_LABELS\[id\]/, '按钮显示短标签');
@@ -83,8 +87,8 @@ test('用户可见硬编码文案已迁入词典', () => {
   }
 });
 
-test('README 五个语言版本齐全，且互相可跳转', () => {
-  const files = ['README.md', 'README.en.md', 'README.ja.md', 'README.ko.md', 'README.ru.md'];
+test('README 十五个语言版本齐全，且互相可跳转', () => {
+  const files = ['README.md', 'README.en.md', 'README.ja.md', 'README.ko.md', 'README.ru.md', 'README.hi.md', 'README.es.md', 'README.fr.md', 'README.ar.md', 'README.bn.md', 'README.pt.md', 'README.ur.md', 'README.id.md', 'README.de.md', 'README.tr.md'];
   for (const file of files) {
     assert.equal(existsSync(join(root, file)), true, `缺少 ${file}`);
     const src = read(file);

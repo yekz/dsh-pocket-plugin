@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Pocket: Telefon Uzak Uygulaması",
+    "description": "Tek bir eklenti; LAN/genel ağ üzerinden telefon erişimi, mobil uyum ile bağlantı kredisi özeti, model promosyon kapsülü, anahtar sözcük vurgusu ve oturum görsel şeridi sunar. Krediler ve sözcük listeleri ana makine tarafında alınır; masaüstü ve telefon aynı yapılandırmayı kullanır.",
+    "detail": "docs/DETAIL.md"
+  }
+}

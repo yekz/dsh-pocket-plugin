@@ -9,7 +9,7 @@
   <a href="https://awesome-dsh-plugin.com/p/yekz/dsh-pocket-plugin/"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="Awesome DSH Plugin"></a>
 </p>
 
-<p align="center"><a href="README.md">中文</a> | English | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="README.md">中文</a> | English | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.ar.md">العربية</a> | <a href="README.bn.md">বাংলা</a> | <a href="README.pt.md">Português</a> | <a href="README.ur.md">اردو</a> | <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.de.md">Deutsch</a> | <a href="README.tr.md">Türkçe</a></p>
 
 > **Companion app: [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app), installers in [releases](https://github.com/yekz/dsh-pocket-app/releases/latest).**
 >
@@ -19,7 +19,7 @@
 
 - **Android**: native rendering of the full DSH streaming session output. Most tool calls get a dedicated native tool card instead of a wrapped web view. Workflow tasks, subagents and goal progress are visualized, so the running state is clear at a glance.
 - **macOS / Windows**: manage several computers in one client. Split the view across machines with one click, or auto-tile the window to show every active session at once.
-- **Languages**: settings and mobile copy follow the DSH interface language, with Chinese, English, Japanese, Korean and Russian in the first batch. The first launch matches the system language and falls back to Chinese when the plugin has no translation.
+- **Languages**: settings and mobile copy follow the DSH interface language, with Chinese, English, Japanese, Korean, Russian, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Urdu, Indonesian, German and Turkish available. The first launch matches the system language and falls back to Chinese when the plugin has no translation.
 
 **Phone**
 

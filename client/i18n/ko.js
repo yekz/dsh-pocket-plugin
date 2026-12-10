@@ -151,7 +151,7 @@ export default {
     'appPhilosophyProgress': '진행 중인 세션과 작업 트리, 목표, 팀 작업을 한 화면에 보여 주어 진행 상황이 한눈에 들어옵니다.',
     'appPhilosophyMulti': '여러 기기 분할 화면과 다중 PC 주소록. 내부 네트워크를 우선하고, 집에 오면 자동으로 다시 전환됩니다.',
     'language': '언어',
-    'languageHint': 'DSH 인터페이스 언어와 같게 맞추며, 전환하면 즉시 적용됩니다. 이 플러그인은 첫 배포에서 中文, English, 日本語, 한국어, Русский를 제공하며, 그 외 언어는 중국어(中文)로 대체됩니다.',
+    'languageHint': "DSH 인터페이스 언어와 같게 맞추며, 전환하면 즉시 적용됩니다. 플러그인에 번역이 없는 언어는 중국어로 대체됩니다.",
     'addQrAlt': 'App QR 코드',
     'rpcFailed': 'RPC 호출 실패',
     'tunnelStartingDetail': '켜는 중…',

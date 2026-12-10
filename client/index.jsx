@@ -15,6 +15,7 @@ import {
   MOBILE_NS,
   LOCALE_IDS,
   LANGUAGE_LABELS,
+  LANGUAGE_PACKS,
   LANGUAGE_SHORT_LABELS,
   bindTranslate,
   dictionariesFor,
@@ -194,7 +195,7 @@ function sameStatus(prev, next) {
 function PocketSettingsTab({ rpcCall, t, locale }) {
   // 直接订阅 DSH locale：插件不保存独立语言偏好，语言选择器与 DSH 同步。
   const localeSnapshot = useSyncExternalStore(locale.subscribe, locale.getSnapshot);
-  // 顶部一键切换只提供插件完整支持的五种语言；DSH 选了别的语言时没有高亮项。
+  // 顶部一键切换只提供插件完整支持的十五种语言；DSH 选了别的语言时没有高亮项。
   const activeCopyLocale = normalizeLocale(localeSnapshot.active);
 
   const [status, setStatus] = useState(null);
@@ -695,7 +696,7 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
   };
   return h('div', { className: 'pocket-set' },
     // 语言栏：单独一栏，放在页头 3px 分割线之上。
-    // 只列插件完整支持的五种语言，点击直接切 DSH locale；短标签来自 i18n 单源。
+    // 只列插件完整支持的十五种语言，点击直接切 DSH locale；短标签来自 i18n 单源。
     h('div', { className: 'pocket-set-topbar' },
       h('div', { className: 'pocket-set-langs', role: 'group', 'aria-label': t('language'), title: t('languageHint') },
         LOCALE_IDS.flatMap((id, index) => [
@@ -1203,11 +1204,13 @@ export function apply(ctx) {
   ctx.effect(() => ctx.locale.register(POCKET_NS, dictionariesFor(POCKET_NS)), 'dsh-pocket: pocket locale dictionaries');
   ctx.effect(() => ctx.locale.register(MOBILE_NS, dictionariesFor(MOBILE_NS)), 'dsh-pocket: mobile locale dictionaries');
   ctx.effect(() => {
-    // DSH 已内置 zh/en/ja/es/fr/de/ru/pt，韩语由插件补上；
-    // 已存在时不再重复注册（重复 addLanguage 会抛错）。
-    const hasKorean = ctx.locale.getLocale().locales.some((item) => String(item.id).toLowerCase() === 'ko');
-    return hasKorean ? () => {} : ctx.locale.addLanguage({ id: 'ko', label: '한국어', fallback: 'en' });
-  }, 'dsh-pocket: Korean language pack');
+    // DSH 已内置一部分语言；缺的由插件补注册，已存在的不重复 addLanguage。
+    const existing = new Set(ctx.locale.getLocale().locales.map((item) => String(item.id).toLowerCase()));
+    const disposers = LANGUAGE_PACKS
+      .filter((item) => !existing.has(item.id))
+      .map((item) => ctx.locale.addLanguage(item));
+    return () => { for (const dispose of disposers) dispose(); };
+  }, 'dsh-pocket: language packs');
   const localeBridge = {
     subscribe: (onChange) => ctx.locale.subscribe(onChange),
     getSnapshot: () => ctx.locale.getLocale(),

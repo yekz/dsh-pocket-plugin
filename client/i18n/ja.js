@@ -151,7 +151,7 @@ export default {
     'appPhilosophyProgress': '進行中のセッション、タスクツリー、ゴール、チームタスクを同じ画面に表示。進み具合がひと目でわかります。',
     'appPhilosophyMulti': '複数機の分割表示、複数のパソコンのアドレス帳。LAN を優先し、自宅に戻れば自動で切り替わります。',
     'language': '言語',
-    'languageHint': 'DSH の UI 言語に合わせて表示され、切り替えるとすぐに反映されます。プラグインが最初に用意しているのは 中文、English、日本語、한국어、Русский で、それ以外の言語は中国語にフォールバックします。',
+    'languageHint': "DSH の UI 言語に合わせて表示され、切り替えるとすぐに反映されます。プラグインに訳がない言語は中国語にフォールバックします。",
     'addQrAlt': 'App の QR コード',
     'rpcFailed': 'RPC 呼び出しに失敗しました',
     'tunnelStartingDetail': '開始しています…',

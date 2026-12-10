@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Pocket : Application distante du téléphone",
+    "description": "Un seul plugin pour l’accès mobile en LAN et sur Internet, l’adaptation au mobile, ainsi qu’un aperçu des crédits du connecteur, des pastilles de promotion de modèle, la mise en surbrillance de mots-clés et la bande d’images des sessions. Crédits et listes de mots sont lus côté hôte : ordinateur et téléphone partagent une même configuration.",
+    "detail": "docs/DETAIL.md"
+  }
+}

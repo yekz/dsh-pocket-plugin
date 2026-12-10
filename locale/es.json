@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Pocket: App remota del teléfono",
+    "description": "Un solo plugin que ofrece acceso móvil por LAN y por internet, adaptación al móvil, y el resumen de créditos del conector, las cápsulas promocionales de modelos, el resaltado de palabras clave y la tira de imágenes de la sesión. Los créditos y el diccionario los obtiene el host, así que el escritorio y el teléfono comparten la misma configuración.",
+    "detail": "docs/DETAIL.md"
+  }
+}
