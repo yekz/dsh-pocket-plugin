@@ -95,6 +95,12 @@ test('README 十五个语言版本齐全，且互相可跳转', () => {
     for (const target of files) {
       if (target !== file) assert.ok(src.includes(`href="${target}"`), `${file} 缺少到 ${target} 的语言链接`);
     }
+    const badge = '  <img src="https://img.shields.io/badge/i18n-15%20languages-blue" alt="i18n">\n';
+    assert.equal(src.split(badge).length - 1, 1, `${file} 必须恰好有一枚 i18n 徽章`);
+    const licenseAt = src.indexOf('npm/l/dsh-pocket-plugin');
+    const badgeAt = src.indexOf('alt="i18n"');
+    const findAt = src.indexOf('dshfind.com/api/badge');
+    assert.ok(licenseAt > 0 && badgeAt > licenseAt && findAt > badgeAt, `${file} 的 i18n 徽章应在 npm license 与 dshfind 之间`);
   }
 });
 
