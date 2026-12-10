@@ -15,30 +15,35 @@
 >
 > **Dieses Plugin wird im DSH-Desktop auf deinem Computer installiert.** Zusammen mit dsh-pocket-app kannst du unterwegs auf dem Handy mit dem DSH desselben Computers weiterarbeiten; Sitzungsstrom und Fortschrittsansicht sind dort sogar besser als am Desktop (wenn dir dieser Stil eines live mitlaufenden, detaillierten und klaren Sitzungsstroms ebenfalls gefällt). Einmal den QR-Code scannen, schon sind die Sitzungen des Computers in Echtzeit auf dem Handy sichtbar und direkt bedienbar.
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## Highlights
 
 - **Android**: natives Rendern der vollständigen Streaming-Ausgabe von DSH-Sitzungen; die meisten Tool-Aufrufe erhalten eine eigene native Tool-Karte statt einer in ein WebView verpackten Seite. Workflow-Aufgaben, Subagenten und Zielfortschritt werden visualisiert, der Laufzustand ist auf einen Blick klar.
 - **macOS / Windows**: mehrere Computer zentral verwalten. Per Klick als Split-Screen nebeneinander anzeigen oder das Fenster automatisch passend aufteilen und damit alle laufenden Sitzungen gleichzeitig darstellen.
 - **Mehrsprachig**: Texte in den Einstellungen und auf dem Handy folgen der DSH-Oberflächensprache; vollständig verfügbar sind 中文, English, 日本語, 한국어, Русский, हिन्दी, Español, Français, العربية, বাংলা, Português, اردو, Bahasa Indonesia, Deutsch und Türkçe. Beim ersten Start wird automatisch die Systemsprache gewählt; passt keine, fallen die Plugin-Texte auf Chinesisch zurück.
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **Handy**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Aufgabenbaum auf dem Handy" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="Diff-Statistik auf dem Handy" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="Ungelesen-Status der Sitzung auf dem Handy" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="Themenfarben auf dem Handy" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="Dokumentprüfung der vier Repos auf dem Handy" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="Kontext- und Sitzungsstatistik auf dem Handy" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="Modellauswahl auf dem Handy" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Workspace-Drawer auf dem Handy" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Aufgabenbaum auf dem Handy" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="Diff-Statistik auf dem Handy" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Workspace-Drawer auf dem Handy" width="180"></td>
+</tr>
+</table>
 
 **Desktop**
 

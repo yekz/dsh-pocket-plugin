@@ -15,30 +15,35 @@
 >
 > **تُثبَّت هذه الإضافة في DSH على حاسوبك.** ومع dsh-pocket-app يمكنك، وأنت خارج المنزل، أن تتابع على هاتفك العمل نفسه على DSH في الحاسوب نفسه؛ بل إن تجربة الهاتف في تدفّق الجلسات ومتابعة التقدّم أفضل من تجربة سطح المكتب (إن كنت تحب أيضًا هذا الأسلوب المباشر والمفصّل والواضح في تدفّق الجلسات). يكفي مسح رمز QR مرة واحدة لتظهر جلسات الحاسوب على الهاتف مباشرةً وقابلة للتحكّم.
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## أبرز الميزات
 
 - **Android**: عرض أصلي كامل لمخرجات جلسات DSH المتدفّقة؛ ومعظم استدعاءات الأدوات لها بطاقة أداة أصلية مخصّصة بدلًا من واجهة ويب مُغلَّفة. ومهام سير العمل والوكلاء الفرعيون وتقدّم الأهداف كلها مرئية، فحالة التشغيل واضحة بنظرة واحدة.
 - **macOS / Windows**: إدارة عدّة حواسيب من عميل واحد. تقسيم العرض لعرض الحواسيب جنبًا إلى جنب بنقرة واحدة، أو تقسيم النافذة تلقائيًا بما يناسبها لتعرض كل الجلسات الجارية في الوقت نفسه.
 - **تعدّد اللغات**: تتبع نصوص صفحة الإعدادات والهاتف لغة واجهة DSH، وتُتاح بالكامل بـ 中文 وEnglish و日本語 و한국어 وРусский وहिन्दी وEspañol وFrançais والعربية وবাংলা وPortuguês واردو وBahasa Indonesia وDeutsch وTürkçe؛ وعند أوّل تشغيل تُطابَق لغة النظام تلقائيًا، وإن لم توجد مطابقة تعود نصوص الإضافة إلى الصينية.
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **الهاتف**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="شجرة المهام على الهاتف" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="إحصاءات الفروق على الهاتف" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="حالة عدم القراءة للجلسة على الهاتف" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="ألوان السمة على الهاتف" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="تدقيق وثائق المستودعات الأربعة على الهاتف" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="إحصاءات السياق والجلسة على الهاتف" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="اختيار النموذج على الهاتف" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="دُرج مساحات العمل على الهاتف" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="شجرة المهام على الهاتف" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="إحصاءات الفروق على الهاتف" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="دُرج مساحات العمل على الهاتف" width="180"></td>
+</tr>
+</table>
 
 **سطح المكتب**
 

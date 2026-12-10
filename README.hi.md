@@ -15,30 +15,35 @@
 >
 > **यह प्लगइन आपके कंप्यूटर के DSH डेस्कटॉप में इंस्टॉल होता है।** dsh-pocket-app के साथ बाहर होने पर भी उसी कंप्यूटर के DSH को फ़ोन पर इस्तेमाल करते रह सकते हैं; सत्र-स्ट्रीम, प्रगति देखना जैसे अनुभव तो डेस्कटॉप से भी बेहतर हैं (अगर आपको यह रीयल-टाइम / विस्तृत / स्पष्ट सत्र-स्ट्रीम शैली पसंद है)। फ़ोन पर एक बार QR कोड स्कैन करें, कंप्यूटर के सत्र फ़ोन पर रीयल-टाइम में दिखने लगते हैं और सीधे संचालित किए जा सकते हैं।
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## मुख्य विशेषताएँ
 
 - **Android**: DSH सत्र का पूरा स्ट्रीमिंग आउटपुट नेटिव रूप से रेंडर करता है; ज़्यादातर टूल कॉल के लिए समर्पित नेटिव टूल कार्ड होता है, वेब पेज का आवरण नहीं। वर्कफ़्लो कार्य, सबएजेंट और लक्ष्य की प्रगति विज़ुअलाइज़ होती है, चलने की स्थिति एक नज़र में साफ़ रहती है।
 - **macOS / Windows**: कई कंप्यूटर एक ही जगह से प्रबंधित करें। एक क्लिक में स्प्लिट व्यू करके साथ-साथ दिखाएँ, या एक क्लिक में विंडो को अपने-आप उपयुक्त रूप से बाँटकर सभी चालू सत्र एक साथ प्रस्तुत करें।
 - **बहुभाषी**: सेटिंग्स पेज और फ़ोन की सामग्री DSH इंटरफ़ेस की भाषा का अनुसरण करती है, और 中文、English、日本語、한국어、Русский、हिन्दी、Español、Français、العربية、বাংলা、Português、اردو、Bahasa Indonesia、Deutsch、Türkçe पूरी तरह उपलब्ध हैं; पहली बार शुरू होने पर सिस्टम भाषा से अपने-आप मिलान होता है, मेल न मिलने पर प्लगइन की सामग्री चीनी में फ़ॉलबैक हो जाती है।
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **फ़ोन**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="फ़ोन पर टास्क ट्री" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="फ़ोन पर अंतर के आँकड़े" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="फ़ोन पर सत्र की अपठित स्थिति" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="फ़ोन पर थीम रंग" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="फ़ोन पर चार रेपो दस्तावेज़ जाँच" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="फ़ोन पर संदर्भ और सत्र आँकड़े" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="फ़ोन पर मॉडल चयन" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="फ़ोन पर वर्कस्पेस ड्रॉअर" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="फ़ोन पर टास्क ट्री" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="फ़ोन पर अंतर के आँकड़े" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="फ़ोन पर वर्कस्पेस ड्रॉअर" width="180"></td>
+</tr>
+</table>
 
 **डेस्कटॉप**
 

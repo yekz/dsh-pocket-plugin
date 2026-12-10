@@ -15,30 +15,35 @@
 >
 > **Plugin ini dipasang di DSH desktop pada komputer Anda.** Dengan dsh-pocket-app, saat sedang di luar Anda tetap bisa melanjutkan DSH di komputer yang sama dari ponsel; pengalaman seperti aliran sesi dan pemantauan progres bahkan lebih baik daripada di desktop (jika Anda juga menyukai gaya aliran sesi yang real-time / detail / jelas ini). Pindai kode QR sekali, dan sesi di komputer langsung terlihat real-time di ponsel serta bisa langsung dioperasikan.
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## Fitur unggulan
 
 - **Android**: merender secara native seluruh keluaran streaming sesi DSH; hampir semua pemanggilan tool punya kartu tool native khusus, bukan halaman web yang dibungkus. Tugas alur kerja, subagen, dan progres goal divisualisasikan, sehingga status berjalan jelas sekilas.
 - **macOS / Windows**: mengelola banyak komputer dalam satu tempat. Mendukung tampilan berdampingan satu klik, atau pembagian jendela otomatis satu klik yang menampilkan semua sesi yang sedang berjalan sekaligus.
 - **Multi-bahasa**: teks halaman pengaturan dan ponsel mengikuti bahasa antarmuka DSH, tersedia lengkap dalam 中文, English, 日本語, 한국어, Русский, हिन्दी, Español, Français, العربية, বাংলা, Português, اردو, Bahasa Indonesia, Deutsch, Türkçe; peluncuran pertama mencocokkan bahasa sistem secara otomatis, dan bila tidak ada yang cocok, teks plugin kembali ke bahasa Mandarin.
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **Ponsel**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Pohon tugas di ponsel" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="Statistik diff di ponsel" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="Status belum dibaca sesi di ponsel" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="Warna tema di ponsel" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="Pemeriksaan dokumen empat repo di ponsel" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="Statistik konteks dan sesi di ponsel" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="Pemilihan model di ponsel" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Laci workspace di ponsel" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Pohon tugas di ponsel" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="Statistik diff di ponsel" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Laci workspace di ponsel" width="180"></td>
+</tr>
+</table>
 
 **Desktop**
 

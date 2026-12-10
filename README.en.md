@@ -15,30 +15,35 @@
 >
 > **This plugin installs into DSH on your computer.** With dsh-pocket-app you can keep using that same computer's DSH from your phone when you're away — and for sessions, progress viewing and the like the phone experience is even better than the desktop one, if you like this live / detailed / clear session-stream style. Scan a QR code once and the computer's sessions are live on your phone, ready to drive.
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## Highlights
 
 - **Android**: native rendering of the full DSH streaming session output. Most tool calls get a dedicated native tool card instead of a wrapped web view. Workflow tasks, subagents and goal progress are visualized, so the running state is clear at a glance.
 - **macOS / Windows**: manage several computers in one client. Split the view across machines with one click, or auto-tile the window to show every active session at once.
 - **Languages**: settings and mobile copy follow the DSH interface language, with Chinese, English, Japanese, Korean, Russian, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Urdu, Indonesian, German and Turkish available. The first launch matches the system language and falls back to Chinese when the plugin has no translation.
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **Phone**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Mobile task tree" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="Mobile diff stats" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="Mobile unread state" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="Mobile theme colors" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="Mobile four-repo check" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="Mobile context and session stats" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="Mobile model picker" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Mobile workspace drawer" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Mobile task tree" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="Mobile diff stats" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Mobile workspace drawer" width="180"></td>
+</tr>
+</table>
 
 **Desktop**
 

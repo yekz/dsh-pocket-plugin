@@ -15,30 +15,35 @@
 >
 > **이 플러그인은 컴퓨터의 DSH 데스크톱 앱에 설치합니다.** 함께 쓰는 dsh-pocket-app이 있으면 밖에 나가서도 같은 컴퓨터의 DSH를 휴대폰으로 이어서 쓸 수 있습니다. 세션 흐름이나 진행 상황 확인 같은 경험은 데스크톱보다 오히려 더 좋습니다(이런 실시간 / 상세 / 명확한 세션 흐름 스타일을 좋아한다면). 휴대폰으로 한 번 스캔하면 컴퓨터의 세션이 휴대폰에 실시간으로 보이고 바로 조작할 수 있습니다.
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket：휴대폰 세션과 Agent 진행 상황" width="100%">
+</p>
+
 ## 주요 기능
 
 - **Android**: DSH 세션의 전체 스트리밍 출력을 네이티브로 렌더링합니다. 대부분의 도구 호출에 전용 네이티브 도구 카드가 붙고, 웹 페이지를 감싼 형태가 아닙니다. 워크플로 작업, 서브에이전트, 목표 진행 상황을 시각화해 실행 상태를 한눈에 볼 수 있습니다.
 - **macOS / Windows**: 여러 컴퓨터를 한곳에서 관리합니다. 한 번의 클릭으로 분할 화면을 나란히 띄우거나, 창을 자동으로 나눠 진행 중인 모든 세션을 한 화면에 표시합니다.
 - **다국어**: 설정 페이지와 휴대폰 화면 문구는 DSH 인터페이스 언어를 따르며, 中文, English, 日本語, 한국어, Русский, हिन्दी, Español, Français, العربية, বাংলা, Português, اردو, Bahasa Indonesia, Deutsch, Türkçe를 완전히 제공합니다. 첫 실행 시 시스템 언어에 맞춰 자동 선택하고, 맞는 언어가 없으면 플러그인 문구는 중국어(中文)로 대체됩니다.
+- **네이티브 모드와 웹 모드 원클릭 전환.** 같은 세션을 네이티브 뷰와 웹 페이지 사이에서 전환합니다. 도구 카드와 진행 상황은 네이티브에서, 전체 페이지와 확장 기능은 웹에서 봅니다.
+- **사용자 데이터를 전혀 수집하지 않습니다.** 이 앱에는 추적, 분석, 텔레메트리가 없습니다. 세션, 주소록, 액세스 비밀번호는 휴대폰과 컴퓨터에만 저장됩니다. 원격 액세스는 설정한 LAN, 직접 구축한 릴레이, Tailcat 직접 연결만 사용합니다.
+- **여러 컴퓨터를 한 곳에서 관리.** 주소록에 원하는 수만큼 컴퓨터를 추가할 수 있습니다. 각 컴퓨터는 회선, 액세스 비밀번호, 작업 공간 목록을 따로 보관합니다. 컴퓨터를 바꿀 때 다시 스캔할 필요가 없습니다. 세션, 진행 상황, 파일 진입점도 함께 전환됩니다.
 
 **휴대폰**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="휴대폰 작업 트리" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="휴대폰 diff 통계" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="휴대폰 세션 읽지 않음 상태" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="휴대폰 테마 색상" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="휴대폰 4개 저장소 문서 점검" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="휴대폰 컨텍스트 및 세션 통계" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="휴대폰 모델 선택" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="휴대폰 작업 공간 드로어" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="휴대폰 작업 트리" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="휴대폰 코드 diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="휴대폰 크레딧과 할당량" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="휴대폰 웹 모드" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="휴대폰 diff 통계" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="휴대폰 웹 모드 디자인 보드" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="휴대폰 웹 모드 diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="휴대폰 작업 공간 드로어" width="180"></td>
+</tr>
+</table>
 
 **데스크톱**
 

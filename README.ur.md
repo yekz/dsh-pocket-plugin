@@ -15,30 +15,35 @@
 >
 > **یہ پلگ ان آپ کے کمپیوٹر کے DSH ڈیسک ٹاپ ایپ میں انسٹال ہوتا ہے۔** dsh-pocket-app کے ساتھ باہر ہوتے ہوئے بھی فون سے اسی کمپیوٹر کا DSH استعمال جاری رکھ سکتے ہیں؛ سیشن اسٹریم اور پیش رفت دیکھنے جیسے تجربے ڈیسک ٹاپ سے بھی بہتر ہیں (اگر آپ کو یہ ریئل ٹائم / تفصیلی / واضح سیشن اسٹریم اسٹائل پسند ہو)۔ ایک بار QR کوڈ اسکین کریں، کمپیوٹر کے سیشنز فون پر ریئل ٹائم نظر آئیں گے اور سیدھے چلائے جا سکیں گے۔
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## نمایاں خصوصیات
 
 - **Android**: DSH سیشن کا مکمل اسٹریمنگ آؤٹ پٹ نیٹو انداز میں رینڈر کرتا ہے؛ زیادہ تر ٹول کالز کے لیے مخصوص نیٹو ٹول کارڈ ہوتا ہے، ویب پیج کا ریپر نہیں۔ ورک فلو ٹاسکس، سب ایجنٹس اور ہدف کی پیش رفت بصری طور پر دکھائی جاتی ہے، چلنے کی حالت ایک نظر میں واضح رہتی ہے۔
 - **macOS / Windows**: ایک ہی کلائنٹ میں کئی کمپیوٹرز کا انتظام۔ ایک کلک میں ساتھ ساتھ اسپلٹ ویو، یا ایک کلک میں ونڈو خودکار طور پر تقسیم کر کے تمام جاری سیشنز ایک ساتھ دکھائیں۔
 - **زبانیں**: سیٹنگز پیج اور فون کے متن DSH انٹرفیس زبان کی پیروی کرتے ہیں، مکمل طور پر 中文, English, 日本語, 한국어, Русский, हिन्दी, Español, Français, العربية, বাংলা, Português, اردو, Bahasa Indonesia, Deutsch, Türkçe فراہم کرتے ہیں؛ پہلی بار چلانے پر سسٹم زبان کے مطابق خودکار انتخاب ہوتا ہے، مماثل نہ ہونے پر پلگ ان کا متن چینی زبان پر واپس چلا جاتا ہے۔
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **فون**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="فون پر ٹاسک ٹری" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="فون پر ڈف اعداد و شمار" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="فون پر سیشن کی نہ پڑھی حالت" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="فون پر تھیم رنگ" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="فون پر چار ریپو دستاویز جانچ" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="فون پر کانٹیکسٹ اور سیشن اعداد و شمار" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="فون پر ماڈل انتخاب" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="فون پر ورک اسپیس ڈراور" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="فون پر ٹاسک ٹری" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="فون پر ڈف اعداد و شمار" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="فون پر ورک اسپیس ڈراور" width="180"></td>
+</tr>
+</table>
 
 **ڈیسک ٹاپ**
 

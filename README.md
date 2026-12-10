@@ -15,30 +15,35 @@
 >
 > **本插件装在电脑的 DSH 桌面端。** 配套 dsh-pocket-app，出门在外也能在手机上接着用同一台电脑的 DSH；会话流、进度查看这类体验甚至还比桌面端更好（如果你也喜欢这种实时 / 详细 / 清晰的会话流风格）。手机扫码一次，电脑上的会话就在手机上实时可见、可直接操作。
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket：手机端会话流与 Agent 进度" width="100%">
+</p>
+
 ## 功能亮点
 
 - **安卓端**：原生渲染完整的 DSH 会话流式输出；绝大多数工具调用配有专属原生工具卡，而非网页套壳。工作流任务、子代理与目标进度可视化，运行状态一目了然。
 - **macOS / Windows 端**：统一管理多台电脑。支持一键分屏并排显示，也可一键自动自适应切分窗口，同时呈现所有进行中的会话。
 - **多语言**：设置页与手机端文案跟随 DSH 界面语言，完整提供中文、English、日本語、한국어、Русский、हिन्दी、Español、Français、العربية、বাংলা、Português、اردو、Bahasa Indonesia、Deutsch、Türkçe；首次启动按系统语言自动匹配，未匹配时插件文案回退中文。
+- **一键切换原生模式与网页模式。** 同一会话在原生 View 与网页之间随时切换。原生看工具卡与进度，网页看完整页面与扩展能力。
+- **不收集任何用户数据。** 本 App 没有埋点、统计或遥测。会话内容、地址簿与访问密码只存在你的手机和电脑上。远程访问只走你配置的局域网、自建中转或 Tailcat 直连。
+- **多台机器，一处管理。** 地址簿可添加任意多台电脑。每台电脑独立保存线路、访问密码与工作区列表。切换电脑不用重新扫码，会话、进度与文件入口跟着一起切。
 
 **手机端**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="手机端任务树" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="手机端差异统计" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="手机端会话未读状态" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="手机端主题色" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="手机端四仓文档核查" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="手机端上下文与会话统计" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="手机端模型选择" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="手机端工作区抽屉" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="手机端任务树" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="手机端代码 diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="手机端积分与额度" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="手机端网页模式" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="手机端差异统计" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="手机端网页设计台" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="手机端网页 diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="手机端工作区抽屉" width="180"></td>
+</tr>
+</table>
 
 **桌面端**
 

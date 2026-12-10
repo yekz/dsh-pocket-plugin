@@ -15,30 +15,35 @@
 >
 > **本プラグインは、お使いのコンピューターの DSH デスクトップ側にインストールします。** dsh-pocket-app と組み合わせれば、外出先でも同じコンピューターの DSH をスマホでそのまま使えます。セッションストリームや進捗確認といった体験は、デスクトップ側より快適なほどです（このリアルタイムで詳細かつ明快なセッションストリームのスタイルがお好みなら、なおさらです）。スマホで QR コードを一度読み取るだけで、コンピューター上のセッションがスマホにリアルタイムで表示され、そのまま操作できます。
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket：スマートフォンのセッションと Agent 進捗" width="100%">
+</p>
+
 ## 主な機能
 
 - **Android**：DSH セッションのストリーミング出力をネイティブに描画します。ほとんどのツール呼び出しには専用のネイティブツールカードが付き、Web ページを包んだだけのものではありません。ワークフロータスク、サブエージェント、ゴールの進捗を可視化し、実行状態が一目で分かります。
 - **macOS / Windows**：複数のコンピューターをまとめて管理できます。ワンクリックで分割表示して並べることも、ウィンドウを自動で最適に分割して進行中のセッションをすべて同時に表示することもできます。
 - **多言語対応**：設定ページとスマホ側の文言は DSH の画面言語に追従し、中国語、English、日本語、한국어、Русский、हिन्दी、Español、Français、العربية、বাংলা、Português、اردو、Bahasa Indonesia、Deutsch、Türkçe を完全に提供します。初回起動時はシステム言語に自動で合わせ、一致するものがない場合はプラグインの文言を中国語にフォールバックします。
+- **ネイティブモードとウェブモードをワンクリックで切替。** 同じセッションをネイティブ View とウェブページの間で切替えます。ツールカードと進捗はネイティブで、完全なページと拡張機能はウェブで見ます。
+- **ユーザーデータは一切収集しません。** 本 App にはトラッキング、解析、テレメトリがありません。セッション、アドレス帳、アクセスパスワードはスマートフォンとコンピューター内だけに保存されます。リモートアクセスは設定した LAN、自分で用意したリレー、Tailcat ダイレクト接続だけを通ります。
+- **多台のコンピューターを一か所で管理。** アドレス帳には任意の数のコンピューターを追加できます。各コンピューターは回線、アクセスパスワード、ワークスペース一覧を個別に保持します。切り替え時に再スキャンは不要です。セッション、進捗、ファイルの入口も一緒に切り替わります。
 
 **スマホ側**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="スマホ側のタスクツリー" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="スマホ側の差分統計" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="スマホ側のセッション未読状態" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="スマホ側のテーマカラー" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="スマホ側の4リポジトリ文書チェック" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="スマホ側のコンテキストとセッション統計" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="スマホ側のモデル選択" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="スマホ側のワークスペースドロワー" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="スマホ側のタスクツリー" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="スマートフォンのコード diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="スマートフォンのクレジットと割り当て" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="スマートフォンのウェブモード" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="スマホ側の差分統計" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="スマートフォンのウェブモード設計台" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="スマートフォンのウェブモード diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="スマホ側のワークスペースドロワー" width="180"></td>
+</tr>
+</table>
 
 **デスクトップ側**
 

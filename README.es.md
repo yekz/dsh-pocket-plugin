@@ -15,30 +15,35 @@
 >
 > **Este plugin se instala en el DSH de escritorio de tu ordenador.** Junto con dsh-pocket-app puedes seguir usando el DSH de ese mismo ordenador desde el teléfono cuando estás fuera; de hecho, para el flujo de sesión y la consulta del progreso la experiencia móvil es incluso mejor que la de escritorio (si también te gusta este estilo de flujo de sesión en tiempo real, detallado y claro). Escanea el código QR una vez y las sesiones del ordenador se ven en el teléfono en tiempo real y se pueden operar directamente.
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## Funciones destacadas
 
 - **Android**: renderiza de forma nativa toda la salida en streaming de las sesiones de DSH; la mayoría de las llamadas a herramientas tienen su propia tarjeta nativa en lugar de una vista web envuelta. Las tareas de flujo de trabajo, los subagentes y el progreso de los objetivos se visualizan, así que el estado de ejecución se ve de un vistazo.
 - **macOS / Windows**: gestiona varios ordenadores en un solo cliente. Permite dividir la vista en paralelo con un clic, o dividir la ventana automáticamente de forma adaptativa para mostrar a la vez todas las sesiones en curso.
 - **Multiidioma**: los textos de la página de ajustes y del móvil siguen el idioma de la interfaz de DSH y están disponibles por completo en 中文, English, 日本語, 한국어, Русский, हिन्दी, Español, Français, العربية, বাংলা, Português, اردو, Bahasa Indonesia, Deutsch y Türkçe; en el primer arranque se ajustan automáticamente al idioma del sistema y, si no coincide ninguno, los textos del plugin vuelven al chino.
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **Móvil**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Árbol de tareas en el móvil" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="Estadísticas de diferencias en el móvil" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="Estado de no leído de la sesión en el móvil" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="Colores del tema en el móvil" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="Verificación de los cuatro repositorios en el móvil" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="Contexto y estadísticas de la sesión en el móvil" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="Selector de modelo en el móvil" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Panel de espacios de trabajo en el móvil" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Árbol de tareas en el móvil" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="Estadísticas de diferencias en el móvil" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Panel de espacios de trabajo en el móvil" width="180"></td>
+</tr>
+</table>
 
 **Escritorio**
 

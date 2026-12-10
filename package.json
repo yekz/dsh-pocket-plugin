@@ -25,6 +25,7 @@
     "README.md",
     "LICENSE",
     "docs/DETAIL.md",
+    "docs/assets/hero.png",
     "docs/assets/screenshots/*.webp"
   ],
   "scripts": {

@@ -15,30 +15,35 @@
 >
 > **এই প্লাগইনটি আপনার কম্পিউটারের DSH ডেস্কটপ অ্যাপে ইনস্টল হয়।** dsh-pocket-app-এর সাথে বাইরে থাকলেও ফোন থেকে একই কম্পিউটারের DSH ব্যবহার চালিয়ে যেতে পারেন; সেশন স্ট্রিম, অগ্রগতি দেখা ইত্যাদি অভিজ্ঞতা ডেস্কটপের চেয়েও ভালো (যদি আপনি এই রিয়েল-টাইম / বিস্তারিত / স্পষ্ট সেশন-স্ট্রিম স্টাইল পছন্দ করেন)। একবার QR কোড স্ক্যান করলেই কম্পিউটারের সেশনগুলো ফোনে রিয়েল-টাইমে দেখা যাবে, সরাসরি চালানো যাবে।
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## বৈশিষ্ট্য
 
 - **Android**: DSH সেশনের পূর্ণ স্ট্রিমিং আউটপুট নেটিভভাবে রেন্ডার করে; বেশিরভাগ টুল কলে আলাদা নেটিভ টুল কার্ড থাকে, ওয়েব পেজ মোড়ানো নয়। ওয়ার্কফ্লো টাস্ক, সাবএজেন্ট ও লক্ষ্যের অগ্রগতি ভিজ্যুয়ালাইজ করা, চলার অবস্থা এক নজরে স্পষ্ট।
 - **macOS / Windows**: একই ক্লায়েন্টে একাধিক কম্পিউটার পরিচালনা করুন। এক ক্লিকে পাশাপাশি স্প্লিট ভিউ, বা এক ক্লিকে উইন্ডো স্বয়ংক্রিয়ভাবে ভাগ করে চলমান সব সেশন একসাথে দেখান।
 - **ভাষা**: সেটিংস পেজ ও ফোনের লেখা DSH ইন্টারফেস ভাষা অনুসরণ করে, সম্পূর্ণভাবে 中文, English, 日本語, 한국어, Русский, हिन्दी, Español, Français, العربية, বাংলা, Português, اردو, Bahasa Indonesia, Deutsch, Türkçe প্রদান করে; প্রথম চালুতে সিস্টেম ভাষা অনুযায়ী স্বয়ংক্রিয়ভাবে মিলিয়ে নেয়, মিল না পেলে প্লাগইনের লেখা চীনা ভাষায় ফিরে যায়।
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **ফোন**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="ফোনে টাস্ক ট্রি" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="ফোনে ডিফ পরিসংখ্যান" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="ফোনে সেশনের অপঠিত অবস্থা" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="ফোনে থিম রঙ" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="ফোনে চার রিপো ডকুমেন্ট যাচাই" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="ফোনে কনটেক্সট ও সেশন পরিসংখ্যান" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="ফোনে মডেল নির্বাচন" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="ফোনে ওয়ার্কস্পেস ড্রয়ার" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="ফোনে টাস্ক ট্রি" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="ফোনে ডিফ পরিসংখ্যান" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="ফোনে ওয়ার্কস্পেস ড্রয়ার" width="180"></td>
+</tr>
+</table>
 
 **ডেস্কটপ**
 

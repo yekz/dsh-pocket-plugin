@@ -15,30 +15,35 @@
 >
 > **Bu eklenti, bilgisayarınızdaki DSH masaüstü tarafına kurulur.** dsh-pocket-app ile dışarıdayken de aynı bilgisayarın DSH'sini telefonunuzdan kullanmaya devam edebilirsiniz; oturum akışı ve ilerleme görüntüleme gibi deneyimler masaüstündekinden bile daha iyidir (canlı / ayrıntılı / net bu oturum akışı tarzını seviyorsanız). Telefonla QR kodunu bir kez okutun; bilgisayardaki oturumlar telefonda gerçek zamanlı olarak görünür ve doğrudan kullanılabilir.
 
+<p align="center">
+  <img src="docs/assets/hero.png" alt="DSH Pocket: mobile session flow and Agent progress" width="100%">
+</p>
+
 ## Öne çıkanlar
 
 - **Android**: DSH oturumunun akış çıktısını yerel olarak eksiksiz işler; araç çağrılarının neredeyse tamamında özel yerel araç kartı bulunur, web sayfası sarmalaması değildir. İş akışı görevleri, alt ajanlar ve hedef ilerlemesi görselleştirilir, çalışma durumu bir bakışta anlaşılır.
 - **macOS / Windows**: birden çok bilgisayarı tek yerden yönetin. Tek tıkla bölünmüş yan yana görünümü, ya da tek tıkla otomatik uyarlanan pencere bölmeyi destekler; süren tüm oturumları aynı anda gösterir.
 - **Çok dilli**: ayarlar sayfası ve telefon metinleri DSH arayüz dilini izler; 中文, English, 日本語, 한국어, Русский, हिन्दी, Español, Français, العربية, বাংলা, Português, اردو, Bahasa Indonesia, Deutsch, Türkçe dillerinin tamamı sunulur; ilk açılışta sistem dili otomatik eşleştirilir, eşleşme yoksa eklenti metinleri Çinceye döner.
+- **One-click native and web mode switch.** Switch the same session between native views and the web page. Use native mode for tool cards and progress. Use web mode for the full page and extensions.
+- **No user data collection.** This app has no tracking, analytics, or telemetry. Sessions, addresses, and access passwords stay on your phone and computer. Remote access only uses the LAN, your own relay, or a direct Tailcat connection that you configure.
+- **Manage many machines in one place.** Add as many computers as you need to the address book. Each computer keeps its own lines, access password, and workspace list. Switch computers without scanning again. Sessions, progress, and file entries switch with it.
 
 **Telefon**
 
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Telefonda görev ağacı" width="240">
-  <img src="docs/assets/screenshots/mobile-diff.webp" alt="Telefonda fark istatistikleri" width="240">
-  <img src="docs/assets/screenshots/mobile-unread.webp" alt="Telefonda oturum okunmamış durumu" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="Telefonda tema renkleri" width="240">
-  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="Telefonda dört depo belge denetimi" width="240">
-  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="Telefonda bağlam ve oturum istatistikleri" width="240">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="Telefonda model seçimi" width="240">
-  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Telefonda çalışma alanı çekmecesi" width="240">
-</p>
+<table>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-task-tree.webp" alt="Telefonda görev ağacı" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-code-diff.webp" alt="Mobile code diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-credits-status.webp" alt="Mobile credits and quota" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-mode.webp" alt="Mobile web mode" width="180"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/screenshots/mobile-diff.webp" alt="Telefonda fark istatistikleri" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-design.webp" alt="Mobile web design board" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-web-diff.webp" alt="Mobile web diff" width="180"></td>
+<td><img src="docs/assets/screenshots/mobile-workspaces.webp" alt="Telefonda çalışma alanı çekmecesi" width="180"></td>
+</tr>
+</table>
 
 **Masaüstü**
 
