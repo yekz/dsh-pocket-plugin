@@ -1,4 +1,4 @@
-// 任务通知（lib/notify.mjs）：事件判定 + 页面轮询端点 + 本机系统通知回退。
+// 任务通知（lib/notify.mjs）：事件判定 + 页面轮询端点 + App SSE 通知流。
 //
 // 三条业务事件（issue：任务完成 / 任务失败终止 / 需要你回答）都在这里定契约：
 //   - turn/end completed → done，turn/end error → error，aborted(user) 不通知
