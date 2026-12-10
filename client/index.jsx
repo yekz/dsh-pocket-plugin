@@ -1,5 +1,5 @@
 // dsh-pocket 网页客户端：
-//   1. 设置页签「手机访问」（局域网/公网二维码 + 更新/重启提示）
+//   1. 设置页签「手机远程 APP」（局域网/公网二维码 + 更新/重启提示）
 //   2. 移动端适配（移植自 MIT 项目 dsh-web-mobile，见 client/mobile/LICENSE.dsh-web-mobile）
 //
 // 手机扫码打开的就是电脑上的 dsh web，实时同步；窄屏自动变成抽屉布局。
@@ -13,8 +13,12 @@ import { mobileApply } from './mobile/mobile-apply.tsx';
 import {
   NS as POCKET_NS,
   MOBILE_NS,
+  LOCALE_IDS,
+  LANGUAGE_LABELS,
+  LANGUAGE_SHORT_LABELS,
   bindTranslate,
   dictionariesFor,
+  normalizeLocale,
   resolveCopyLocale,
 } from './i18n/index.js';
 
@@ -58,6 +62,12 @@ const SETTINGS_CSS = `
 .pocket-set-mast{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;border-top:3px solid var(--dsw-alias-label-primary);padding-top:16px}
 .pocket-set-index{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dsw-alias-brand-primary,#5686fe);padding-top:6px}
 .pocket-set-title{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0}
+.pocket-set-langs{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:-2px 0 8px}
+.pocket-set-lang{font:inherit;font-size:12px;font-weight:600;line-height:1;letter-spacing:.02em;color:var(--dsw-alias-label-tertiary,#6b7280);background:none;border:0;border-radius:4px;padding:4px 5px;cursor:pointer}
+.pocket-set-lang:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05))}
+.pocket-set-lang[data-active=true]{color:var(--dsw-alias-brand-primary,#5686fe)}
+.pocket-set-lang:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#5686fe);outline-offset:1px}
+.pocket-set-lang-sep{font-size:11px;color:var(--dsw-alias-border-l3,#c9ced6);user-select:none}
 .pocket-set-intro{max-width:58ch;font-size:12px;line-height:1.7;color:var(--dsw-alias-label-secondary);margin:10px 0 0}
 .pocket-set-app{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary,#5686fe) 45%,transparent);border-left:3px solid var(--dsw-alias-brand-primary,#5686fe);border-radius:6px;text-decoration:none;color:var(--dsw-alias-label-secondary);background:color-mix(in srgb,var(--dsw-alias-brand-primary,#5686fe) 10%,transparent);transition:background .16s ease}
 .pocket-set-app:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary,#5686fe) 16%,transparent);text-decoration:none}
@@ -183,6 +193,8 @@ function sameStatus(prev, next) {
 function PocketSettingsTab({ rpcCall, t, locale }) {
   // 直接订阅 DSH locale：插件不保存独立语言偏好，语言选择器与 DSH 同步。
   const localeSnapshot = useSyncExternalStore(locale.subscribe, locale.getSnapshot);
+  // 顶部一键切换只提供插件完整支持的五种语言；DSH 选了别的语言时没有高亮项。
+  const activeCopyLocale = normalizeLocale(localeSnapshot.active);
 
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -742,6 +754,24 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
     h('header', { className: 'pocket-set-mast' },
       h('div', { className: 'pocket-set-index' }, '00 / ' + t('section')),
       h('div', { style: { minWidth: 0 } },
+        // 顶部一键切换：只列插件完整支持的五种语言，点击直接切 DSH locale。
+        // 短标签（中 / EN / 日 / 한 / RU）来自 i18n 单源，不随界面语言变化。
+        h('div', { className: 'pocket-set-langs', role: 'group', 'aria-label': t('language'), title: t('languageHint') },
+          LOCALE_IDS.flatMap((id, index) => [
+            index > 0
+              ? h('span', { key: `${id}-sep`, className: 'pocket-set-lang-sep', 'aria-hidden': 'true' }, '/')
+              : null,
+            h('button', {
+              key: id,
+              type: 'button',
+              className: 'pocket-set-lang',
+              'data-active': activeCopyLocale === id ? 'true' : 'false',
+              'aria-pressed': activeCopyLocale === id,
+              'aria-label': LANGUAGE_LABELS[id],
+              title: LANGUAGE_LABELS[id],
+              onClick: () => locale.setLocale(id),
+            }, LANGUAGE_SHORT_LABELS[id]),
+          ])),
         h('h1', { className: 'pocket-set-title' }, t('title')),
         h('p', { className: 'pocket-set-intro' }, t('subtitle')),
         // App 入口：品牌图标 + 一句说明，整块可点
@@ -934,13 +964,6 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
     // 03 系统
     section('03', t('systemSection'),
       h('div', null,
-        setRow(t('language'), t('languageHint'),
-          h('select', {
-            className: 'pocket-set-select',
-            'aria-label': t('language'),
-            value: localeSnapshot.active,
-            onChange: (e) => locale.setLocale(e.target.value),
-          }, localeSnapshot.locales.map((item) => h('option', { key: item.id, value: item.id }, item.label)))),
         setRow(t('proxyPort'),
           (status?.proxyPortSetting || 0) && status?.proxyPort && status.proxyPortSetting !== status.proxyPort
             ? fmt(t, 'proxyPortPending', { live: status.proxyPort, next: status.proxyPortSetting })
@@ -1287,7 +1310,7 @@ export function apply(ctx) {
       PocketSettingsTab,
     ),
   );
-  // 设置菜单里「手机访问」条目的图标：槽位 id 必须与 settings.section 的 id 相同，
+  // 设置菜单里「手机远程 APP」条目的图标：槽位 id 必须与 settings.section 的 id 相同，
   // 否则宿主不渲染；不注册时显示的是默认齿轮。传入宿主给的 size（16px）。
   ctx.slots.inject('settings.section.icon', () =>
     ctx.slots.register(

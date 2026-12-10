@@ -9,7 +9,7 @@
   <a href="https://awesome-dsh-plugin.com/p/yekz/dsh-pocket-plugin/"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="Awesome DSH Plugin"></a>
 </p>
 
-<p align="center"><a href="README.en.md">English</a> | 中文</p>
+<p align="center">中文 | <a href="README.en.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a></p>
 
 > **配套 App：[dsh-pocket-app](https://github.com/yekz/dsh-pocket-app)，安装包在 [Releases](https://github.com/yekz/dsh-pocket-app/releases/latest)。**
 >
@@ -53,12 +53,12 @@
 
 ## 它负责什么
 
-装好后重启 `dsh web`，设置页会多出「手机访问」一页。二维码、密码、连接线路、端口和通知都在这一页配置。
+装好后重启 `dsh web`，设置页会多出「手机远程 APP」一页。二维码、密码、连接线路、端口和通知都在这一页配置。
 
 - **本机代理**：把 `dsh web` 反代到手机，改写 `Host` 与 `Origin`，让手机拿到电脑上的真实界面。
-- **手机访问设置页**：生成二维码，显示当前地址与密码，开关局域网与公网入口。
+- **手机远程 APP 设置页**：生成二维码，显示当前地址与密码，开关局域网与公网入口。
 - **三条连接线路**：同一个 WiFi 走局域网直连；人在外面走自建中转或 Tailcat 打洞直连。电脑主动出线，不需要公网 IP 或端口转发。
-- **认证与限速**：局域网默认要密码，公网永远要密码。同一 IP 60 秒失败 5 次锁 60 秒，挡暴力破解。
+- **认证与限速**：局域网默认要密码，公网永远要密码。公网 PIN 为随机 16 位字母数字，**不会自动轮换**。同一 IP 60 秒失败 5 次锁 60 秒，挡暴力破解。
 - **移动端适配**：会话、历史、模型选择、工作区抽屉等原生壳端点，以及页面在窄屏下的样式收口。
 - **任务通知**：等你回答、计划评审、待审批、完成、失败五类事件，按类型开关，页面在前台时不重复弹。
 - **传输优化**：大响应流式压缩，多条 EventSource 合并成一条 WebSocket，长会话不卡。
@@ -85,7 +85,7 @@ dsh plugin --profile web update dsh-pocket-plugin --latest -w
 | 仓库 | 负责什么 |
 | --- | --- |
 | [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) | 桌面 Tauri 壳与 Android 原生壳：会话页、多电脑地址簿、分屏与通知 |
-| dsh-pocket-plugin（本仓） | DSH 宿主插件：手机访问设置页、本机代理、认证、三条连接线路、移动端适配 |
+| dsh-pocket-plugin（本仓） | DSH 宿主插件：手机远程 APP 设置页、本机代理、认证、三条连接线路、移动端适配 |
 | [dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) | 自建中转服务端，部署在你自己的服务器上 |
 | [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) | 积分与界面插件：侧栏积分胶囊与样式收口 |
 

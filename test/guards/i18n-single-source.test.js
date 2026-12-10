@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LOCALE_IDS, LANGUAGE_SHORT_LABELS } from '../../client/i18n/index.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
@@ -33,7 +34,7 @@ test('旧的双词典文件已删除，文案只收口在 client/i18n', () => {
 });
 
 test('client/i18n 之外不再出现词条定义', () => {
-  const needles = ["'section': '手机访问'", "'open': '打开目录'", "'guardMessage':"];
+  const needles = ["'section': '手机远程 APP'", "'open': '打开目录'", "'guardMessage':"];
   for (const file of clientSources()) {
     const src = readFileSync(file, 'utf8');
     for (const needle of needles) {
@@ -56,18 +57,37 @@ test('插件跟随 DSH locale：注册五语词典并补韩语语言包', () => 
   assert.match(ui, /item\.id\)\.toLowerCase\(\) === 'ko'/, '重复注册前必须检查已有语言');
 });
 
-test('设置页语言切换直接写 DSH locale，不保存插件私有偏好', () => {
-  assert.match(ui, /t\('language'\)/, '设置页要有语言行');
-  assert.match(ui, /localeSnapshot\.locales\.map/, '语言选项来自 DSH 已注册语言');
-  assert.match(ui, /locale\.setLocale\(e\.target\.value\)/, '选择语言必须调用 DSH setLocale');
+test('插件页顶部有 中 / EN / 日 / 한 / RU 一键切换，直接写 DSH locale', () => {
+  assert.deepEqual([...LOCALE_IDS], ['zh', 'en', 'ja', 'ko', 'ru']);
+  assert.deepEqual(LANGUAGE_SHORT_LABELS, { zh: '中', en: 'EN', ja: '日', ko: '한', ru: 'RU' });
+  assert.match(ui, /className: 'pocket-set-langs'/, '页头要有语言切换组');
+  assert.match(ui, /LOCALE_IDS\.flatMap/, '切换项来自插件完整支持的语言');
+  assert.match(ui, /LANGUAGE_SHORT_LABELS\[id\]/, '按钮显示短标签');
+  assert.match(ui, /LANGUAGE_LABELS\[id\]/, '完整语言名用于 aria-label/title');
+  assert.match(ui, /const activeCopyLocale = normalizeLocale\(localeSnapshot\.active\)/, '高亮项按 DSH 当前语言归一');
+  assert.match(ui, /'data-active': activeCopyLocale === id/, '当前语言要标 data-active');
+  assert.match(ui, /onClick: \(\) => locale\.setLocale\(id\)/, '点击必须调用 DSH setLocale');
+  const langAt = ui.indexOf('pocket-set-langs');
+  const titleAt = ui.indexOf("className: 'pocket-set-title'");
+  assert.ok(langAt > 0 && titleAt > langAt, '一键切换必须在页头标题之前（页面顶部）');
   assert.doesNotMatch(ui, /localStorage[^\n]*(?:locale|language)/i, '不得把语言偏好写进插件 localStorage');
-  assert.doesNotMatch(ui, /pocket[^\n]*language[^\n]*localStorage/i, '不得另建插件语言存储');
 });
 
 test('用户可见硬编码文案已迁入词典', () => {
   for (const [file, src] of [['client/index.jsx', ui], ['client/mobile/mobile-apply.tsx', mobileApply], ['client/mobile/fileGuard.ts', guard]]) {
     for (const literal of ['正在开启…', '手机上无法直接打开电脑上的文件', '复制失败，请手动选择', '手机上不支持模型设置，请去电脑端修改设置', "'RPC failed'", "'GitHub Issues ↗'", "alt: 'App QR'"]) {
       assert.equal(src.includes(literal), false, `${file} 仍有硬编码文案：${literal}`);
+    }
+  }
+});
+
+test('README 五个语言版本齐全，且互相可跳转', () => {
+  const files = ['README.md', 'README.en.md', 'README.ja.md', 'README.ko.md', 'README.ru.md'];
+  for (const file of files) {
+    assert.equal(existsSync(join(root, file)), true, `缺少 ${file}`);
+    const src = read(file);
+    for (const target of files) {
+      if (target !== file) assert.ok(src.includes(`href="${target}"`), `${file} 缺少到 ${target} 的语言链接`);
     }
   }
 });
