@@ -1,0 +1,9 @@
+{
+  "frame": {
+    "snapshotEvent": "snapshot",
+    "patchEvent": "patch",
+    "signalEvent": "signal",
+    "opUpsert": "upsert",
+    "opRemove": "remove"
+  }
+}
