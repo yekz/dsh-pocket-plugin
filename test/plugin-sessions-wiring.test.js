@@ -29,7 +29,7 @@ function fakeCtx() {
 
 async function runApply() {
   const { ctx, handlers, disposeFns, offCalls } = fakeCtx();
-  const state = { touches: 0, stopped: 0, requests: [], busStopped: 0 };
+  const state = { touches: 0, stopped: 0, requests: [], busStopped: 0, records: [] };
   const syncBus = {
     request(event) { state.requests.push(event); return true; },
     stop() { state.busStopped += 1; },
@@ -41,6 +41,7 @@ async function runApply() {
     stop() { state.stopped += 1; },
   };
   const notify = { onSessionEvent() {}, handleRequest() {}, dispose() {} };
+  const debugEvents = { record(session, rawEvent) { state.records.push([session, rawEvent]); } };
   const service = {
     startProxy: async () => ({ port: 3081 }),
     dispose: async () => {},
@@ -53,13 +54,14 @@ async function runApply() {
     sessions,
     syncBus,
     notify,
+    debugEvents,
     runUpdate: { currentVersion: () => '1.0.20', loadedVersion: () => '1.0.20', perform: async () => ({ ok: true }) },
     restart: () => ({ helperPid: 1, logOut: '', logErr: '' }),
     restartNotice: async () => null,
   });
   // 等 startProxy 的 then 落地，避免未处理的 promise 影响后续断言
   await new Promise((r) => setTimeout(r, 10));
-  return { state, handlers, disposeFns, offCalls, sessions };
+  return { state, handlers, disposeFns, offCalls, sessions, debugEvents };
 }
 
 test('session/event 触发抽屉快照刷新', async () => {
@@ -69,6 +71,17 @@ test('session/event 触发抽屉快照刷新', async () => {
   assert.equal(state.requests.filter((e) => e.kind === 'sessions').length, 1);
   assert.equal(state.requests.filter((e) => e.kind === 'artifacts').length, 1);
   assert.equal(state.requests.filter((e) => e.kind === 'live').length, 1);
+});
+
+test('新建会话事件从嵌套 id 定位，并记入 debug 缓冲', async () => {
+  const { state, handlers } = await runApply();
+  const session = {};
+  const rawEvent = { type: 'session/new', session: { id: 'new-42' } };
+  handlers.get('session/event')(session, rawEvent);
+  const request = state.requests.find((e) => e.kind === 'sessions');
+  assert.equal(request.scope.sessionId, 'new-42', '顶层 id 全空也要定位到新会话');
+  assert.equal(state.records.length, 1, '原始事件要进 debug 环形缓冲');
+  assert.equal(state.records[0][1], rawEvent);
 });
 
 test('归档与取消归档事件都触发刷新', async () => {
