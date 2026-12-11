@@ -171,7 +171,7 @@ export default {
   },
   meta: {
     'title': 'DSH Mobile : Application distante du téléphone',
-    'description': 'Le DSH de votre ordinateur sur le mobile : l’app mobile affiche le flux de session en natif avec une carte dédiée par outil ; macOS/Windows gèrent plusieurs ordinateurs en vue partagée ; LAN, relais auto-hébergé ou Tailcat se connectent par QR code. Mot de passe et limitation des tentatives, notifications de tâches, compression du flux des grosses réponses. Bureau et mobile partagent une configuration.',
+    'description': 'Plugin côté ordinateur pour dsh-pocket-app. Le DSH de votre ordinateur sur le mobile : l’app mobile affiche le flux de session en natif avec une carte dédiée par outil ; macOS/Windows gèrent plusieurs ordinateurs en vue partagée ; LAN, relais auto-hébergé ou Tailcat se connectent par QR code. Mot de passe et limitation des tentatives, notifications de tâches, compression du flux des grosses réponses. Bureau et mobile partagent une configuration.',
     'detail': 'docs/DETAIL.md',
   },
 };

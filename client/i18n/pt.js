@@ -171,7 +171,7 @@ export default {
   },
   meta: {
     'title': 'DSH Mobile: App remoto do telefone',
-    'description': 'Leve o DSH do computador para o celular: o app móvel desenha o fluxo da sessão nativamente com um cartão próprio por ferramenta; macOS/Windows gerenciam vários computadores em tela dividida; LAN, relay próprio ou Tailcat conectam por um QR code. Senha e limite de tentativas, avisos de tarefas e compressão do fluxo de respostas grandes. Desktop e celular compartilham a mesma configuração.',
+    'description': 'Plugin do lado do computador para dsh-pocket-app. Leve o DSH do computador para o celular: o app mobile desenha o fluxo da sessão nativamente com um cartão próprio por ferramenta; macOS/Windows gerenciam vários computadores em tela dividida; LAN, relay próprio ou Tailcat conectam por um QR code. Senha e limite de tentativas, avisos de tarefas e compressão do fluxo de respostas grandes. Desktop e celular compartilham a mesma configuração.',
     'detail': 'docs/DETAIL.md',
   },
 };

@@ -171,7 +171,7 @@ export default {
   },
   meta: {
     'title': 'DSH Mobile: Aplikasi remote ponsel',
-    'description': 'Bawa DSH di komputer ke ponsel: aplikasi mobile merender aliran sesi secara native dengan kartu khusus tiap alat; macOS/Windows mengelola beberapa komputer dalam tampilan terbagi; LAN, relai mandiri, atau Tailcat tersambung lewat satu QR. Kata sandi dan batas percobaan masuk, notifikasi tugas, kompresi aliran respons besar. Desktop dan ponsel berbagi satu konfigurasi.',
+    'description': 'Plugin sisi komputer untuk dsh-pocket-app. Bawa DSH di komputer ke ponsel: aplikasi mobile merender aliran sesi secara native dengan kartu khusus tiap alat; macOS/Windows mengelola beberapa komputer dalam tampilan terbagi; LAN, relai mandiri, atau Tailcat tersambung lewat satu QR. Kata sandi dan batas percobaan masuk, notifikasi tugas, kompresi aliran respons besar. Desktop dan ponsel berbagi satu konfigurasi.',
     'detail': 'docs/DETAIL.md',
   },
 };
