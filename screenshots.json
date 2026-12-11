@@ -1,13 +1,10 @@
 [
-  "docs/assets/hero.png",
+  "docs/assets/screenshots/desktop-dashboard.webp",
+  "docs/assets/screenshots/desktop-split-screen.webp",
+  "docs/assets/screenshots/desktop-session.webp",
+  "docs/assets/screenshots/mobile-web-mode.webp",
   "docs/assets/screenshots/mobile-task-tree.webp",
   "docs/assets/screenshots/mobile-code-diff.webp",
   "docs/assets/screenshots/mobile-credits-status.webp",
-  "docs/assets/screenshots/mobile-web-mode.webp",
-  "docs/assets/screenshots/mobile-diff.webp",
-  "docs/assets/screenshots/mobile-web-design.webp",
-  "docs/assets/screenshots/mobile-web-diff.webp",
-  "docs/assets/screenshots/mobile-workspaces.webp",
-  "docs/assets/screenshots/desktop-split-screen.webp",
-  "docs/assets/screenshots/desktop-dashboard.webp"
+  "docs/assets/screenshots/mobile-workspaces.webp"
 ]

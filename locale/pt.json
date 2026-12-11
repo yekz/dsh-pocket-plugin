@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "DSH Pocket: App remoto do telefone",
-    "description": "Um plugin para acesso ao celular pela LAN e pela internet, adaptação para mobile, além de visão geral dos créditos do conector, cápsulas de promoção de modelos, destaque de palavras-chave e faixa de imagens da sessão. Créditos e listas de palavras são lidos no lado do host, então desktop e celular compartilham a mesma configuração.",
+    "title": "DSH Mobile: App remoto do telefone",
+    "description": "O DSH do computador no celular: o app Android desenha o fluxo da sessão nativamente com um cartão próprio por ferramenta; macOS/Windows gerenciam vários computadores em tela dividida; LAN, relay próprio ou Tailcat conectam por um QR code. Senha e limite de tentativas, avisos de tarefas e compressão do fluxo de respostas grandes. Sem telemetria.",
     "detail": "docs/DETAIL.md"
   }
 }

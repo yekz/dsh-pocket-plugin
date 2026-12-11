@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "DSH Pocket: phone remote app",
-    "description": "One plugin for LAN and public mobile access, mobile layout, connector credits, model promo chips, keyword highlights and the session image strip. Credits and keyword rules are read on the host side so desktop and phone share one source of truth.",
+    "title": "DSH Mobile: phone remote app",
+    "description": "Put the DSH on your computer into your phone: the Android app renders the full session stream natively with a dedicated card per tool, macOS/Windows manage several computers with split view, and LAN, self-hosted relay or Tailcat connect from one QR code. Password and login rate limiting, task notifications, streamed compression of large responses. No telemetry.",
     "detail": "docs/DETAIL.md"
   }
 }

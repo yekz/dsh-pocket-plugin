@@ -170,8 +170,8 @@ export default {
     'modelSettingsUnsupported': 'Model ayarları telefonda kullanılamaz — bilgisayardan değiştirin',
   },
   meta: {
-    'title': 'DSH Pocket: Telefon Uzak Uygulaması',
-    'description': 'Tek bir eklenti; LAN/genel ağ üzerinden telefon erişimi, mobil uyum ile bağlantı kredisi özeti, model promosyon kapsülü, anahtar sözcük vurgusu ve oturum görsel şeridi sunar. Krediler ve sözcük listeleri ana makine tarafında alınır; masaüstü ve telefon aynı yapılandırmayı kullanır.',
+    'title': 'DSH Mobile: Telefon Uzak Uygulaması',
+    'description': 'Bilgisayarınızdaki DSH artık telefonda: Android uygulaması oturum akışını yerel olarak çizer ve her araç için ayrı kart gösterir; macOS/Windows birden çok bilgisayarı bölünmüş görünümde yönetir; LAN, kendi aktarıcınız veya Tailcat tek bir QR ile bağlanır. Parola ve giriş denemesi sınırı, görev bildirimleri, büyük yanıtların akış sıkıştırması. Telemetri yok.',
     'detail': 'docs/DETAIL.md',
   },
 };

@@ -170,8 +170,8 @@ export default {
     'modelSettingsUnsupported': 'Les réglages de modèle ne sont pas disponibles sur le téléphone ; modifiez-les sur l’ordinateur',
   },
   meta: {
-    'title': 'DSH Pocket : Application distante du téléphone',
-    'description': 'Un seul plugin pour l’accès mobile en LAN et sur Internet, l’adaptation au mobile, ainsi qu’un aperçu des crédits du connecteur, des pastilles de promotion de modèle, la mise en surbrillance de mots-clés et la bande d’images des sessions. Crédits et listes de mots sont lus côté hôte : ordinateur et téléphone partagent une même configuration.',
+    'title': 'DSH Mobile : Application distante du téléphone',
+    'description': 'Le DSH de votre ordinateur dans le téléphone : l’app Android affiche le flux de session en natif avec une carte dédiée par outil ; macOS/Windows gèrent plusieurs ordinateurs en vue partagée ; LAN, relais auto-hébergé ou Tailcat se connectent par QR code. Mot de passe et limitation des tentatives, notifications de tâches, compression du flux des grosses réponses. Aucune télémétrie.',
     'detail': 'docs/DETAIL.md',
   },
 };

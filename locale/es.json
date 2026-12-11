@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "DSH Pocket: App remota del teléfono",
-    "description": "Un solo plugin que ofrece acceso móvil por LAN y por internet, adaptación al móvil, y el resumen de créditos del conector, las cápsulas promocionales de modelos, el resaltado de palabras clave y la tira de imágenes de la sesión. Los créditos y el diccionario los obtiene el host, así que el escritorio y el teléfono comparten la misma configuración.",
+    "title": "DSH Mobile: App remota del teléfono",
+    "description": "Tu DSH de escritorio en el teléfono: la app de Android dibuja el flujo de sesión de forma nativa con una tarjeta propia por herramienta; macOS/Windows gestionan varios equipos en vista dividida; LAN, relé propio o Tailcat se conectan con un QR. Contraseña y límite de intentos, avisos de tareas y compresión del flujo de respuestas grandes. Sin telemetría.",
     "detail": "docs/DETAIL.md"
   }
 }

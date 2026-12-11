@@ -170,8 +170,8 @@ export default {
     'modelSettingsUnsupported': 'Setelan model tidak tersedia di ponsel — ubah di komputer',
   },
   meta: {
-    'title': 'DSH Pocket: Aplikasi remote ponsel',
-    'description': 'Satu plugin untuk akses ponsel lewat LAN/jaringan publik, penyesuaian tampilan seluler, serta ringkasan kredit konektor, kapsul promo model, sorotan kata kunci, dan bilah gambar sesi. Kredit dan daftar kata diambil di sisi host, jadi desktop dan ponsel memakai satu konfigurasi yang sama.',
+    'title': 'DSH Mobile: Aplikasi remote ponsel',
+    'description': 'DSH di komputer kini di ponsel: aplikasi Android merender aliran sesi secara native dengan kartu khusus tiap alat; macOS/Windows mengelola beberapa komputer dalam tampilan terbagi; LAN, relai mandiri, atau Tailcat tersambung lewat satu QR. Kata sandi dan batas percobaan masuk, notifikasi tugas, kompresi aliran respons besar. Tanpa telemetri.',
     'detail': 'docs/DETAIL.md',
   },
 };

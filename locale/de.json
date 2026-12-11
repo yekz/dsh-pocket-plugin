@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "DSH Pocket: Telefon-Fernzugriff",
-    "description": "Ein Plugin für mobilen Zugriff über LAN und Internet, mobile Oberfläche, Connector-Punkteübersicht, Modell-Promo-Chips, Keyword-Hervorhebung und Bildleiste in Sitzungen. Punkte und Wortlisten werden hostseitig gelesen, Desktop und Handy teilen eine Konfiguration.",
+    "title": "DSH Mobile: Telefon-Fernzugriff",
+    "description": "Das DSH vom Rechner ins Telefon: die Android-App zeichnet den Sitzungsstrom nativ mit eigener Karte je Werkzeug; macOS/Windows verwalten mehrere Rechner in geteilter Ansicht; LAN, eigener Relay oder Tailcat verbinden per QR-Code. Passwort und Login-Drosselung, Aufgabenbenachrichtigungen, Stream-Komprimierung großer Antworten. Keine Telemetrie.",
     "detail": "docs/DETAIL.md"
   }
 }
