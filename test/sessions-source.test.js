@@ -29,11 +29,17 @@ test('会话列表原样取 items，并把取消信号透传给宿主', async ()
       },
     },
   });
-  const signal = new AbortController().signal;
-  const items = await src.listSummaries(signal);
+  const controller = new AbortController();
+  const items = await src.listSummaries(controller.signal);
   assert.equal(items.length, 2);
   assert.deepEqual(seen[0][0], {}, '列表请求是空对象（分页游标缺省）');
-  assert.equal(seen[0][1], signal, '信号要透传，否则代理关连接时宿主还在扫冷日志');
+  const controllerSignal = seen[0][1];
+  assert.notEqual(controllerSignal, controller.signal, '信号被合成后再透传：既保留取消语义，也带上有界超时');
+  assert.equal(controllerSignal.aborted, false);
+  let aborted = false;
+  controllerSignal.addEventListener('abort', () => { aborted = true; });
+  controller.abort();
+  assert.equal(aborted, true, '外部取消必须透传给宿主，否则关连接时宿主还在扫冷日志');
 });
 
 test('宿主返回的形状不对时退化成空列表', async () => {
