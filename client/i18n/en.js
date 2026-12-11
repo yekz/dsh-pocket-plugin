@@ -171,7 +171,7 @@ export default {
   },
   meta: {
     'title': 'DSH Mobile: phone remote app',
-    'description': 'Put the DSH on your computer into your phone: the Android app renders the full session stream natively with a dedicated card per tool, macOS/Windows manage several computers with split view, and LAN, self-hosted relay or Tailcat connect from one QR code. Password and login rate limiting, task notifications, streamed compression of large responses. No telemetry.',
+    'description': 'Bring the DSH on your computer to your phone: the mobile app renders the full session stream natively with a dedicated card per tool, macOS/Windows manage several computers with split view, and LAN, self-hosted relay or Tailcat connect from one QR code. Password and login rate limiting, task notifications, streamed compression of large responses. Desktop and mobile share one configuration. No telemetry.',
     'detail': 'docs/DETAIL.md',
   },
 };

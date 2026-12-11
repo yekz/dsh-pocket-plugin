@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH Mobile: Telefon Uzak Uygulaması",
-    "description": "Bilgisayarınızdaki DSH artık telefonda: Android uygulaması oturum akışını yerel olarak çizer ve her araç için ayrı kart gösterir; macOS/Windows birden çok bilgisayarı bölünmüş görünümde yönetir; LAN, kendi aktarıcınız veya Tailcat tek bir QR ile bağlanır. Parola ve giriş denemesi sınırı, görev bildirimleri, büyük yanıtların akış sıkıştırması. Telemetri yok.",
+    "description": "Bilgisayarınızdaki DSH artık mobilde: mobil uygulama oturum akışını yerel olarak çizer ve her araç için ayrı kart gösterir; macOS/Windows birden çok bilgisayarı bölünmüş görünümde yönetir; LAN, kendi aktarıcınız veya Tailcat tek bir QR ile bağlanır. Parola ve giriş denemesi sınırı, görev bildirimleri, büyük yanıtların akış sıkıştırması. Masaüstü ve mobil aynı yapılandırmayı paylaşır.",
     "detail": "docs/DETAIL.md"
   }
 }

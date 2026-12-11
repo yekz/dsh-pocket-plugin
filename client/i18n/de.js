@@ -171,7 +171,7 @@ export default {
   },
   meta: {
     'title': 'DSH Mobile: Telefon-Fernzugriff',
-    'description': 'Das DSH vom Rechner ins Telefon: die Android-App zeichnet den Sitzungsstrom nativ mit eigener Karte je Werkzeug; macOS/Windows verwalten mehrere Rechner in geteilter Ansicht; LAN, eigener Relay oder Tailcat verbinden per QR-Code. Passwort und Login-Drosselung, Aufgabenbenachrichtigungen, Stream-Komprimierung großer Antworten. Keine Telemetrie.',
+    'description': 'Das DSH vom Rechner aufs Handy: die mobile App zeichnet den Sitzungsstrom nativ mit eigener Karte je Werkzeug; macOS/Windows verwalten mehrere Rechner in geteilter Ansicht; LAN, eigener Relay oder Tailcat verbinden per QR-Code. Passwort und Login-Drosselung, Aufgabenbenachrichtigungen, Stream-Komprimierung großer Antworten. Desktop und Handy teilen eine Konfiguration.',
     'detail': 'docs/DETAIL.md',
   },
 };

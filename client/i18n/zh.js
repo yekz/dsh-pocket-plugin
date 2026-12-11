@@ -171,7 +171,7 @@ export default {
   },
   meta: {
     'title': 'DSH Mobile：手机远程 APP',
-    'description': '把电脑上的 DSH 装进手机：安卓端原生渲染完整会话流，每个工具一张专属原生卡；macOS/Windows 统一管理多台电脑并支持分屏；局域网、自建中转与 Tailcat 三条线路扫码即连；密码与登录限速、任务通知、大响应流式压缩。不收集任何用户数据。',
+    'description': '把电脑上的 DSH 搬到手机端：移动端原生渲染完整会话流，每个工具一张专属原生卡；macOS/Windows 统一管理多台电脑并支持分屏；局域网、自建中转与 Tailcat 三条线路扫码即连；密码与登录限速、任务通知、大响应流式压缩。桌面与移动端共用同一份配置，不收集任何用户数据。',
     'detail': 'docs/DETAIL.md',
   },
 };

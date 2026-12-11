@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH Mobile: App remota del teléfono",
-    "description": "Tu DSH de escritorio en el teléfono: la app de Android dibuja el flujo de sesión de forma nativa con una tarjeta propia por herramienta; macOS/Windows gestionan varios equipos en vista dividida; LAN, relé propio o Tailcat se conectan con un QR. Contraseña y límite de intentos, avisos de tareas y compresión del flujo de respuestas grandes. Sin telemetría.",
+    "description": "Lleva el DSH de tu computadora al móvil: la app móvil dibuja el flujo de sesión de forma nativa con una tarjeta propia por herramienta; macOS/Windows gestionan varios equipos en vista dividida; LAN, relé propio o Tailcat se conectan con un QR. Contraseña y límite de intentos, avisos de tareas y compresión del flujo de respuestas grandes. Escritorio y móvil comparten una configuración.",
     "detail": "docs/DETAIL.md"
   }
 }
