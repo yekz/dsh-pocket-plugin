@@ -156,6 +156,10 @@ export default {
     'rpcFailed': 'فشل استدعاء RPC',
     'tunnelStartingDetail': 'جارٍ التفعيل…',
     'feedbackCta': 'GitHub Issues ↗',
+    'feedbackSection': "الاقتراحات والمشكلات",
+    'feedbackQrTitle': "تواصل معنا عبر WeChat",
+    'feedbackQrHint': "امسح الرمز باستخدام WeChat لإضافة المطوّر وإرسال اقتراحاتك أو الإبلاغ عن المشكلات، أو استخدم رابط GitHub Issues أدناه.",
+    'feedbackQrAlt': "رمز WeChat QR للمطوّر",
   },
   pocketMobileNav: {
     'open': 'فتح المجلد',

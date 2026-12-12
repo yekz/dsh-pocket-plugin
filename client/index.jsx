@@ -9,6 +9,7 @@
 import { createElement as h, memo, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { POCKET_RPC_CHANNEL, POCKET_ENDPOINTS, MOBILE_RIGHTBAR_ATTRIBUTE, MOBILE_RIGHTBAR_EVENT, MIN_LENGTH, MAX_LENGTH, redactStatus, compareVersions } from './api.js';
+import { FEEDBACK_QR } from './feedback-qr.js';
 import { mobileApply } from './mobile/mobile-apply.tsx';
 import {
   NS as POCKET_NS,
@@ -938,13 +939,20 @@ function PocketSettingsTab({ rpcCall, t, locale }) {
         error ? h('div', { className: 'pocket-set-note warn', style: { marginBottom: 8 } }, `❌ ${errText(error)}`) : null,
         setRow(t('resetFactory'), t('resetIntro'),
           h('button', { className: 'pocket-set-btn', 'data-tone': 'danger', onClick: () => setResetOpen(true) }, t('resetGo'))),
-        setRow(t('feedback'), t('developer'),
-          h('a', { href: 'https://github.com/yekz/dsh-pocket-plugin/issues', target: '_blank', rel: 'noreferrer', className: 'pocket-set-link' }, t('feedbackCta'))),
         // 一键安全退出：始终显示（桌面与手机都能做本机急停），点击二次确认。
         setRow(t('securityRevoke'), t('securityRevokeIntro'),
           h('button', { className: 'pocket-set-btn', 'data-tone': 'danger', onClick: () => setRevokeOpen(true), disabled: revoking }, revoking ? '…' : t('securityRevoke'))),
       )),
 
+    // 06 建议与问题反馈：微信扫码直接联系，GitHub Issues 作为公开渠道保留。
+    section('06', t('feedbackSection'),
+      h('div', { className: 'pocket-set-qr' },
+        h(QrImage, { src: FEEDBACK_QR, alt: t('feedbackQrAlt'), style: { width: 150, height: 150 } }),
+        h('div', { className: 'pocket-set-qr-main' },
+          h('div', { className: 'pocket-set-qr-title' }, t('feedbackQrTitle')),
+          h('div', { className: 'pocket-set-qr-hint' }, t('feedbackQrHint')),
+          h('a', { href: 'https://github.com/yekz/dsh-pocket-plugin/issues', target: '_blank', rel: 'noreferrer', className: 'pocket-set-link', style: { display: 'inline-block', marginTop: 8 } }, t('feedbackCta')))),
+    ),
 
     // 一键安全退出确认弹框
     revokeOpen ? h('div', { style: { position: 'fixed', inset: 0, zIndex: 10002, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 } },

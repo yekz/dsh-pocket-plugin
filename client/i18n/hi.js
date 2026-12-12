@@ -156,6 +156,10 @@ export default {
     'rpcFailed': 'RPC कॉल विफल',
     'tunnelStartingDetail': 'चालू हो रहा है…',
     'feedbackCta': 'GitHub Issues ↗',
+    'feedbackSection': "सुझाव और समस्याएँ",
+    'feedbackQrTitle': "WeChat से संपर्क करने के लिए स्कैन करें",
+    'feedbackQrHint': "डेवलपर को फ्रेंड बनाने और सुझाव या बग सीधे भेजने के लिए WeChat से कोड स्कैन करें; नीचे GitHub Issues भी है।",
+    'feedbackQrAlt': "डेवलपर का WeChat QR कोड",
   },
   pocketMobileNav: {
     'open': 'डायरेक्टरी खोलें',

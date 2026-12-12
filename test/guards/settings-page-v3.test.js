@@ -28,21 +28,22 @@ test('版式骨架：编号分区 + 96px 栏 + 细分隔线', () => {
   assert.match(css, /border-bottom:1px solid var\(--dsw-alias-label-primary\)/, '分区头有实线分隔');
 });
 
-test('五个分区都有编号与标题', () => {
-  for (const no of ['01', '02', '03', '04', '05']) {
+test('六个分区都有编号与标题', () => {
+  for (const no of ['01', '02', '03', '04', '05', '06']) {
     assert.match(ui, new RegExp(`section\\('${no}'`), `缺少编号 ${no} 的分区`);
   }
-  for (const key of ['quickStart', 'connections', 'systemSection', 'notifyTitle', 'maintainSection']) {
+  for (const key of ['quickStart', 'connections', 'systemSection', 'notifyTitle', 'maintainSection', 'feedbackSection']) {
     assert.match(ui, new RegExp(`t\\('${key}'\\)`), `${key} 要在设置页渲染`);
     assert.ok(Object.hasOwn(zh, key), `zh 缺 ${key}`);
     assert.ok(Object.hasOwn(en, key), `en 缺 ${key}`);
   }
 });
 
-test('二维码只留一张总码：线路卡不再各自挂二维码', () => {
+test('连接方式只留一张总码，末尾反馈区另有一张微信码', () => {
   const qrImages = ui.match(/h\(QrImage,/g) ?? [];
-  assert.equal(qrImages.length, 1, `全页只渲染一张二维码，实际 ${qrImages.length} 张`);
-  assert.match(ui, /addInfo\.addQr/, '唯一那张是内网+公网组合码');
+  assert.equal(qrImages.length, 2, `总码 + 反馈码共两张，实际 ${qrImages.length} 张`);
+  assert.equal((ui.match(/h\(QrImage, \{ src: addInfo\.addQr/g) ?? []).length, 1, '内网+公网组合码只留一张');
+  assert.equal((ui.match(/h\(QrImage, \{ src: FEEDBACK_QR/g) ?? []).length, 1, '反馈区微信码只留一张');
   assert.doesNotMatch(ui, /status\.lanQr/, '局域网单码不再渲染');
   assert.doesNotMatch(ui, /status\.tunnelQr/, '公网单码不再渲染');
   assert.doesNotMatch(ui, /const QrArea/, '旧的二维码区块组件已移除');

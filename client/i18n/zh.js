@@ -156,6 +156,10 @@ export default {
     'rpcFailed': 'RPC 调用失败',
     'tunnelStartingDetail': '正在开启…',
     'feedbackCta': 'GitHub Issues ↗',
+    'feedbackSection': "建议与问题反馈",
+    'feedbackQrTitle': "微信扫码联系开发者",
+    'feedbackQrHint': "微信扫一扫添加好友，直接反馈建议或问题；也欢迎走下方的 GitHub Issues。",
+    'feedbackQrAlt': "开发者微信二维码",
   },
   pocketMobileNav: {
     'open': '打开目录',

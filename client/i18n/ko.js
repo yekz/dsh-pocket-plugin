@@ -156,6 +156,10 @@ export default {
     'rpcFailed': 'RPC 호출 실패',
     'tunnelStartingDetail': '켜는 중…',
     'feedbackCta': 'GitHub Issues ↗',
+    'feedbackSection': "제안 및 문제 피드백",
+    'feedbackQrTitle': "WeChat으로 스캔해 연락하기",
+    'feedbackQrHint': "WeChat으로 QR을 스캔해 개발자를 친구 추가하면 제안이나 문제를 바로 알릴 수 있습니다. 아래 GitHub Issues도 이용하세요.",
+    'feedbackQrAlt': "개발자 WeChat QR 코드",
   },
   pocketMobileNav: {
     'open': '디렉터리 열기',

@@ -31,6 +31,7 @@
   "scripts": {
     "build:client": "node client/build.mjs",
     "gen:contracts": "node tools/gen-contracts.mjs",
+    "gen:feedback-qr": "node tools/gen-feedback-qr.mjs",
     "gen:locales": "node tools/gen-locales.mjs",
     "audit:ssot": "node tools/audit-ssot.mjs",
     "verify:ssot": "node tools/verify-ssot.mjs",

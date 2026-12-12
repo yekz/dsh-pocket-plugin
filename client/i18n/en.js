@@ -156,6 +156,10 @@ export default {
     'rpcFailed': 'RPC call failed',
     'tunnelStartingDetail': 'Starting…',
     'feedbackCta': 'GitHub Issues ↗',
+    'feedbackSection': "Feedback & suggestions",
+    'feedbackQrTitle': "Scan to reach us on WeChat",
+    'feedbackQrHint': "Scan with WeChat to add the developer and send suggestions or bug reports; GitHub Issues below works too.",
+    'feedbackQrAlt': "Developer WeChat QR code",
   },
   pocketMobileNav: {
     'open': 'Open directory',
