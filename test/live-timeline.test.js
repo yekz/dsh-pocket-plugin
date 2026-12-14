@@ -328,10 +328,12 @@ test('报告折叠：取最近 N 条，保留层级/时间/来源与三段摘要
   assert.deepEqual(out, [
     {
       id: 'r2', level: 1, start: 300, end: 400, source: 'no-activity', toolCount: 0,
+      createdAt: 0, workMs: 0, ranges: [], children: [], policy: '',
       progress: [], uncertainties: [], userActions: [],
     },
     {
       id: 'r1', level: 0, start: 100, end: 200, source: 'model', toolCount: 5,
+      createdAt: 0, workMs: 0, ranges: [], children: [], policy: '',
       progress: ['做了 A'], uncertainties: ['不确定 B'], userActions: ['用户选了 C'],
     },
   ], '按 end 倒序，新的在前');
