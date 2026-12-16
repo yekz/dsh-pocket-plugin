@@ -26,6 +26,21 @@
 
 快照没有区域字段时，分组回落到旧的同名渠道匹配。分组带区域后缀却读不到对应池时不画积分，不拿渠道合计顶替。
 
+## Orca 调度会话
+
+Orca 走 ACP/CLI 调度：根会话是裸 UUID，不登记到任何工作区的 sessionIds，由独立进程写日志。抽屉快照不把这些会话混进普通工作区或「未分组」：
+
+| 项 | 口径 |
+| --- | --- |
+| 识别 | 未登记到任何工作区的根会话，日志含 Orca 派工标记；子代理和带父会话的仍隐藏 |
+| 分组 | 虚拟工作区 id 为 `__orca_orchestrated__`，标题为「Orca 调度」；普通工作区不再出现这些行 |
+| 时间窗口 | 只保留最近 1 小时有活动的会话，按摘要与日志最后事件时间取较新值；超时隐藏且空组不返回 |
+| 状态 | 用 `sessionQuery.observeSession` 读日志投影与宿主态，补全 running / waiting / tasks / agents / model / updatedAt；按 `sessionPersistence.stat` 的 revision 缓存，revision 未变不重读 |
+| 标题 | 取派工提示最后一个 `=== TASK ===` 块首行，最长 80 个码点；没有任务块时退回非派工标题或「Orca 任务」 |
+| 只读 | 行上带 `readOnly: true` 与 `orchestrated: true`；Android 抽屉不画新建加号、不提供归档手势，打开会话后整个输入区禁用 |
+
+未识别为 Orca 的未登记裸会话继续走原来的「未分组」逻辑。老宿主没有工作区 sessionIds 时也保持旧分组行为。
+
 ## 端口与状态
 
 | 项 | 值 | 说明 |

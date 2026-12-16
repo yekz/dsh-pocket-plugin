@@ -52,7 +52,7 @@ function makeFixture({ catalog, onObserve } = {}) {
       },
     },
     agents: { get: () => ({ status: 'running' }) },
-    workspaceRegistry: { list: () => [{ id: 'w1', title: 'Alpha', path: '/work/alpha', status: () => 'ok' }] },
+    workspaceRegistry: { list: () => [{ id: 'w1', title: 'Alpha', path: '/work/alpha', status: () => 'ok', sessionIds: ['p1'] }] },
   };
   const hub = createSessionsHub({
     now: () => clock,
