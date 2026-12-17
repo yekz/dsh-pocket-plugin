@@ -213,7 +213,7 @@ test('observeSessionFacts：读投影 values 与宿主态 turnBoundary/titleInpu
   assert.equal(await observeSessionFacts({}, ORCA_ID), null, '宿主没挂 sessionQuery 返回 null');
 });
 
-test('hostSessionsSource.listOrchestrated：只观察最近 1 小时未登记的根会话，并补全 tasks/agents', async () => {
+test('hostSessionsSource.listOrchestrated：观察所有未登记根会话并补全 tasks/agents，旧会话也要识别成 Orca 供上层隐藏', async () => {
   const observed = [];
   const ctx = {
     get: (name) => ({
@@ -230,8 +230,8 @@ test('hostSessionsSource.listOrchestrated：只观察最近 1 小时未登记的
               subagentCatalog: [{ id: 'child-1', label: 'helper' }],
             } },
             data: { getState: (key) => ({ value: key === 'titleInput' ? { first: { seq: 9, text: ORCA_PROMPT } } : undefined }) },
-            header: { id, createdAt: NOW - 10 * MIN },
-            events: [{ seq: 0, time: NOW - 2 * MIN }],
+            header: { id, createdAt: id === 'uuid-old' ? NOW - 2 * HOUR : NOW - 10 * MIN },
+            events: [{ seq: 0, time: id === 'uuid-old' ? NOW - 2 * HOUR : NOW - 2 * MIN }],
             [Symbol.dispose]: () => {},
           };
         },
@@ -248,13 +248,27 @@ test('hostSessionsSource.listOrchestrated：只观察最近 1 小时未登记的
     summary('uuid-old', { updatedAt: NOW - 90 * MIN }),
   ];
   const map = await src.listOrchestrated(summaries, workspaces);
-  assert.deepEqual(Object.keys(map), [ORCA_ID], '已登记、超过 1 小时的都不观察');
+  assert.deepEqual(Object.keys(map).sort(), [ORCA_ID, 'uuid-old'].sort(), '已登记的不观察；未登记的旧根会话也要识别，不能漏标回落普通工作区');
+  assert.equal(observed.some(([id]) => id === 'session-normal'), false);
   assert.ok(observed.every(([, opt]) => opt.projectionMode === 'all'));
   assert.equal(map[ORCA_ID].orchestrated, true);
   assert.equal(map[ORCA_ID].title.startsWith('只读核查'), true);
   assert.equal(map[ORCA_ID].tasks.total, 1);
   assert.equal(map[ORCA_ID].tasks.inProgress, 1);
   assert.equal(map[ORCA_ID].agents.total, 1);
+  const old = buildIndex({ now: NOW, summaries: [summaries[2]], workspaces, archivedIds: [], pinnedIds: [], orchestrated: map });
+  assert.equal(old.workspaces.some((w) => w.sessions.some((s) => s.id === 'uuid-old')), false, '旧 Orca 必须隐藏');
+});
+
+test('buildIndex：未登记的旧根会话即使这轮还没观察到事实也不回落普通工作区或未分组', () => {
+  const index = buildIndex({
+    now: NOW,
+    summaries: [summary('bare-old', { updatedAt: NOW - 2 * HOUR })],
+    workspaces: [{ id: 'w-home', title: 'home-design', path: '/work/home-design', status: 'ok', sessionIds: [] }],
+    archivedIds: [], pinnedIds: [], orchestrated: {},
+  });
+  assert.equal(index.workspaces.some((w) => w.sessions.some((s) => s.id === 'bare-old')), false);
+  assert.equal(index.workspaces.some((w) => w.id === ORCA_WORKSPACE_ID), false);
 });
 test('hostSessionsSource.listOrchestrated：revision 未变时不重读日志，变了才更新 running', async () => {
   let revision = 'rev-1';
