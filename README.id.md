@@ -4,7 +4,7 @@
   <a href="https://github.com/yekz/dsh-pocket-plugin/actions/workflows/ci.yml"><img src="https://github.com/yekz/dsh-pocket-plugin/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/v/dsh-pocket-plugin" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/dm/dsh-pocket-plugin" alt="npm downloads"></a>
-  <a href="https://www.npmjs.com/package/dsh-pocket-plugin"><img src="https://img.shields.io/npm/l/dsh-pocket-plugin" alt="license"></a>
+  [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
   <img src="https://img.shields.io/badge/i18n-15%20languages-blue" alt="i18n">
   <a href="https://dshfind.com/zh/plugins/yekz/dsh-pocket-plugin?ref=badge"><img src="https://dshfind.com/api/badge/yekz/dsh-pocket-plugin" alt="dshfind"></a>
   <a href="https://awesome-dsh-plugin.com/p/yekz/dsh-pocket-plugin/"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="Awesome DSH Plugin"></a>
@@ -103,4 +103,4 @@ Saat membuka issue, sertakan langkah reproduksi, versi sistem dan Node, serta te
 
 ## License
 
-[GPL-2.0](./LICENSE). Adaptasi seluler diadopsi dari `dsh-pocket` (lisensi MIT), pemberitahuan hak cipta dipertahankan di `client/mobile/LICENSE.dsh-web-mobile`.
+[MITNC-1.0](https://github.com/the-shop/mitnc/blob/main/LICENSE). Adaptasi seluler diadopsi dari `dsh-pocket` (lisensi MIT), pemberitahuan hak cipta dipertahankan di `client/mobile/LICENSE.dsh-web-mobile`.

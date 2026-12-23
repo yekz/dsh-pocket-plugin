@@ -62,7 +62,7 @@
   "engines": {
     "node": ">=22"
   },
-  "license": "GPL-2.0",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "deepseek-harness",
     "dsh",
