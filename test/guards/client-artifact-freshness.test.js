@@ -9,6 +9,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { normalizeEol } from '../../tools/eol.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const sourceDir = resolve(root, 'client');
@@ -61,8 +62,8 @@ test('client/client.js 与源码重建结果逐字节一致', async () => {
   const rebuilt = Buffer.from(await rebuild(), 'utf8');
   const sha = (b) => createHash('sha256').update(b).digest('hex');
   assert.equal(
-    sha(onDisk),
-    sha(rebuilt),
+    sha(normalizeEol(onDisk)),
+    sha(normalizeEol(rebuilt)),
     `client/client.js 已过期：磁盘 ${sha(onDisk)}，重建 ${sha(rebuilt)}。跑 node client/build.mjs 后一起提交`,
   );
 });

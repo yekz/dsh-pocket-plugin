@@ -64,6 +64,21 @@ test('工作区：id/标题/路径按注册表顺序，status 只区分 missing-
   assert.equal(workspaces[0].path, '/p/dash');
 });
 
+test('工作区 v3（0.4.0-alpha.1）：主目录从 defaultEnvironmentId 的环境表取', async () => {
+  const src = hostSessionsSource({
+    workspaceRegistry: {
+      list: () => [
+        { id: 'w1', title: 'Alpha', defaultEnvironmentId: 'env-1', sessionIds: ['s-1'] },
+      ],
+      environments: { mainDirectory: (id) => (id === 'env-1' ? '/env/alpha' : undefined) },
+    },
+  });
+  const workspaces = await src.listWorkspaces();
+  assert.equal(workspaces[0].path, '/env/alpha', 'v3 宿主没有 Workspace.path，必须从环境表补回主目录');
+  assert.equal(workspaces[0].status, 'ok', 'v3 宿主没有 status()，默认视为 ok');
+  assert.deepEqual(workspaces[0].sessionIds, ['s-1'], '归属账本保持不变');
+});
+
 test('归档与置顶集合直接读注册表（只读，不写）', () => {
   const archived = new Set(['s-old']);
   const pinned = new Set(['s-pin']);

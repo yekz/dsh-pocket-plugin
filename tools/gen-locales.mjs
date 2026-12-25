@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LOCALE_IDS, pluginMeta } from '../client/i18n/index.js';
+import { normalizeEol } from './eol.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -32,7 +33,7 @@ export function checkLocaleFiles(rootDir = root) {
     const file = join(rootDir, 'locale', `${id}.json`);
     let actual = null;
     try { actual = readFileSync(file, 'utf8'); } catch { actual = null; }
-    if (actual !== renderLocaleJson(id)) stale.push(`locale/${id}.json`);
+    if (normalizeEol(actual) !== normalizeEol(renderLocaleJson(id))) stale.push(`locale/${id}.json`);
   }
   return stale;
 }

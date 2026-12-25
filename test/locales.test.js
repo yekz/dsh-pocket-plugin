@@ -11,6 +11,7 @@ import {
   translate, resolveCopyLocale, normalizeLocale, dictionariesFor, NS, MOBILE_NS,
 } from '../client/i18n/index.js';
 import { renderLocaleJson } from '../tools/gen-locales.mjs';
+import { normalizeEol } from '../tools/eol.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
@@ -128,7 +129,7 @@ test('locale/*.json 由单源 meta 生成，十五种语言齐全且无多余文
   assert.deepEqual(files, LOCALE_IDS.map((id) => `${id}.json`).sort());
   for (const id of LOCALE_IDS) {
     const actual = read(`locale/${id}.json`);
-    assert.equal(actual, renderLocaleJson(id), `locale/${id}.json 与 client/i18n 单源不一致，请跑 npm run gen:locales`);
+    assert.equal(normalizeEol(actual), normalizeEol(renderLocaleJson(id)), `locale/${id}.json 与 client/i18n 单源不一致，请跑 npm run gen:locales`);
     assert.deepEqual(JSON.parse(actual).meta, pluginMeta[id]);
     assert.ok(existsSync(join(root, pluginMeta[id].detail)), `${id} 的 meta.detail 指向的文件不存在`);
   }

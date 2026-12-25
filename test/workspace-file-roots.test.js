@@ -34,6 +34,21 @@ test('workspaceRegistry 迟到挂载也能取到（不缓存 apply 期引用）'
     '服务晚于 apply 挂上后，下一次调用必须能读到根');
 });
 
+test('工作区 v3 主目录进入 fileRead 白名单（defaultEnvironmentId 环境表）', () => {
+  const ctx = {
+    get: (name) => name === 'workspaceRegistry'
+      ? {
+        list: () => [{ id: 'w1', title: '项目', defaultEnvironmentId: 'env-1', sessionIds: [] }],
+        environments: { mainDirectory: (id) => (id === 'env-1' ? '/env/v3-project' : undefined) },
+      }
+      : null,
+  };
+  const roots = fileReadRoots(ctx, {});
+  assert.equal(roots.includes('/env/v3-project'), true, 'v3 工作区主目录必须进入白名单根');
+  assert.equal(isFileReadAllowed('/env/v3-project/a.txt', roots), true, 'v3 工作区内文件应可读');
+  assert.equal(isFileReadAllowed('/env/outside/secret.txt', roots), false, 'v3 工作区外文件仍要拒绝');
+});
+
 test('工作区外文件仍被拒（安全边界不放宽）', () => {
   const ctx = { get: (name) => name === 'workspaceRegistry' ? { list: () => [{ path: '/ws/a' }] } : null };
   const roots = fileReadRoots(ctx, {});

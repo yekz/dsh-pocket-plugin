@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { FEEDBACK_QR } from '../client/feedback-qr.js';
 import { catalogs, LOCALE_IDS } from '../client/i18n/index.js';
 import { renderFeedbackQrModule } from '../tools/gen-feedback-qr.mjs';
+import { normalizeEol } from '../tools/eol.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -18,7 +19,7 @@ test('微信二维码资源存在，并以 webp data URL 内联供设置页渲�
   const asset = readFileSync(new URL('../client/assets/wechat-feedback.webp', import.meta.url));
   assert.equal(FEEDBACK_QR, `data:image/webp;base64,${asset.toString('base64')}`, '内联二维码必须与资源文件字节一致');
   assert.ok(asset.length > 1000 && asset.length < 60000, `二维码体积异常：${asset.length} 字节`);
-  assert.equal(read('client/feedback-qr.js'), renderFeedbackQrModule(), '内联模块与资源不同步，请跑 npm run gen:feedback-qr');
+  assert.equal(normalizeEol(read('client/feedback-qr.js')), normalizeEol(renderFeedbackQrModule()), '内联模块与资源不同步，请跑 npm run gen:feedback-qr');
 });
 
 test('设置页底部渲染 06 建议与问题反馈，二维码可扫且保留 GitHub Issues 入口', () => {
